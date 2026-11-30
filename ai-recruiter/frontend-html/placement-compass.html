@@ -257,6 +257,57 @@
       color: #ffffff !important;
     }
 
+    .quick-advisor-college-card {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.85) 0%, rgba(10, 15, 30, 0.9) 100%) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      border: 1px solid rgba(129, 140, 248, 0.3) !important;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      border-radius: 20px !important;
+    }
+
+    .btn-college-predict {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(199, 210, 254, 0.45) !important;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-college-predict:hover {
+      background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%) !important;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55), 0 0 14px rgba(129, 140, 248, 0.4) !important;
+      transform: translateY(-2px);
+      color: #ffffff !important;
+    }
+
+    .btn-college-compare {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(147, 197, 253, 0.4) !important;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-college-compare:hover {
+      background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%) !important;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.55), 0 0 14px rgba(56, 189, 248, 0.4) !important;
+      transform: translateY(-2px);
+      color: #ffffff !important;
+    }
+
+    .btn-college-school-link {
+      background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(125, 211, 252, 0.45) !important;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-college-school-link:hover {
+      background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%) !important;
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.6), 0 0 16px rgba(56, 189, 248, 0.45) !important;
+      transform: translateY(-2px);
+      color: #ffffff !important;
+    }
+
     .stage-select-btn {
       border: 2px solid #e2e8f0;
       border-radius: 9999px;
@@ -1978,16 +2029,19 @@
                 </p>
               </div>
               <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <div class="d-inline-flex flex-column gap-2 bg-white bg-opacity-10 p-3 rounded-4 border border-white border-opacity-15 text-start">
-                  <div class="text-white-50 small fw-semibold">QUICK ACTIONS</div>
-                  <div class="d-flex gap-2 flex-wrap">
-                    <button class="btn btn-warning btn-sm fw-bold px-3 rounded-pill" onclick="switchCollegeTab('predictor')">
+                <div class="quick-advisor-college-card d-inline-flex flex-column gap-2 p-3.5 rounded-4 text-start w-100" style="max-width: 360px;">
+                  <div class="d-flex align-items-center justify-content-between mb-1">
+                    <span class="small fw-bold text-uppercase" style="letter-spacing: 0.8px; color: #818cf8; font-size: 0.76rem;">⚡ QUICK ACTIONS</span>
+                    <span class="badge rounded-pill px-2 py-0.5" style="background: rgba(129, 140, 248, 0.15); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.3); font-size: 0.65rem;">Direct Access</span>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-college-predict btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="switchCollegeTab('predictor')">
                       🎯 Predict Matches
                     </button>
-                    <button class="btn btn-outline-light btn-sm fw-semibold px-3 rounded-pill" onclick="switchCollegeTab('comparator')">
+                    <button class="btn btn-college-compare btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="switchCollegeTab('comparator')">
                       ⚖️ 3-Way Compare
                     </button>
-                    <button class="btn btn-light text-dark btn-sm fw-bold px-3 rounded-pill shadow-xs" onclick="setCompassMode('school', true)">
+                    <button class="btn btn-college-school-link btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="setCompassMode('school', true)">
                       🏫 School Career Guide (10th/12th) &rarr;
                     </button>
                   </div>
