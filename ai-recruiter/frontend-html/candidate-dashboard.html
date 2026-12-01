@@ -1,71 +1,36 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Candidate Dashboard — Recruiter Platform</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=4.1" />
+  <link rel="stylesheet" href="css/style.css?v=5.2" />
   <link rel="stylesheet" href="css/candidate-learning-journey.css" />
 </head>
+
 <body data-required-role="candidate">
 
   <div class="d-flex">
     <!-- Sidebar -->
-    <nav class="d-none d-md-flex flex-column bg-white border-end vh-100 sticky-top p-3 candidate-sidebar" style="width: 270px; min-width: 270px;">
-      <a href="candidate-portal.html" class="navbar-brand text-decoration-none d-flex align-items-center gap-2 mb-4 px-2">
+    <nav class="d-none d-md-flex flex-column bg-white border-end vh-100 sticky-top p-3 candidate-sidebar"
+      style="width: 270px; min-width: 270px;">
+      <a href="candidate-portal.html"
+        class="navbar-brand text-decoration-none d-flex align-items-center gap-2 mb-4 px-2">
         <span class="fs-4">👨‍💻</span>
         <span class="fw-bold text-dark fs-5">Candidate Portal</span>
       </a>
       <ul class="nav nav-pills flex-column gap-2">
         <li class="nav-item">
-          <a href="candidate-portal.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="candidate-portal.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>🏠</span> Portal Home
           </a>
         </li>
         <li class="nav-item">
-          <a href="course-learning.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>📚</span> Course Learning Studio
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="candidate-dashboard.html" class="nav-link active text-nowrap d-flex align-items-center gap-2" style="background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); color: #fff;">
+          <a href="candidate-dashboard.html" class="nav-link active text-nowrap d-flex align-items-center gap-2">
             <span>📊</span> Dashboard
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="placement-compass.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>🧭</span> Placement Compass <span class="badge bg-warning text-dark rounded-pill ms-auto" style="font-size: 0.65rem;">NEW</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="aptitude-test.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>🧠</span> Aptitude &amp; Tests
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="study-materials.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>🎓</span> Campus Hub &amp; Textbooks
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="coding-assessment.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>💻</span> Coding Lab (DSA)
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="interview.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>🎙️</span> Mock Interviews
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="upload-resume.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>📄</span> Resume &amp; ATS Score
-          </a>
-        </li>
-        <li class="nav-item">
-          <a href="portfolio-builder.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>✨</span> Portfolio
           </a>
         </li>
         <li class="nav-item">
@@ -74,8 +39,55 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="my-applications.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="my-applications.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>📑</span> My Applications
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="upload-resume.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>📄</span> Resume &amp; ATS Score
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="portfolio-builder.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>✨</span> Portfolio
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="placement-compass.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>🧭</span> Placement Compass <span class="badge bg-warning text-dark rounded-pill ms-auto"
+              style="font-size: 0.65rem;">NEW</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="coding-assessment.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>💻</span> Coding Lab (DSA)
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="aptitude-test.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>🧠</span> Aptitude &amp; Tests
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="interview.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>🎙️</span> Mock Interviews
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="course-learning.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>📚</span> Course Learning Studio
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="study-materials.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>🎓</span> Campus Hub &amp; Textbooks
           </a>
         </li>
         <li class="nav-item">
@@ -92,27 +104,38 @@
     <!-- Main content -->
     <main class="flex-grow-1">
       <!-- Recruiter Preview Mode Notification Banner -->
-      <div id="recruiter-preview-banner" class="d-none border-bottom py-2.5 px-4 shadow-sm" style="background: linear-gradient(90deg, #064e3b 0%, #047857 100%); color: #ffffff; z-index: 1050;">
+      <div id="recruiter-preview-banner" class="d-none border-bottom py-2.5 px-4 shadow-sm"
+        style="background: linear-gradient(90deg, #064e3b 0%, #047857 100%); color: #ffffff; z-index: 1050;">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
           <div class="d-flex align-items-center gap-2 small">
             <span class="fs-5">👁️</span>
             <div>
-              <strong>Recruiter Preview Mode:</strong> You are viewing the live Candidate Dashboard to inspect student tools, learning roadmaps, Placement Compass, and testing environments.
+              <strong>Recruiter Preview Mode:</strong> You are viewing the live Candidate Dashboard to inspect student
+              tools, learning roadmaps, Placement Compass, and testing environments.
             </div>
           </div>
-          <a href="recruiter-dashboard.html#candidate-dashboard-guide-section" class="btn btn-sm btn-light fw-bold rounded-pill px-3 py-1 text-success shadow-sm">
+          <a href="recruiter-dashboard.html#candidate-dashboard-guide-section"
+            class="btn btn-sm btn-light fw-bold rounded-pill px-3 py-1 text-success shadow-sm">
             ← Return to Recruiter Dashboard
           </a>
         </div>
       </div>
 
-      <header class="border-bottom p-3 d-flex justify-content-between align-items-center sticky-top glass-nav" style="z-index: 10;">
+      <header class="border-bottom p-3 px-4 d-flex justify-content-between align-items-center sticky-top glass-nav"
+        style="z-index: 10;">
         <div class="d-flex align-items-center gap-2">
-          <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 rounded-pill">Candidate</span>
+          <span class="badge rounded-pill px-3 py-1 fw-bold"
+            style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.14) 0%, rgba(139, 92, 246, 0.14) 100%); color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.28); font-size: 0.8rem;">Candidate
+            Portal</span>
           <h1 class="h5 mb-0 fw-bold">Candidate Dashboard</h1>
         </div>
         <div class="d-flex align-items-center gap-3">
-          <span id="user-greeting" class="text-muted-custom skeleton" style="width: 140px; height: 1rem; display: inline-block;"></span>
+          <a href="upload-resume.html"
+            class="btn btn-sm text-white fw-bold rounded-pill px-3 py-1 shadow-sm hover-lift d-none d-sm-inline-flex align-items-center gap-1"
+            style="background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%); border: none; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);">📄
+            Check ATS Score</a>
+          <span id="user-greeting" class="text-muted-custom skeleton"
+            style="width: 140px; height: 1rem; display: inline-block;"></span>
           <button id="logout-btn-mobile" class="btn btn-sm btn-outline-secondary d-md-none">Log out</button>
         </div>
       </header>
@@ -120,19 +143,47 @@
       <div class="container-fluid p-4">
         <div id="dashboard-alert" class="alert d-none py-2" role="alert"></div>
 
+        <!-- Sticky Quick Jump Navigation Bar -->
+        <div class="card border-0 shadow-sm p-3 mb-4 sticky-top dashboard-quick-jump"
+          style="top: 66px; z-index: 9; border-radius: 16px;">
+          <div class="d-flex align-items-center gap-2 overflow-auto text-nowrap pb-1">
+            <span class="fw-bold small text-muted me-2">⚡ Quick Jump:</span>
+            <a href="#cand-profile-banner-section" class="btn btn-sm text-white rounded-pill fw-semibold shadow-sm"
+              style="background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%); border: none; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);">👤
+              Profile</a>
+            <a href="#candidate-learning-journey-container"
+              class="btn btn-sm btn-outline-primary rounded-pill fw-semibold">🗺️ Learning Roadmap</a>
+            <a href="#dash-applications-section" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold">📋 My
+              Applications</a>
+            <a href="#dash-coding-section" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold">💻 Coding
+              Assessments</a>
+            <a href="#dash-voice-section" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold">🎙️ Voice
+              Interviews</a>
+            <a href="#dash-ats-analysis-card" class="btn btn-sm btn-outline-primary rounded-pill fw-semibold">🧠 ATS
+              Diagnostics</a>
+          </div>
+        </div>
+
         <!-- Modern Candidate Profile Banner Card -->
-        <div class="card border-0 shadow-lg mb-4 overflow-hidden" style="border-radius: 24px; background: var(--ar-card-bg);">
+        <div id="cand-profile-banner-section" class="card border-0 shadow-lg mb-4 overflow-hidden"
+          style="border-radius: 24px; background: var(--ar-card-bg);">
           <div class="candidate-profile-tech-header"></div>
           <div class="card-body p-4 pt-0 position-relative">
             <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
               <div class="d-flex align-items-end gap-3">
-                <img id="cand-profile-photo" src="https://ui-avatars.com/api/?name=Candidate&background=4f46e5&color=fff&size=128" alt="Candidate Avatar" class="rounded-circle avatar-glow-indigo" style="width: 108px; height: 108px; margin-top: -54px; object-fit: cover;" />
+                <img id="cand-profile-photo"
+                  src="https://ui-avatars.com/api/?name=Candidate&background=4f46e5&color=fff&size=128"
+                  alt="Candidate Avatar" class="rounded-circle avatar-glow-indigo"
+                  style="width: 108px; height: 108px; margin-top: -54px; object-fit: cover;" />
                 <div class="mt-2">
                   <div class="d-flex align-items-center gap-2">
                     <h3 id="cand-name-display" class="fw-bold mb-0">Candidate Name</h3>
-                    <span id="cand-student-badge" class="badge bg-primary-subtle text-primary border rounded-pill px-2.5 py-1 small">🎓 College Student</span>
+                    <span id="cand-student-badge"
+                      class="badge bg-primary-subtle text-primary border rounded-pill px-2.5 py-1 small">🎓 College
+                      Student</span>
                   </div>
-                  <p id="cand-headline-display" class="text-secondary fw-medium mb-1">Software Engineer | Full Stack Developer</p>
+                  <p id="cand-headline-display" class="text-secondary fw-medium mb-1">Software Engineer | Full Stack
+                    Developer</p>
                   <div class="d-flex align-items-center gap-2 text-muted small flex-wrap">
                     <span id="cand-location-display">📍 Location</span>
                     <span>•</span>
@@ -148,20 +199,27 @@
               </div>
 
               <div class="d-flex gap-2 flex-wrap">
-                <a href="upload-resume.html" class="btn btn-outline-primary fw-semibold px-3 py-2 hover-lift rounded-pill">📄 Manage Resume</a>
-                <button class="btn btn-primary fw-semibold px-3.5 py-2 hover-lift rounded-pill" data-bs-toggle="modal" data-bs-target="#editCandProfileModal" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); border: none;">✏️ Edit Profile &amp; Academics</button>
+                <a href="upload-resume.html"
+                  class="btn btn-outline-primary fw-semibold px-3 py-2 hover-lift rounded-pill">📄 Manage Resume</a>
+                <button class="btn btn-primary fw-semibold px-3.5 py-2 hover-lift rounded-pill" data-bs-toggle="modal"
+                  data-bs-target="#editCandProfileModal"
+                  style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); border: none;">✏️ Edit Profile
+                  &amp; Academics</button>
               </div>
             </div>
 
             <!-- Social Links & Clickable Buttons (LinkedIn | GitHub | Portfolio) -->
             <div class="d-flex flex-wrap gap-2 pt-3 border-top">
-              <a id="cand-btn-linkedin" href="#" target="_blank" class="btn btn-sm btn-primary fw-semibold d-none" style="background: #0a66c2; border: none; border-radius: 50rem;">
+              <a id="cand-btn-linkedin" href="#" target="_blank" class="btn btn-sm btn-primary fw-semibold d-none"
+                style="background: #0a66c2; border: none; border-radius: 50rem;">
                 <span class="me-1">in</span> LinkedIn
               </a>
-              <a id="cand-btn-github" href="#" target="_blank" class="btn btn-sm btn-dark fw-semibold d-none" style="background: #24292e; border: none; border-radius: 50rem;">
+              <a id="cand-btn-github" href="#" target="_blank" class="btn btn-sm btn-dark fw-semibold d-none"
+                style="background: #24292e; border: none; border-radius: 50rem;">
                 <span class="me-1">💻</span> GitHub
               </a>
-              <a id="cand-btn-portfolio" href="#" target="_blank" class="btn btn-sm btn-success fw-semibold d-none" style="background: #11998e; border: none; border-radius: 50rem;">
+              <a id="cand-btn-portfolio" href="#" target="_blank" class="btn btn-sm btn-success fw-semibold d-none"
+                style="background: #11998e; border: none; border-radius: 50rem;">
                 <span class="me-1">🌐</span> Portfolio
               </a>
             </div>
@@ -181,61 +239,188 @@
                 </div>
                 <div>
                   <div class="candidate-track-badges-group">
-                    <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">Target Course Track</span>
-                    <span class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-15 py-1 px-3 rounded-pill small fw-medium" id="active-course-role-badge">Python Backend Engineer & System Developer</span>
-                    <span class="badge bg-success-subtle text-success border border-success-subtle py-1 px-3 rounded-pill small fw-semibold">Beginner &rarr; Placement Ready</span>
+                    <span class="badge bg-warning text-dark fw-bold px-3 py-1 rounded-pill small">Target Course
+                      Track</span>
+                    <span
+                      class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-15 py-1 px-3 rounded-pill small fw-medium"
+                      id="active-course-role-badge">Python Backend Engineer & System Developer</span>
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle py-1 px-3 rounded-pill small fw-semibold">Beginner
+                      &rarr; Placement Ready</span>
                   </div>
-                  <h4 class="candidate-track-heading" id="active-course-title">Python Programming: Beginner to Placement Ready</h4>
+                  <h4 class="candidate-track-heading" id="active-course-title">Python Programming: Beginner to Placement
+                    Ready</h4>
                   <p class="candidate-track-description" id="active-course-desc">
-                    Complete Python journey from fundamental syntax and data structures to FastAPI microservices, asynchronous programming, intelligent agent architecture, and technical interviews.
+                    Complete Python journey from fundamental syntax and data structures to FastAPI microservices,
+                    asynchronous programming, intelligent agent architecture, and technical interviews.
                   </p>
                 </div>
               </div>
 
               <div class="candidate-track-actions">
                 <!-- Clearly Visible Start Course Button -->
-                <a href="python-course-learning.html" class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-pill shadow-sm d-flex align-items-center gap-2 hover-lift" id="btn-header-start-course" onclick="startCurrentCourse(event)" style="font-size: 0.92rem; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.4); text-decoration: none;">
+                <a href="python-course-learning.html"
+                  class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-pill shadow-sm d-flex align-items-center gap-2 hover-lift"
+                  id="btn-header-start-course" onclick="startCurrentCourse(event)"
+                  style="font-size: 0.92rem; box-shadow: 0 4px 14px rgba(234, 179, 8, 0.4); text-decoration: none;">
                   <span id="btn-header-start-icon">▶️</span>
                   <span id="btn-header-start-text">Start Course</span>
                 </a>
 
                 <!-- Course Selector Dropdown -->
                 <div class="dropdown">
-                  <button class="btn btn-light fw-bold px-4 py-2.5 rounded-pill shadow-sm dropdown-toggle d-flex align-items-center gap-2 hover-lift" type="button" id="courseTrackDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 0.92rem;">
+                  <button
+                    class="btn btn-light fw-bold px-4 py-2.5 rounded-pill shadow-sm dropdown-toggle d-flex align-items-center gap-2 hover-lift"
+                    type="button" id="courseTrackDropdown" data-bs-toggle="dropdown" aria-expanded="false"
+                    style="font-size: 0.92rem;">
                     <span>📚 Switch Course</span>
                   </button>
-                                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-2 rounded-3" id="courseTrackDropdownList" aria-labelledby="courseTrackDropdown" style="min-width: 320px; max-width: 380px;">
+                  <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-2 rounded-3"
+                    id="courseTrackDropdownList" aria-labelledby="courseTrackDropdown"
+                    style="min-width: 320px; max-width: 380px;">
                     <li class="px-2 pb-2 pt-1 border-bottom border-light mb-2">
                       <div class="d-flex align-items-center justify-content-between mb-1">
-                        <span class="dropdown-header text-uppercase fw-bold text-muted p-0" style="font-size: 0.74rem; letter-spacing: 0.8px;">CHOOSE TARGET COURSE TRACK</span>
-                        <span class="badge bg-light text-secondary rounded-pill border" style="font-size: 0.68rem;">14 Tracks</span>
+                        <span class="dropdown-header text-uppercase fw-bold text-muted p-0"
+                          style="font-size: 0.74rem; letter-spacing: 0.8px;">CHOOSE TARGET COURSE TRACK</span>
+                        <span class="badge bg-light text-secondary rounded-pill border" style="font-size: 0.68rem;">14
+                          Tracks</span>
                       </div>
                       <div class="input-group input-group-sm mt-1">
-                        <span class="input-group-text bg-white border-end-0 py-1 ps-2 pe-1 text-muted"><i class="bi bi-search" style="font-size: 0.75rem;"></i></span>
-                        <input type="text" class="form-control form-control-sm border-start-0 py-1 shadow-none" id="searchCourseTrackInput" placeholder="Search track or skill..." oninput="filterCourseTracks(this.value)" onclick="event.stopPropagation();" style="font-size: 0.8rem; background: #fff;">
+                        <span class="input-group-text bg-white border-end-0 py-1 ps-2 pe-1 text-muted"><i
+                            class="bi bi-search" style="font-size: 0.75rem;"></i></span>
+                        <input type="text" class="form-control form-control-sm border-start-0 py-1 shadow-none"
+                          id="searchCourseTrackInput" placeholder="Search track or skill..."
+                          oninput="filterCourseTracks(this.value)" onclick="event.stopPropagation();"
+                          style="font-size: 0.8rem; background: #fff;">
                       </div>
                     </li>
                     <div id="courseTrackOptionsList">
-                      <li class="course-track-item" data-search="java programming most popular for placements"><a class="dropdown-item active" href="#" onclick="switchCandidateCourse('java'); return false;"><span class="course-icon">☕</span><div class="flex-grow-1"><div class="course-title">Java Programming</div><small class="course-subtitle">Most Popular for Placements</small></div><span class="ms-2 text-white small"><i class="bi bi-check2"></i></span></a></li>
-                      <li class="course-track-item" data-search="python full-stack & fast-track"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('python'); return false;"><span class="course-icon">🐍</span><div class="flex-grow-1"><div class="course-title">Python Full-Stack</div><small class="course-subtitle">Core &amp; Fast-Track</small></div></a></li>
-                      <li class="course-track-item" data-search="dsa placement mastery placement essential"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('dsa'); return false;"><span class="course-icon">⚡</span><div class="flex-grow-1"><div class="course-title">DSA Placement Mastery</div><small class="course-subtitle">Placement Essential</small></div></a></li>
-                      <li class="course-track-item" data-search="full-stack web dev high demand"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('web_dev'); return false;"><span class="course-icon">🌐</span><div class="flex-grow-1"><div class="course-title">Full-Stack Web Dev</div><small class="course-subtitle">High Demand</small></div></a></li>
-                      <li class="course-track-item" data-search="machine learning future-ready tech"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('ai_ml'); return false;"><span class="course-icon">📊</span><div class="flex-grow-1"><div class="course-title">Machine Learning & Data Science</div><small class="course-subtitle">Future-Ready Tech</small></div></a></li>
-                      <li class="course-track-item" data-search="data science high salary roles"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('data_science'); return false;"><span class="course-icon">📊</span><div class="flex-grow-1"><div class="course-title">Data Science</div><small class="course-subtitle">High Salary Roles</small></div></a></li>
-                      <li class="course-track-item" data-search="cloud computing cloud architect track"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('cloud_computing'); return false;"><span class="course-icon">☁️</span><div class="flex-grow-1"><div class="course-title">Cloud Computing</div><small class="course-subtitle">Cloud Architect Track</small></div></a></li>
-                      <li class="course-track-item" data-search="aws (amazon web services) top cloud certification"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('aws'); return false;"><span class="course-icon">🚀</span><div class="flex-grow-1"><div class="course-title">AWS (Amazon Web Services)</div><small class="course-subtitle">Top Cloud Certification</small></div></a></li>
-                      <li class="course-track-item" data-search="cybersecurity high demand security"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('cybersecurity'); return false;"><span class="course-icon">🛡️</span><div class="flex-grow-1"><div class="course-title">Cybersecurity</div><small class="course-subtitle">High Demand Security</small></div></a></li>
-                      <li class="course-track-item" data-search="devops ci/cd & kubernetes mastery"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('devops'); return false;"><span class="course-icon">🔄</span><div class="flex-grow-1"><div class="course-title">DevOps</div><small class="course-subtitle">CI/CD & Kubernetes Mastery</small></div></a></li>
-                      <li class="course-track-item" data-search="sql & database management core placement skill"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('sql_db'); return false;"><span class="course-icon">🗄️</span><div class="flex-grow-1"><div class="course-title">SQL & Database Management</div><small class="course-subtitle">Core Placement Skill</small></div></a></li>
-                      <li class="course-track-item" data-search="neural systems cutting-edge & high salary"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('gen_ai'); return false;"><span class="course-icon">✨</span><div class="flex-grow-1"><div class="course-title">Generative Systems & Neural Networks</div><small class="course-subtitle">Cutting-Edge & High Salary</small></div></a></li>
-                      <li class="course-track-item" data-search="deep learning advanced neural research"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('deep_learning'); return false;"><span class="course-icon">🧠</span><div class="flex-grow-1"><div class="course-title">Deep Learning</div><small class="course-subtitle">Advanced Neural Research</small></div></a></li>
-                      <li class="course-track-item" data-search="software testing & qa qa automation & sdet"><a class="dropdown-item " href="#" onclick="switchCandidateCourse('software_testing'); return false;"><span class="course-icon">🧪</span><div class="flex-grow-1"><div class="course-title">Software Testing & QA</div><small class="course-subtitle">QA Automation & SDET</small></div></a></li>
-                      <li id="courseTrackEmptyNotice" class="text-center py-3 text-muted small" style="display: none;">No tracks found matching your search.</li>
+                      <li class="course-track-item" data-search="java programming most popular for placements"><a
+                          class="dropdown-item active" href="#"
+                          onclick="switchCandidateCourse('java'); return false;"><span class="course-icon">☕</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Java Programming</div><small class="course-subtitle">Most Popular
+                              for Placements</small>
+                          </div><span class="ms-2 text-white small"><i class="bi bi-check2"></i></span>
+                        </a></li>
+                      <li class="course-track-item" data-search="python full-stack & fast-track"><a
+                          class="dropdown-item " href="#" onclick="switchCandidateCourse('python'); return false;"><span
+                            class="course-icon">🐍</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Python Full-Stack</div><small class="course-subtitle">Core &amp;
+                              Fast-Track</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="dsa placement mastery placement essential"><a
+                          class="dropdown-item " href="#" onclick="switchCandidateCourse('dsa'); return false;"><span
+                            class="course-icon">⚡</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">DSA Placement Mastery</div><small
+                              class="course-subtitle">Placement Essential</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="full-stack web dev high demand"><a
+                          class="dropdown-item " href="#"
+                          onclick="switchCandidateCourse('web_dev'); return false;"><span class="course-icon">🌐</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Full-Stack Web Dev</div><small class="course-subtitle">High
+                              Demand</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="machine learning future-ready tech"><a
+                          class="dropdown-item " href="#" onclick="switchCandidateCourse('ai_ml'); return false;"><span
+                            class="course-icon">📊</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Machine Learning & Data Science</div><small
+                              class="course-subtitle">Future-Ready Tech</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="data science high salary roles"><a
+                          class="dropdown-item " href="#"
+                          onclick="switchCandidateCourse('data_science'); return false;"><span
+                            class="course-icon">📊</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Data Science</div><small class="course-subtitle">High Salary
+                              Roles</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="cloud computing cloud architect track"><a
+                          class="dropdown-item " href="#"
+                          onclick="switchCandidateCourse('cloud_computing'); return false;"><span
+                            class="course-icon">☁️</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Cloud Computing</div><small class="course-subtitle">Cloud
+                              Architect Track</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="aws (amazon web services) top cloud certification"><a
+                          class="dropdown-item " href="#" onclick="switchCandidateCourse('aws'); return false;"><span
+                            class="course-icon">🚀</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">AWS (Amazon Web Services)</div><small class="course-subtitle">Top
+                              Cloud Certification</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="cybersecurity high demand security"><a
+                          class="dropdown-item " href="#"
+                          onclick="switchCandidateCourse('cybersecurity'); return false;"><span
+                            class="course-icon">🛡️</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Cybersecurity</div><small class="course-subtitle">High Demand
+                              Security</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="devops ci/cd & kubernetes mastery"><a
+                          class="dropdown-item " href="#" onclick="switchCandidateCourse('devops'); return false;"><span
+                            class="course-icon">🔄</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">DevOps</div><small class="course-subtitle">CI/CD & Kubernetes
+                              Mastery</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="sql & database management core placement skill"><a
+                          class="dropdown-item " href="#" onclick="switchCandidateCourse('sql_db'); return false;"><span
+                            class="course-icon">🗄️</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">SQL & Database Management</div><small class="course-subtitle">Core
+                              Placement Skill</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="neural systems cutting-edge & high salary"><a
+                          class="dropdown-item " href="#" onclick="switchCandidateCourse('gen_ai'); return false;"><span
+                            class="course-icon">✨</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Generative Systems & Neural Networks</div><small
+                              class="course-subtitle">Cutting-Edge & High Salary</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="deep learning advanced neural research"><a
+                          class="dropdown-item " href="#"
+                          onclick="switchCandidateCourse('deep_learning'); return false;"><span
+                            class="course-icon">🧠</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Deep Learning</div><small class="course-subtitle">Advanced Neural
+                              Research</small>
+                          </div>
+                        </a></li>
+                      <li class="course-track-item" data-search="software testing & qa qa automation & sdet"><a
+                          class="dropdown-item " href="#"
+                          onclick="switchCandidateCourse('software_testing'); return false;"><span
+                            class="course-icon">🧪</span>
+                          <div class="flex-grow-1">
+                            <div class="course-title">Software Testing & QA</div><small class="course-subtitle">QA
+                              Automation & SDET</small>
+                          </div>
+                        </a></li>
+                      <li id="courseTrackEmptyNotice" class="text-center py-3 text-muted small" style="display: none;">
+                        No tracks found matching your search.</li>
                     </div>
                   </ul>
                 </div>
 
-                <a href="course-learning.html?course=python" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-semibold shadow-sm d-flex align-items-center gap-2 hover-lift" id="btn-header-syllabus-link" style="font-size: 0.92rem; text-decoration: none;">
+                <a href="course-learning.html?course=python"
+                  class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-semibold shadow-sm d-flex align-items-center gap-2 hover-lift"
+                  id="btn-header-syllabus-link" style="font-size: 0.92rem; text-decoration: none;">
                   <span>📖 Full Syllabus &amp; Topics</span>
                 </a>
               </div>
@@ -258,7 +443,8 @@
               <div class="col-6 col-md-3">
                 <div class="candidate-track-highlight-item">
                   <span class="highlight-icon">🚀</span>
-                  <span><strong class="text-white">Real-World Projects</strong> <span id="active-course-projects-badge">(FastAPI &amp; Microservices)</span></span>
+                  <span><strong class="text-white">Real-World Projects</strong> <span
+                      id="active-course-projects-badge">(FastAPI &amp; Microservices)</span></span>
                 </div>
               </div>
               <div class="col-6 col-md-3">
@@ -271,31 +457,42 @@
           </div>
 
           <!-- Top Next Step Guidance Banner -->
-          <div class="card border-0 shadow-sm p-3 px-4 mb-4 rounded-4" style="background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%); border-left: 5px solid #4f46e5 !important;">
+          <div class="card border-0 shadow-sm p-3 px-4 mb-4 rounded-4"
+            style="background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%); border-left: 5px solid #4f46e5 !important;">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
               <div class="d-flex align-items-center gap-3">
-                <div class="rounded-circle p-2 px-3 text-white shadow-sm" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); font-size: 1.25rem;">
+                <div class="rounded-circle p-2 px-3 text-white shadow-sm"
+                  style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); font-size: 1.25rem;">
                   🚀
                 </div>
                 <div>
                   <div class="d-flex align-items-center gap-2 mb-0.5">
-                    <span class="badge bg-primary-subtle text-primary border rounded-pill px-2.5 py-0.5 small fw-bold">Stage-Gate Journey</span>
-                    <h6 class="fw-bold mb-0 text-dark" id="journey-next-step-title">Phase 1: Foundations (0% Completed)</h6>
+                    <span
+                      class="badge bg-primary-subtle text-primary border rounded-pill px-2.5 py-0.5 small fw-bold">Stage-Gate
+                      Journey</span>
+                    <h6 class="fw-bold mb-0 text-dark" id="journey-next-step-title">Phase 1: Foundations (0% Completed)
+                    </h6>
                   </div>
                   <p class="text-muted small mb-0" id="journey-next-step-guidance">
-                    Strengthen your core concepts. Master beginner foundations first, then advance to Core Skills, Practical Projects, and Course Interview Prep.
+                    Strengthen your core concepts. Master beginner foundations first, then advance to Core Skills,
+                    Practical Projects, and Course Interview Prep.
                   </p>
                 </div>
               </div>
               <div class="d-flex align-items-center gap-2 flex-wrap">
-                <a href="python-course-learning.html" class="btn btn-primary rounded-pill px-3.5 py-2 fw-bold shadow-sm d-flex align-items-center gap-1.5" id="btn-journey-start-course" onclick="startCurrentCourse(event)" style="text-decoration: none;">
+                <a href="python-course-learning.html"
+                  class="btn btn-primary rounded-pill px-3.5 py-2 fw-bold shadow-sm d-flex align-items-center gap-1.5"
+                  id="btn-journey-start-course" onclick="startCurrentCourse(event)" style="text-decoration: none;">
                   <span id="btn-journey-start-icon">▶️</span>
                   <span id="btn-journey-start-text">Start Course</span>
                 </a>
-                <button type="button" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold shadow-sm d-flex align-items-center gap-1.5" onclick="openCourseCurriculumModal()">
+                <button type="button"
+                  class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold shadow-sm d-flex align-items-center gap-1.5"
+                  onclick="openCourseCurriculumModal()">
                   <span>📖 Syllabus</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-1.5" title="Reset learning progress" onclick="resetLearningDashboard()">
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-1.5"
+                  title="Reset learning progress" onclick="resetLearningDashboard()">
                   🔄 Reset
                 </button>
               </div>
@@ -303,24 +500,31 @@
           </div>
 
           <!-- Placement Compass Spotlight Banner -->
-          <div class="card border-0 shadow-sm p-3 px-4 mb-4 rounded-4" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%); color: #ffffff;">
+          <div class="card border-0 shadow-sm p-3 px-4 mb-4 rounded-4"
+            style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%); color: #ffffff;">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
               <div class="d-flex align-items-center gap-3">
-                <div class="rounded-circle p-2 px-3 text-white shadow-sm" style="background: rgba(255,255,255,0.15); font-size: 1.4rem;">
+                <div class="rounded-circle p-2 px-3 text-white shadow-sm"
+                  style="background: rgba(255,255,255,0.15); font-size: 1.4rem;">
                   🧭
                 </div>
                 <div>
                   <div class="d-flex align-items-center gap-2 mb-0.5">
-                    <span class="badge bg-warning text-dark border-0 rounded-pill px-2.5 py-0.5 small fw-bold">NEW FEATURE</span>
-                    <h6 class="fw-bold mb-0 text-white">Placement Compass: Predict Your Dream, Target &amp; Safe Companies</h6>
+                    <span class="badge bg-warning text-dark border-0 rounded-pill px-2.5 py-0.5 small fw-bold">NEW
+                      FEATURE</span>
+                    <h6 class="fw-bold mb-0 text-white">Placement Compass: Predict Your Dream, Target &amp; Safe
+                      Companies</h6>
                   </div>
                   <p class="text-white-50 small mb-0">
-                    AdmissionCompass-inspired intelligence: Check your CGPA/aptitude cutoffs, compare 3 companies side-by-side (Base CTC vs ESOPs vs Culture), and sync drive dates to Google Calendar!
+                    AdmissionCompass-inspired intelligence: Check your CGPA/aptitude cutoffs, compare 3 companies
+                    side-by-side (Base CTC vs ESOPs vs Culture), and sync drive dates to Google Calendar!
                   </p>
                 </div>
               </div>
               <div class="d-flex align-items-center gap-2 flex-wrap">
-                <a href="placement-compass.html" class="btn btn-warning rounded-pill px-3.5 py-2 fw-bold shadow-sm d-flex align-items-center gap-1.5" style="text-decoration: none;">
+                <a href="placement-compass.html"
+                  class="btn btn-warning rounded-pill px-3.5 py-2 fw-bold shadow-sm d-flex align-items-center gap-1.5"
+                  style="text-decoration: none;">
                   <span>🎯 Open Placement Compass &rarr;</span>
                 </a>
               </div>
@@ -334,7 +538,8 @@
               <div class="journey-card">
                 <div class="journey-card-header">
                   <h5 class="journey-card-title">Your 90-Day Roadmap</h5>
-                  <span class="badge bg-primary-subtle text-primary rounded-pill small fw-semibold" id="roadmap-overall-badge">0% Total</span>
+                  <span class="badge bg-primary-subtle text-primary rounded-pill small fw-semibold"
+                    id="roadmap-overall-badge">0% Total</span>
                 </div>
 
                 <!-- Vertical Timeline -->
@@ -344,7 +549,8 @@
                 </div>
 
                 <div class="mt-auto pt-3 border-top border-light">
-                  <a href="javascript:void(0)" onclick="openFullRoadmapScheduleModal(event)" class="journey-footer-link">
+                  <a href="javascript:void(0)" onclick="openFullRoadmapScheduleModal(event)"
+                    class="journey-footer-link">
                     <span>View Full Roadmap</span>
                     <span>&rarr;</span>
                   </a>
@@ -357,7 +563,8 @@
               <div class="journey-card">
                 <div class="journey-card-header">
                   <h5 class="journey-card-title">Top Recommendations for You</h5>
-                  <span class="badge bg-primary-subtle text-primary rounded-pill small fw-semibold" id="recommendations-overall-badge">0% Avg</span>
+                  <span class="badge bg-primary-subtle text-primary rounded-pill small fw-semibold"
+                    id="recommendations-overall-badge">0% Avg</span>
                 </div>
 
                 <!-- Recommendations List -->
@@ -367,7 +574,8 @@
                 </div>
 
                 <div class="mt-auto pt-3 border-top border-light">
-                  <a href="javascript:void(0)" onclick="openFullRoadmapScheduleModal(event)" class="journey-footer-link">
+                  <a href="javascript:void(0)" onclick="openFullRoadmapScheduleModal(event)"
+                    class="journey-footer-link">
                     <span>View All Recommendations</span>
                     <span>&rarr;</span>
                   </a>
@@ -380,7 +588,8 @@
               <div class="journey-card">
                 <div class="journey-card-header">
                   <div class="d-flex align-items-center gap-2">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                       <line x1="16" y1="2" x2="16" y2="6"></line>
                       <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -389,14 +598,16 @@
                     <h5 class="journey-card-title">Today's Plan</h5>
                   </div>
                   <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-success-subtle text-success rounded-pill small fw-semibold" id="today-plan-progress-badge">0% Completed</span>
+                    <span class="badge bg-success-subtle text-success rounded-pill small fw-semibold"
+                      id="today-plan-progress-badge">0% Completed</span>
                     <span class="text-muted small fw-medium" id="journey-today-date">Oct 28, 2026</span>
                   </div>
                 </div>
 
                 <!-- Daily Plan Mini Progress Bar -->
                 <div class="progress mb-2" style="height: 4px; border-radius: 999px; background: #f1f5f9;">
-                  <div class="progress-bar bg-success" id="today-plan-progress-bar" style="width: 0%; border-radius: 999px;"></div>
+                  <div class="progress-bar bg-success" id="today-plan-progress-bar"
+                    style="width: 0%; border-radius: 999px;"></div>
                 </div>
 
                 <!-- Today's Plan Tasks -->
@@ -406,7 +617,8 @@
                 </div>
 
                 <div class="mt-auto pt-3 border-top border-light">
-                  <a href="javascript:void(0)" onclick="openFullRoadmapScheduleModal(event)" class="journey-footer-link">
+                  <a href="javascript:void(0)" onclick="openFullRoadmapScheduleModal(event)"
+                    class="journey-footer-link">
                     <span>View Full Plan</span>
                     <span>&rarr;</span>
                   </a>
@@ -429,14 +641,16 @@
                   <div class="col-6 col-sm-3">
                     <div class="recent-stat-box">
                       <div class="recent-stat-icon purple">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
                           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                           <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                         </svg>
                       </div>
                       <div>
                         <div class="text-secondary small fw-medium" style="font-size: 0.78rem;">Courses Completed</div>
-                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;" id="journey-stat-courses">0</div>
+                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;" id="journey-stat-courses">0
+                        </div>
                         <div class="fw-semibold text-success" style="font-size: 0.72rem;">+1 this week</div>
                       </div>
                     </div>
@@ -446,13 +660,15 @@
                   <div class="col-6 col-sm-3">
                     <div class="recent-stat-box">
                       <div class="recent-stat-icon purple">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
                           <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                         </svg>
                       </div>
                       <div>
                         <div class="text-secondary small fw-medium" style="font-size: 0.78rem;">Projects Built</div>
-                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;" id="journey-stat-projects">0</div>
+                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;" id="journey-stat-projects">0
+                        </div>
                         <div class="fw-semibold text-success" style="font-size: 0.72rem;">+1 this week</div>
                       </div>
                     </div>
@@ -462,14 +678,16 @@
                   <div class="col-6 col-sm-3">
                     <div class="recent-stat-box">
                       <div class="recent-stat-icon purple">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
                           <circle cx="12" cy="12" r="10"></circle>
                           <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
                       </div>
                       <div>
                         <div class="text-secondary small fw-medium" style="font-size: 0.78rem;">Hours Learned</div>
-                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;" id="journey-stat-hours">0.0</div>
+                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;" id="journey-stat-hours">0.0
+                        </div>
                         <div class="fw-semibold text-success" style="font-size: 0.72rem;">+4.5 this week</div>
                       </div>
                     </div>
@@ -479,13 +697,18 @@
                   <div class="col-6 col-sm-3">
                     <div class="recent-stat-box">
                       <div class="recent-stat-icon orange">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b" stroke-width="1"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <path
+                            d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z">
+                          </path>
                         </svg>
                       </div>
                       <div>
                         <div class="text-secondary small fw-medium" style="font-size: 0.78rem;">Streak</div>
-                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;"><span id="journey-stat-streak">1</span> <span class="fw-normal text-muted" style="font-size: 0.95rem;">days</span></div>
+                        <div class="fw-bold text-dark lh-1 my-1" style="font-size: 1.5rem;"><span
+                            id="journey-stat-streak">1</span> <span class="fw-normal text-muted"
+                            style="font-size: 0.95rem;">days</span></div>
                         <div class="text-muted small" style="font-size: 0.72rem;">Active Daily Habit</div>
                       </div>
                     </div>
@@ -521,10 +744,12 @@
             <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
               <div class="modal-header border-bottom p-4 pb-3">
                 <div class="d-flex align-items-center gap-3">
-                  <div id="stage-modal-icon" class="fs-3 p-2.5 rounded-3 bg-light shadow-sm" style="line-height: 1;">🚀</div>
+                  <div id="stage-modal-icon" class="fs-3 p-2.5 rounded-3 bg-light shadow-sm" style="line-height: 1;">🚀
+                  </div>
                   <div>
                     <h5 class="modal-title fw-bold text-dark mb-0" id="stage-modal-title">Phase Details</h5>
-                    <span id="stage-modal-level-badge" class="badge bg-primary-subtle text-primary rounded-pill small">Beginner Level</span>
+                    <span id="stage-modal-level-badge"
+                      class="badge bg-primary-subtle text-primary rounded-pill small">Beginner Level</span>
                   </div>
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -533,7 +758,8 @@
                 <!-- Content dynamically injected -->
               </div>
               <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-3"
+                  data-bs-dismiss="modal">Close</button>
                 <div class="d-flex gap-2" id="stage-modal-actions">
                   <!-- Dynamic action buttons -->
                 </div>
@@ -543,133 +769,165 @@
         </div>
 
         <!-- Campus Placement Readiness & Preparation Streak Banner -->
-        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-readiness-card" style="border-radius: 20px; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border-left: 5px solid #10b981 !important;">
+        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-readiness-card"
+          style="border-radius: 20px; background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border-left: 5px solid #10b981 !important;">
           <div class="card-body p-4">
             <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
               <div class="d-flex align-items-center gap-3">
-                <div class="p-3 rounded-circle text-white shadow-sm" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.75rem;">
+                <div class="p-3 rounded-circle text-white shadow-sm"
+                  style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.75rem;">
                   🎯
                 </div>
 
-        <!-- COURSE CURRICULUM, EXERCISES & PLACEMENT GUIDANCE MODAL -->
-        <div class="modal fade" id="courseCurriculumModal" tabindex="-1" aria-hidden="true">
-          <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
-            <div class="modal-content border-0 shadow-lg" style="border-radius: 24px;">
-              <div class="modal-header border-bottom p-4 pb-3" style="background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);">
-                <div class="d-flex align-items-center gap-3">
-                  <div class="fs-3 p-2.5 rounded-3 bg-white border shadow-sm" style="line-height: 1;">📚</div>
-                  <div>
-                    <h5 class="modal-title fw-bold text-dark mb-0" id="curriculum-modal-title">Course Learning Roadmap &amp; Guidance</h5>
-                    <span id="curriculum-modal-role" class="badge bg-primary-subtle text-primary rounded-pill small mt-1">Placement Ready Track</span>
-                  </div>
-                </div>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div class="modal-body p-4" id="curriculum-modal-body">
-                <!-- Content dynamically injected via renderCurriculumModalContent -->
-              </div>
-              <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
-                <div class="d-flex gap-2">
-                  <a href="study-materials.html" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
-                    📖 Open Study Library
-                  </a>
-                  <a href="coding-assessment.html" class="btn btn-primary rounded-pill px-4 fw-bold">
-                    💻 Open Coding Lab &rarr;
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- STEP-BY-STEP TOPIC LEARNING MODAL -->
-        <div class="modal fade" id="stepByStepLearningModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-          <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
-            <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; min-height: 85vh;">
-              <!-- Header -->
-              <div class="modal-header border-bottom p-3 px-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
-                <div class="d-flex align-items-center justify-content-between w-100 flex-wrap gap-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <span class="fs-3 p-2 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-15" id="step-modal-course-icon">🐍</span>
-                    <div>
-                      <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                        <span class="badge bg-warning text-dark px-2.5 py-0.5 rounded-pill small fw-bold" id="step-modal-stage-badge">Stage 1: Fundamentals</span>
-                        <span class="badge bg-white bg-opacity-15 text-white border border-white border-opacity-20 rounded-pill px-2.5 py-0.5 small" id="step-modal-module-badge">Module 1 of 8</span>
-                        <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small" id="step-modal-topic-status">Topic In Progress</span>
+                <!-- COURSE CURRICULUM, EXERCISES & PLACEMENT GUIDANCE MODAL -->
+                <div class="modal fade" id="courseCurriculumModal" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+                    <div class="modal-content border-0 shadow-lg" style="border-radius: 24px;">
+                      <div class="modal-header border-bottom p-4 pb-3"
+                        style="background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);">
+                        <div class="d-flex align-items-center gap-3">
+                          <div class="fs-3 p-2.5 rounded-3 bg-white border shadow-sm" style="line-height: 1;">📚</div>
+                          <div>
+                            <h5 class="modal-title fw-bold text-dark mb-0" id="curriculum-modal-title">Course Learning
+                              Roadmap &amp; Guidance</h5>
+                            <span id="curriculum-modal-role"
+                              class="badge bg-primary-subtle text-primary rounded-pill small mt-1">Placement Ready
+                              Track</span>
+                          </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                       </div>
-                      <h5 class="modal-title fw-bold text-white mb-0" id="step-modal-course-title">Python Programming: Beginner to Placement Ready</h5>
-                    </div>
-                  </div>
-
-                  <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1.5 fw-semibold d-flex align-items-center gap-1.5" id="btn-toggle-outline" onclick="toggleTopicIndexDrawer()">
-                      <span>📑 Topic Outline</span>
-                    </button>
-                    <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Thin animated course progress bar -->
-              <div class="progress" style="height: 6px; border-radius: 0; background: rgba(0,0,0,0.06);">
-                <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" id="step-modal-progress-bar" role="progressbar" style="width: 10%;"></div>
-              </div>
-
-              <!-- Body with Lesson Content & Sidebar Outline -->
-              <div class="modal-body p-0">
-                <div class="row g-0 h-100">
-                  <!-- Main Topic Lesson Card -->
-                  <div class="col-12 col-lg-8 col-xl-8.5 p-4 p-md-5 overflow-auto" id="step-lesson-viewport" style="max-height: 72vh;">
-                    <div id="step-topic-content-container">
-                      <div class="text-center py-5">
-                        <div class="spinner-border text-primary mb-3"></div>
-                        <h6 class="text-muted">Loading step-by-step topic lesson...</h6>
+                      <div class="modal-body p-4" id="curriculum-modal-body">
+                        <!-- Content dynamically injected via renderCurriculumModalContent -->
+                      </div>
+                      <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4"
+                          data-bs-dismiss="modal">Close</button>
+                        <div class="d-flex gap-2">
+                          <a href="study-materials.html" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+                            📖 Open Study Library
+                          </a>
+                          <a href="coding-assessment.html" class="btn btn-primary rounded-pill px-4 fw-bold">
+                            💻 Open Coding Lab &rarr;
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  <!-- Right Topics Outline Sidebar -->
-                  <div class="col-12 col-lg-4 col-xl-3.5 border-start bg-light p-3 p-md-4 overflow-auto" id="step-topics-sidebar" style="max-height: 72vh;">
-                    <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-                      <span class="fw-bold text-dark small text-uppercase" style="letter-spacing: 0.5px;">Curriculum Outline</span>
-                      <span class="badge bg-primary text-white rounded-pill small" id="step-outline-count-badge">8 Modules</span>
-                    </div>
-                    <div class="d-flex flex-column gap-2" id="step-outline-modules-list">
-                      <!-- Dynamically rendered modules and topics list -->
+                <!-- STEP-BY-STEP TOPIC LEARNING MODAL -->
+                <div class="modal fade" id="stepByStepLearningModal" tabindex="-1" aria-hidden="true"
+                  data-bs-backdrop="static">
+                  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+                    <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; min-height: 85vh;">
+                      <!-- Header -->
+                      <div class="modal-header border-bottom p-3 px-4"
+                        style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
+                        <div class="d-flex align-items-center justify-content-between w-100 flex-wrap gap-2">
+                          <div class="d-flex align-items-center gap-3">
+                            <span
+                              class="fs-3 p-2 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-15"
+                              id="step-modal-course-icon">🐍</span>
+                            <div>
+                              <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                <span class="badge bg-warning text-dark px-2.5 py-0.5 rounded-pill small fw-bold"
+                                  id="step-modal-stage-badge">Stage 1: Fundamentals</span>
+                                <span
+                                  class="badge bg-white bg-opacity-15 text-white border border-white border-opacity-20 rounded-pill px-2.5 py-0.5 small"
+                                  id="step-modal-module-badge">Module 1 of 8</span>
+                                <span class="badge bg-success text-white rounded-pill px-2.5 py-0.5 small"
+                                  id="step-modal-topic-status">Topic In Progress</span>
+                              </div>
+                              <h5 class="modal-title fw-bold text-white mb-0" id="step-modal-course-title">Python
+                                Programming: Beginner to Placement Ready</h5>
+                            </div>
+                          </div>
+
+                          <div class="d-flex align-items-center gap-2">
+                            <button type="button"
+                              class="btn btn-sm btn-outline-light rounded-pill px-3 py-1.5 fw-semibold d-flex align-items-center gap-1.5"
+                              id="btn-toggle-outline" onclick="toggleTopicIndexDrawer()">
+                              <span>📑 Topic Outline</span>
+                            </button>
+                            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="modal"
+                              aria-label="Close"></button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Thin animated course progress bar -->
+                      <div class="progress" style="height: 6px; border-radius: 0; background: rgba(0,0,0,0.06);">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
+                          id="step-modal-progress-bar" role="progressbar" style="width: 10%;"></div>
+                      </div>
+
+                      <!-- Body with Lesson Content & Sidebar Outline -->
+                      <div class="modal-body p-0">
+                        <div class="row g-0 h-100">
+                          <!-- Main Topic Lesson Card -->
+                          <div class="col-12 col-lg-8 col-xl-8.5 p-4 p-md-5 overflow-auto" id="step-lesson-viewport"
+                            style="max-height: 72vh;">
+                            <div id="step-topic-content-container">
+                              <div class="text-center py-5">
+                                <div class="spinner-border text-primary mb-3"></div>
+                                <h6 class="text-muted">Loading step-by-step topic lesson...</h6>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- Right Topics Outline Sidebar -->
+                          <div class="col-12 col-lg-4 col-xl-3.5 border-start bg-light p-3 p-md-4 overflow-auto"
+                            id="step-topics-sidebar" style="max-height: 72vh;">
+                            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                              <span class="fw-bold text-dark small text-uppercase"
+                                style="letter-spacing: 0.5px;">Curriculum Outline</span>
+                              <span class="badge bg-primary text-white rounded-pill small"
+                                id="step-outline-count-badge">8 Modules</span>
+                            </div>
+                            <div class="d-flex flex-column gap-2" id="step-outline-modules-list">
+                              <!-- Dynamically rendered modules and topics list -->
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Footer Navigation Bar -->
+                      <div
+                        class="modal-footer border-top p-3 px-4 d-flex justify-content-between align-items-center bg-white">
+                        <button type="button"
+                          class="btn btn-outline-secondary rounded-pill px-3.5 py-2 fw-semibold d-flex align-items-center gap-1.5"
+                          id="btn-step-prev" onclick="goToPreviousTopic()">
+                          <span>⬅</span>
+                          <span>Previous Topic</span>
+                        </button>
+
+                        <div class="d-flex align-items-center gap-2 text-muted small fw-semibold">
+                          <span id="step-modal-nav-indicator">Topic 1 of 35</span>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                          <button type="button"
+                            class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm d-flex align-items-center gap-2"
+                            id="btn-step-next" onclick="completeAndGoToNextTopic()">
+                            <span id="btn-step-next-text">✓ Complete &amp; Next Topic</span>
+                            <span>➔</span>
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <!-- Footer Navigation Bar -->
-              <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between align-items-center bg-white">
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-3.5 py-2 fw-semibold d-flex align-items-center gap-1.5" id="btn-step-prev" onclick="goToPreviousTopic()">
-                  <span>⬅</span>
-                  <span>Previous Topic</span>
-                </button>
-
-                <div class="d-flex align-items-center gap-2 text-muted small fw-semibold">
-                  <span id="step-modal-nav-indicator">Topic 1 of 35</span>
-                </div>
-
-                <div class="d-flex align-items-center gap-2">
-                  <button type="button" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm d-flex align-items-center gap-2" id="btn-step-next" onclick="completeAndGoToNextTopic()">
-                    <span id="btn-step-next-text">✓ Complete &amp; Next Topic</span>
-                    <span>➔</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
 
 
                 <div>
                   <div class="d-flex align-items-center gap-2 mb-1">
                     <h5 class="fw-bold mb-0 text-dark">Placement Readiness Score</h5>
-                    <span id="readiness-score-badge" class="badge bg-success-subtle text-success border px-2.5 py-1 rounded-pill fw-bold">Calculating...</span>
-                    <span id="readiness-streak-badge" class="badge bg-warning-subtle text-warning border px-2.5 py-1 rounded-pill fw-bold">🔥 1 Day Streak</span>
+                    <span id="readiness-score-badge"
+                      class="badge bg-success-subtle text-success border px-2.5 py-1 rounded-pill fw-bold">Calculating...</span>
+                    <span id="readiness-streak-badge"
+                      class="badge bg-warning-subtle text-warning border px-2.5 py-1 rounded-pill fw-bold">🔥 1 Day
+                      Streak</span>
                   </div>
                   <p class="text-muted small mb-0" id="readiness-summary-desc">
                     Composite score based on Aptitude tests, Coding challenges, Resume ATS, and Mock Interviews.
@@ -685,7 +943,8 @@
                 <a href="study-materials.html" class="btn btn-sm btn-outline-primary fw-bold px-3 py-2 rounded-pill">
                   📚 Study Materials &rarr;
                 </a>
-                <a href="coding-assessment.html" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-2 rounded-pill">
+                <a href="coding-assessment.html"
+                  class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-2 rounded-pill">
                   💻 Coding Lab
                 </a>
                 <a href="interview.html" class="btn btn-sm btn-outline-secondary fw-semibold px-3 py-2 rounded-pill">
@@ -701,7 +960,8 @@
                 <span id="readiness-pct-text">0% Ready</span>
               </div>
               <div class="progress mb-3" style="height: 12px; border-radius: 6px;">
-                <div id="readiness-progress-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                <div id="readiness-progress-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%"
+                  aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
 
               <div class="row g-3 text-center">
@@ -735,65 +995,87 @@
         </div>
 
         <!-- Campus Placement Hub: Company Intelligence & 13 In-App Textbooks Banner -->
-        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-campus-intelligence-card" style="border-radius: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1e3a8a 100%); color: #ffffff;">
+        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-campus-intelligence-card"
+          style="border-radius: 20px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #1e3a8a 100%); color: #ffffff;">
           <div class="card-body p-4 p-md-5 position-relative">
-            <div class="position-absolute top-0 end-0 p-4 opacity-10 fs-1 d-none d-md-block" style="font-size: 8rem !important; line-height: 1; pointer-events: none;">🎓</div>
-            
+            <div class="position-absolute top-0 end-0 p-4 opacity-10 fs-1 d-none d-md-block"
+              style="font-size: 8rem !important; line-height: 1; pointer-events: none;">🎓</div>
+
             <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
-              <span class="badge bg-warning text-dark px-3 py-1.5 fw-bold rounded-pill shadow-sm" style="font-size: 0.8rem;">✨ ALL-IN-ONE CAMPUS PLATFORM</span>
-              <span class="badge bg-white bg-opacity-15 text-white px-3 py-1.5 rounded-pill border border-white border-opacity-25 fw-semibold">🏢 12 Top Companies Analyzed</span>
-              <span class="badge bg-white bg-opacity-15 text-white px-3 py-1.5 rounded-pill border border-white border-opacity-25 fw-semibold">📚 13 Prescribed Textbooks</span>
-              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill fw-bold small">⚡ 30s Speed Protocols</span>
+              <span class="badge bg-warning text-dark px-3 py-1.5 fw-bold rounded-pill shadow-sm"
+                style="font-size: 0.8rem;">✨ ALL-IN-ONE CAMPUS PLATFORM</span>
+              <span
+                class="badge bg-white bg-opacity-15 text-white px-3 py-1.5 rounded-pill border border-white border-opacity-25 fw-semibold">🏢
+                12 Top Companies Analyzed</span>
+              <span
+                class="badge bg-white bg-opacity-15 text-white px-3 py-1.5 rounded-pill border border-white border-opacity-25 fw-semibold">📚
+                13 Prescribed Textbooks</span>
+              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill fw-bold small">⚡ 30s Speed
+                Protocols</span>
             </div>
 
             <div class="row align-items-center g-4">
               <div class="col-lg-8">
                 <h3 class="fw-bold mb-2 text-white">Campus Interview Training Platform</h3>
                 <p class="text-white-50 mb-4" style="line-height: 1.6; max-width: 720px;">
-                  Complete structured learning experience with zero external searches. Analyze aptitude questions, sectional cutoffs, and 4-week preparation strategies for top recruiters (TCS, Infosys, Amazon, Google, Microsoft, Zoho, etc.), and read all 13 core computer science &amp; aptitude textbooks directly in our in-app reader.
+                  Complete structured learning experience with zero external searches. Analyze aptitude questions,
+                  sectional cutoffs, and 4-week preparation strategies for top recruiters (TCS, Infosys, Amazon, Google,
+                  Microsoft, Zoho, etc.), and read all 13 core computer science &amp; aptitude textbooks directly in our
+                  in-app reader.
                 </p>
 
                 <div class="row g-3 mb-4">
                   <div class="col-sm-6 col-md-4">
-                    <div class="p-3 rounded-3 h-100" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);">
+                    <div class="p-3 rounded-3 h-100"
+                      style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);">
                       <div class="fs-4 mb-1">🏢</div>
                       <div class="fw-bold text-white small">Company Exam Patterns</div>
-                      <div class="text-white-50" style="font-size: 0.75rem;">Weightages, cutoffs, selection rounds &amp; analyzed questions</div>
+                      <div class="text-white-50" style="font-size: 0.75rem;">Weightages, cutoffs, selection rounds &amp;
+                        analyzed questions</div>
                     </div>
                   </div>
                   <div class="col-sm-6 col-md-4">
-                    <div class="p-3 rounded-3 h-100" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);">
+                    <div class="p-3 rounded-3 h-100"
+                      style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);">
                       <div class="fs-4 mb-1">📖</div>
                       <div class="fw-bold text-white small">In-App Textbook Reader</div>
-                      <div class="text-white-50" style="font-size: 0.75rem;">OS, CN, DBMS, DSA, SQL, Quant, Reasoning, Verbal &amp; Python</div>
+                      <div class="text-white-50" style="font-size: 0.75rem;">OS, CN, DBMS, DSA, SQL, Quant, Reasoning,
+                        Verbal &amp; Python</div>
                     </div>
                   </div>
                   <div class="col-sm-6 col-md-4">
-                    <div class="p-3 rounded-3 h-100" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);">
+                    <div class="p-3 rounded-3 h-100"
+                      style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);">
                       <div class="fs-4 mb-1">⚡</div>
                       <div class="fw-bold text-white small">Timed Mock Tests</div>
-                      <div class="text-white-50" style="font-size: 0.75rem;">Strict 30s/question placement speed exam simulation</div>
+                      <div class="text-white-50" style="font-size: 0.75rem;">Strict 30s/question placement speed exam
+                        simulation</div>
                     </div>
                   </div>
                 </div>
 
                 <div class="d-flex align-items-center gap-3 flex-wrap">
-                  <a href="study-materials.html" class="btn btn-warning fw-bold px-4 py-2.5 rounded-pill shadow text-dark d-inline-flex align-items-center gap-2 hover-lift">
+                  <a href="study-materials.html"
+                    class="btn btn-warning fw-bold px-4 py-2.5 rounded-pill shadow text-dark d-inline-flex align-items-center gap-2 hover-lift">
                     <span>🚀 Open Campus Learning Hub</span>
                     <span>&rarr;</span>
                   </a>
-                  <a href="study-materials.html#company-pane" class="btn btn-outline-light fw-semibold px-3 py-2.5 rounded-pill hover-lift">
+                  <a href="study-materials.html#company-pane"
+                    class="btn btn-outline-light fw-semibold px-3 py-2.5 rounded-pill hover-lift">
                     🏢 Company Intelligence &amp; Mocks
                   </a>
-                  <a href="study-materials.html#my-track-pane" class="btn btn-outline-light fw-semibold px-3 py-2.5 rounded-pill hover-lift">
+                  <a href="study-materials.html#my-track-pane"
+                    class="btn btn-outline-light fw-semibold px-3 py-2.5 rounded-pill hover-lift">
                     📚 In-App Prescribed Books
                   </a>
                 </div>
               </div>
 
               <div class="col-lg-4 text-center d-none d-lg-block">
-                <div class="p-4 rounded-4" style="background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1);">
-                  <div class="text-white-50 small mb-2 text-uppercase fw-semibold" style="letter-spacing: 0.05em;">Placement Library Coverage</div>
+                <div class="p-4 rounded-4"
+                  style="background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.1);">
+                  <div class="text-white-50 small mb-2 text-uppercase fw-semibold" style="letter-spacing: 0.05em;">
+                    Placement Library Coverage</div>
                   <div class="d-flex justify-content-around text-center py-2 mb-3">
                     <div>
                       <div class="fs-3 fw-bold text-warning">12</div>
@@ -809,7 +1091,8 @@
                     </div>
                   </div>
                   <div class="small text-white-50" style="font-size: 0.75rem; line-height: 1.5;">
-                    Covers TCS, Infosys, Cognizant, Accenture, Amazon, Google, Microsoft, and more with verified chapter-grounded practice banks.
+                    Covers TCS, Infosys, Cognizant, Accenture, Amazon, Google, Microsoft, and more with verified
+                    chapter-grounded practice banks.
                   </div>
                 </div>
               </div>
@@ -819,27 +1102,40 @@
         </div>
 
         <!-- Weekly Placement Arena: Weekly Aptitude & Weekly Coding Challenges -->
-        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-weekly-arena-card" style="border-radius: 20px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff;">
+        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-weekly-arena-card"
+          style="border-radius: 20px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #ffffff;">
           <div class="card-body p-4 p-md-5">
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4 pb-3 border-bottom border-light border-opacity-10">
+            <div
+              class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4 pb-3 border-bottom border-light border-opacity-10">
               <div>
                 <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                  <span class="badge bg-warning text-dark px-3 py-1.5 fw-bold rounded-pill shadow-sm" style="font-size: 0.8rem;">⚡ NEW WEEKLY CHALLENGES</span>
-                  <span id="weekly-week-badge" class="badge bg-white bg-opacity-10 text-white px-3 py-1.5 rounded-pill border border-white border-opacity-25 fw-semibold">Loading Week...</span>
-                  <span id="weekly-schedule-badge" class="badge bg-info-subtle text-info border border-info border-opacity-25 px-2.5 py-1 rounded-pill small">🔄 Updated Weekly Once (Every Monday 00:00 UTC)</span>
-                  <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill fw-bold small">Live Now</span>
+                  <span class="badge bg-warning text-dark px-3 py-1.5 fw-bold rounded-pill shadow-sm"
+                    style="font-size: 0.8rem;">⚡ NEW WEEKLY CHALLENGES</span>
+                  <span id="weekly-week-badge"
+                    class="badge bg-white bg-opacity-10 text-white px-3 py-1.5 rounded-pill border border-white border-opacity-25 fw-semibold">Loading
+                    Week...</span>
+                  <span id="weekly-schedule-badge"
+                    class="badge bg-info-subtle text-info border border-info border-opacity-25 px-2.5 py-1 rounded-pill small">🔄
+                    Updated Weekly Once (Every Monday 00:00 UTC)</span>
+                  <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill fw-bold small">Live
+                    Now</span>
                 </div>
                 <h3 class="fw-bold mb-1 text-white">Campus Placement Challenge Arena</h3>
                 <p class="text-white-50 small mb-0" style="max-width: 650px;">
-                  Updated automatically every week with fresh Quantitative, Logical, Verbal, and Algorithmic coding tasks.
+                  Updated automatically every week with fresh Quantitative, Logical, Verbal, and Algorithmic coding
+                  tasks.
                   Test yourself, track weekly progress, and climb the competitive placement leaderboard.
                 </p>
               </div>
               <div class="d-flex align-items-center gap-2 flex-wrap">
-                <button id="dash-btn-weekly-leaderboard" class="btn btn-sm btn-outline-light px-3 py-2 rounded-pill fw-semibold shadow-sm d-flex align-items-center gap-1.5" data-bs-toggle="modal" data-bs-target="#weeklyLeaderboardModal">
+                <button id="dash-btn-weekly-leaderboard"
+                  class="btn btn-sm btn-outline-light px-3 py-2 rounded-pill fw-semibold shadow-sm d-flex align-items-center gap-1.5"
+                  data-bs-toggle="modal" data-bs-target="#weeklyLeaderboardModal">
                   🏆 View Leaderboard
                 </button>
-                <button id="dash-btn-weekly-history" class="btn btn-sm btn-outline-light px-3 py-2 rounded-pill fw-semibold d-flex align-items-center gap-1.5" data-bs-toggle="modal" data-bs-target="#weeklyHistoryModal">
+                <button id="dash-btn-weekly-history"
+                  class="btn btn-sm btn-outline-light px-3 py-2 rounded-pill fw-semibold d-flex align-items-center gap-1.5"
+                  data-bs-toggle="modal" data-bs-target="#weeklyHistoryModal">
                   📜 Weekly History
                 </button>
               </div>
@@ -849,7 +1145,8 @@
             <div class="row g-4">
               <!-- Sub-Section 1: Weekly Aptitude Practice -->
               <div class="col-lg-6">
-                <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px);">
+                <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between"
+                  style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px);">
                   <div>
                     <div class="d-flex justify-content-between align-items-center mb-3">
                       <div class="d-flex align-items-center gap-2">
@@ -859,7 +1156,8 @@
                           <span class="text-white-50 small">Quant • Logical • Verbal • Analytical</span>
                         </div>
                       </div>
-                      <span id="dash-weekly-apt-status" class="badge bg-secondary px-2.5 py-1.5 rounded-pill small">Not Started</span>
+                      <span id="dash-weekly-apt-status" class="badge bg-secondary px-2.5 py-1.5 rounded-pill small">Not
+                        Started</span>
                     </div>
 
                     <p class="text-white-50 small mb-3" id="dash-weekly-apt-desc">
@@ -867,10 +1165,18 @@
                     </p>
 
                     <div class="d-flex gap-2 flex-wrap mb-3">
-                      <span id="dash-weekly-apt-duration" class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">⏱️ 5 Mins (30s/q)</span>
-                      <span id="dash-weekly-apt-qcount" class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">📝 10 Questions</span>
-                      <span class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">📊 Easy, Med, Hard</span>
-                      <span class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">🎯 Pass: 60%</span>
+                      <span id="dash-weekly-apt-duration"
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">⏱️
+                        5 Mins (30s/q)</span>
+                      <span id="dash-weekly-apt-qcount"
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">📝
+                        10 Questions</span>
+                      <span
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">📊
+                        Easy, Med, Hard</span>
+                      <span
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">🎯
+                        Pass: 60%</span>
                     </div>
 
                     <div class="p-3 rounded-3 mb-3" style="background: rgba(0, 0, 0, 0.25);">
@@ -882,7 +1188,10 @@
                   </div>
 
                   <div class="d-flex align-items-center gap-2 pt-2">
-                    <a href="aptitude-test.html?mode=weekly" class="btn btn-primary fw-bold flex-grow-1 py-2.5 rounded-pill shadow-sm text-center" style="background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); border: none;" id="dash-weekly-apt-action-btn">
+                    <a href="aptitude-test.html?mode=weekly"
+                      class="btn btn-primary fw-bold flex-grow-1 py-2.5 rounded-pill shadow-sm text-center"
+                      style="background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); border: none;"
+                      id="dash-weekly-apt-action-btn">
                       🚀 Start Weekly Aptitude &rarr;
                     </a>
                   </div>
@@ -891,7 +1200,8 @@
 
               <!-- Sub-Section 2: Weekly Coding Challenge -->
               <div class="col-lg-6">
-                <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px);">
+                <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between"
+                  style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px);">
                   <div>
                     <div class="d-flex justify-content-between align-items-center mb-3">
                       <div class="d-flex align-items-center gap-2">
@@ -901,7 +1211,8 @@
                           <span class="text-white-50 small">Python • JavaScript • Java • C++</span>
                         </div>
                       </div>
-                      <span id="dash-weekly-coding-status" class="badge bg-secondary px-2.5 py-1.5 rounded-pill small">Not Started</span>
+                      <span id="dash-weekly-coding-status"
+                        class="badge bg-secondary px-2.5 py-1.5 rounded-pill small">Not Started</span>
                     </div>
 
                     <p class="text-white-50 small mb-3" id="dash-weekly-coding-desc">
@@ -909,10 +1220,18 @@
                     </p>
 
                     <div class="d-flex gap-2 flex-wrap mb-3">
-                      <span class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">⏱️ 60 Mins</span>
-                      <span class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">⚡ 3 Problems</span>
-                      <span class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">📊 Easy, Med, Hard</span>
-                      <span class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">🎯 Pass: 60%</span>
+                      <span
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">⏱️
+                        60 Mins</span>
+                      <span
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">⚡
+                        3 Problems</span>
+                      <span
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">📊
+                        Easy, Med, Hard</span>
+                      <span
+                        class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1 px-2.5 rounded-pill small">🎯
+                        Pass: 60%</span>
                     </div>
 
                     <div class="p-3 rounded-3 mb-3" style="background: rgba(0, 0, 0, 0.25);">
@@ -924,7 +1243,10 @@
                   </div>
 
                   <div class="d-flex align-items-center gap-2 pt-2">
-                    <a href="coding-assessment.html?mode=weekly" class="btn btn-success fw-bold flex-grow-1 py-2.5 rounded-pill shadow-sm text-center" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none;" id="dash-weekly-coding-action-btn">
+                    <a href="coding-assessment.html?mode=weekly"
+                      class="btn btn-success fw-bold flex-grow-1 py-2.5 rounded-pill shadow-sm text-center"
+                      style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none;"
+                      id="dash-weekly-coding-action-btn">
                       🚀 Start Coding Challenge &rarr;
                     </a>
                   </div>
@@ -939,15 +1261,21 @@
                   <div class="d-flex align-items-center gap-2 mb-1">
                     <span class="fs-4">💻</span>
                     <h5 class="fw-bold text-white mb-0">Programming Topics for Coding Practice</h5>
-                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill small">Multi-Language: Python • JS • Java • C++</span>
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle rounded-pill small">Multi-Language:
+                      Python • JS • Java • C++</span>
                   </div>
                   <p class="text-white-50 small mb-0">
-                    Structured problem catalog covering all core placement coding patterns with interactive sandbox editor and public test cases.
+                    Structured problem catalog covering all core placement coding patterns with interactive sandbox
+                    editor and public test cases.
                   </p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                  <span id="dash-coding-topics-counter" class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1.5 px-3 rounded-pill small">12 Topics Available</span>
-                  <a href="coding-assessment.html?mode=practice" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1.5 fw-semibold hover-lift">
+                  <span id="dash-coding-topics-counter"
+                    class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1.5 px-3 rounded-pill small">12
+                    Topics Available</span>
+                  <a href="coding-assessment.html?mode=practice"
+                    class="btn btn-sm btn-outline-light rounded-pill px-3 py-1.5 fw-semibold hover-lift">
                     💻 Open Code Editor &rarr;
                   </a>
                 </div>
@@ -956,7 +1284,8 @@
               <!-- Programming Topics Grid -->
               <div class="row g-3" id="dash-programming-topics-grid">
                 <div class="col-12 text-center py-3 text-white-50">
-                  <div class="spinner-border spinner-border-sm text-light me-2" role="status"></div> Loading programming topics...
+                  <div class="spinner-border spinner-border-sm text-light me-2" role="status"></div> Loading programming
+                  topics...
                 </div>
               </div>
             </div>
@@ -968,15 +1297,21 @@
                   <div class="d-flex align-items-center gap-2 mb-1">
                     <span class="fs-4">🧠</span>
                     <h5 class="fw-bold text-white mb-0">Aptitude Content Preparation</h5>
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill small">Weekly Updated Content</span>
+                    <span
+                      class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill small">Weekly
+                      Updated Content</span>
                   </div>
                   <p class="text-white-50 small mb-0">
-                    Comprehensive campus aptitude tracks prepared in the exact same structured way with company focus &amp; detailed solutions.
+                    Comprehensive campus aptitude tracks prepared in the exact same structured way with company focus
+                    &amp; detailed solutions.
                   </p>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                  <span id="dash-aptitude-topics-counter" class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1.5 px-3 rounded-pill small">4 Key Placement Tracks</span>
-                  <a href="aptitude-test.html" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1.5 fw-semibold hover-lift">
+                  <span id="dash-aptitude-topics-counter"
+                    class="badge bg-white bg-opacity-10 text-white-50 border border-white border-opacity-10 py-1.5 px-3 rounded-pill small">4
+                    Key Placement Tracks</span>
+                  <a href="aptitude-test.html"
+                    class="btn btn-sm btn-outline-light rounded-pill px-3 py-1.5 fw-semibold hover-lift">
                     📊 Open Aptitude Lab &rarr;
                   </a>
                 </div>
@@ -985,7 +1320,8 @@
               <!-- Aptitude Topics Grid -->
               <div class="row g-3" id="dash-aptitude-topics-grid">
                 <div class="col-12 text-center py-3 text-white-50">
-                  <div class="spinner-border spinner-border-sm text-light me-2" role="status"></div> Loading aptitude preparation tracks...
+                  <div class="spinner-border spinner-border-sm text-light me-2" role="status"></div> Loading aptitude
+                  preparation tracks...
                 </div>
               </div>
             </div>
@@ -994,27 +1330,35 @@
         </div>
 
         <!-- Real-Time Selection & Shortlist Status Alert Banner -->
-        <div id="dash-status-alert-banner" class="alert d-none py-3 px-4 mb-4 border-0 shadow-sm" role="alert" style="border-radius: 16px;"></div>
+        <div id="dash-status-alert-banner" class="alert d-none py-3 px-4 mb-4 border-0 shadow-sm" role="alert"
+          style="border-radius: 16px;"></div>
 
         <!-- Candidate Portfolio Builder Status Card -->
-        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-portfolio-card" style="border-radius: 18px; background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%); border-left: 5px solid #4f46e5 !important;">
+        <div class="card border-0 shadow-sm mb-4 overflow-hidden" id="dash-portfolio-card"
+          style="border-radius: 18px; background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%); border-left: 5px solid #4f46e5 !important;">
           <div class="card-body p-4">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
               <div class="d-flex align-items-center gap-3">
-                <div class="p-3 rounded-circle text-white shadow-sm" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); font-size: 1.5rem;">
+                <div class="p-3 rounded-circle text-white shadow-sm"
+                  style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); font-size: 1.5rem;">
                   🌐
                 </div>
                 <div>
                   <div class="d-flex align-items-center gap-2 mb-1">
                     <h5 class="fw-bold mb-0 text-dark">Personal Portfolio Website</h5>
-                    <span id="dash-portfolio-status-badge" class="badge bg-secondary-subtle text-secondary px-2 py-1 small rounded-pill">Draft</span>
-                    <span id="dash-portfolio-theme-badge" class="badge bg-primary-subtle text-primary border px-2 py-1 small rounded-pill">Theme: Modern</span>
+                    <span id="dash-portfolio-status-badge"
+                      class="badge bg-secondary-subtle text-secondary px-2 py-1 small rounded-pill">Draft</span>
+                    <span id="dash-portfolio-theme-badge"
+                      class="badge bg-primary-subtle text-primary border px-2 py-1 small rounded-pill">Theme:
+                      Modern</span>
                   </div>
                   <p class="text-muted small mb-0" id="dash-portfolio-desc">
-                    interactive responsive website generator. Showcase your skills, experience, and projects to recruiters.
+                    interactive responsive website generator. Showcase your skills, experience, and projects to
+                    recruiters.
                   </p>
                   <div id="dash-portfolio-url-container" class="small mt-1 text-primary fw-semibold d-none">
-                    Public URL: <a id="dash-portfolio-url-link" href="#" target="_blank" class="text-decoration-underline text-primary">/portfolio/candidate</a>
+                    Public URL: <a id="dash-portfolio-url-link" href="#" target="_blank"
+                      class="text-decoration-underline text-primary">/portfolio/candidate</a>
                   </div>
                 </div>
               </div>
@@ -1022,22 +1366,29 @@
                 <button id="dash-btn-copy-link" class="btn btn-sm btn-outline-secondary fw-semibold d-none">
                   📋 Copy Link
                 </button>
-                <a id="dash-btn-view-portfolio" href="#" target="_blank" class="btn btn-sm btn-outline-primary fw-semibold d-none">
+                <a id="dash-btn-view-portfolio" href="#" target="_blank"
+                  class="btn btn-sm btn-outline-primary fw-semibold d-none">
                   👁️ View Portfolio
                 </a>
-                <button id="dash-btn-delete-portfolio" class="btn btn-sm btn-outline-danger fw-semibold d-none" title="Delete Portfolio">
+                <button id="dash-btn-delete-portfolio" class="btn btn-sm btn-outline-danger fw-semibold d-none"
+                  title="Delete Portfolio">
                   🗑️ Delete
                 </button>
-                <a id="dash-btn-edit-details" href="portfolio-builder.html?tab=content" class="btn btn-sm btn-success fw-bold px-3 shadow-sm d-flex align-items-center gap-1 d-none">
+                <a id="dash-btn-edit-details" href="portfolio-builder.html?tab=content"
+                  class="btn btn-sm btn-success fw-bold px-3 shadow-sm d-flex align-items-center gap-1 d-none">
                   <span>✏️</span> Edit Portfolio Details
                 </a>
-                <a id="dash-btn-custom-html" href="portfolio-builder.html?tab=custom_html" class="btn btn-sm btn-outline-dark fw-bold px-2.5 d-flex align-items-center gap-1 d-none">
+                <a id="dash-btn-custom-html" href="portfolio-builder.html?tab=custom_html"
+                  class="btn btn-sm btn-outline-dark fw-bold px-2.5 d-flex align-items-center gap-1 d-none">
                   <span>💻</span> Custom HTML
                 </a>
-                <button type="button" class="btn btn-sm btn-outline-primary fw-semibold d-flex align-items-center gap-1" id="dash-btn-custom-prompt" data-bs-toggle="modal" data-bs-target="#modal-generate-custom-prompt">
+                <button type="button" class="btn btn-sm btn-outline-primary fw-semibold d-flex align-items-center gap-1"
+                  id="dash-btn-custom-prompt" data-bs-toggle="modal" data-bs-target="#modal-generate-custom-prompt">
                   <span>✨</span> <span id="dash-prompt-btn-text">Create with Custom Prompt</span>
                 </button>
-                <a href="portfolio-builder.html" class="btn btn-sm btn-primary fw-bold px-3 shadow-sm d-flex align-items-center gap-1" style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); border: none;">
+                <a href="portfolio-builder.html"
+                  class="btn btn-sm btn-primary fw-bold px-3 shadow-sm d-flex align-items-center gap-1"
+                  style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); border: none;">
                   ✨ <span id="dash-portfolio-action-text">Manage Portfolio</span>
                 </a>
               </div>
@@ -1049,43 +1400,64 @@
         <div class="modal fade" id="modal-generate-custom-prompt" tabindex="-1" aria-hidden="true">
           <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-              <div class="modal-header text-white p-3 px-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
+              <div class="modal-header text-white p-3 px-4"
+                style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);">
                 <div class="d-flex align-items-center gap-2">
                   <span class="fs-4">✨</span>
                   <div>
-                    <h5 class="modal-title fw-bold mb-0" id="dash-prompt-modal-title">Create Portfolio with Your Own Prompt</h5>
-                    <small class="text-white-50" id="dash-prompt-modal-subtitle">Describe your desired design, layout, theme, and requirements in your own words</small>
+                    <h5 class="modal-title fw-bold mb-0" id="dash-prompt-modal-title">Create Portfolio with Your Own
+                      Prompt</h5>
+                    <small class="text-white-50" id="dash-prompt-modal-subtitle">Describe your desired design, layout,
+                      theme, and requirements in your own words</small>
                   </div>
                 </div>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                  aria-label="Close"></button>
               </div>
               <div class="modal-body p-4 bg-light">
                 <label class="form-label fw-bold text-dark small mb-1">Your Portfolio Prompt Directives:</label>
-                <textarea id="dash-custom-prompt-input" rows="4" class="form-control mb-3" style="border-radius: 12px; font-size: 0.92rem;" placeholder="e.g. Create an ultra-modern Bento grid portfolio for a Senior Cloud & Systems Engineer with dark obsidian theme, neon cyan accents, sub-100ms latency metrics, interactive 3D project cards, and live GitHub commit activity..."></textarea>
-                
+                <textarea id="dash-custom-prompt-input" rows="4" class="form-control mb-3"
+                  style="border-radius: 12px; font-size: 0.92rem;"
+                  placeholder="e.g. Create an ultra-modern Bento grid portfolio for a Senior Cloud & Systems Engineer with dark obsidian theme, neon cyan accents, sub-100ms latency metrics, interactive 3D project cards, and live GitHub commit activity..."></textarea>
+
                 <div class="mb-3">
                   <div class="small fw-semibold text-muted mb-1.5">⚡ Inspiring Prompt Ideas (Click to load):</div>
                   <div class="d-flex flex-wrap gap-1.5">
-                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small" onclick="applyDashPromptIdea('bento')">🍱 Modern Bento Grid</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small" onclick="applyDashPromptIdea('terminal')">💻 Terminal IDE Console</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small" onclick="applyDashPromptIdea('cyber')">⚡ Cyberpunk Neural HUD</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small" onclick="applyDashPromptIdea('swiss')">📐 Minimalist Swiss</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small" onclick="applyDashPromptIdea('creative')">🎨 Creative Neo-Studio</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small" onclick="applyDashPromptIdea('executive')">💼 Executive Briefing</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small"
+                      onclick="applyDashPromptIdea('bento')">🍱 Modern Bento Grid</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small"
+                      onclick="applyDashPromptIdea('terminal')">💻 Terminal IDE Console</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small"
+                      onclick="applyDashPromptIdea('cyber')">⚡ Cyberpunk Neural HUD</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small"
+                      onclick="applyDashPromptIdea('swiss')">📐 Minimalist Swiss</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small"
+                      onclick="applyDashPromptIdea('creative')">🎨 Creative Neo-Studio</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 rounded-pill small"
+                      onclick="applyDashPromptIdea('executive')">💼 Executive Briefing</button>
                   </div>
                 </div>
 
                 <div class="p-3 rounded-3 bg-white border small text-muted">
-                  <strong>Smart Dynamic Engine:</strong> Analyzes your natural language prompt for layout, theme, colors, and animations while strictly weaving in your authentic resume credentials with zero fake hallucinations.
+                  <strong>Smart Dynamic Engine:</strong> Analyzes your natural language prompt for layout, theme,
+                  colors, and animations while strictly weaving in your authentic resume credentials with zero fake
+                  hallucinations.
                 </div>
               </div>
-              <div class="modal-footer bg-light p-3 px-4 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+              <div
+                class="modal-footer bg-light p-3 px-4 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3"
+                  data-bs-dismiss="modal">Cancel</button>
                 <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold d-flex align-items-center gap-1" onclick="editDashPromptInStudio()">
+                  <button type="button"
+                    class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold d-flex align-items-center gap-1"
+                    onclick="editDashPromptInStudio()">
                     <span>✏️</span> Edit in Studio First
                   </button>
-                  <button type="button" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold shadow-sm d-flex align-items-center gap-1" id="dash-btn-submit-prompt" onclick="submitDashCustomPrompt()" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border: none;">
+                  <button type="button"
+                    class="btn btn-primary btn-sm rounded-pill px-4 fw-bold shadow-sm d-flex align-items-center gap-1"
+                    id="dash-btn-submit-prompt" onclick="submitDashCustomPrompt()"
+                    style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border: none;">
                     <span>🚀</span> <span id="dash-submit-prompt-text">Generate Portfolio Now &rarr;</span>
                   </button>
                 </div>
@@ -1108,13 +1480,15 @@
             </div>
           </div>
           <div class="col-6 col-xl-3 col-md-4">
-            <div class="card stat-card p-3 border-0 shadow-sm hover-lift rounded-4 h-100" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-left: 4px solid #3b82f6 !important;">
+            <div class="card stat-card p-3 border-0 shadow-sm hover-lift rounded-4 h-100"
+              style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-left: 4px solid #3b82f6 !important;">
               <div class="text-primary small fw-bold">⭐ Shortlisted</div>
               <div class="stat-value text-primary fw-bold" id="stat-shortlisted-count">0</div>
             </div>
           </div>
           <div class="col-6 col-xl-3 col-md-6">
-            <div class="card stat-card p-3 border-0 shadow-sm hover-lift rounded-4 h-100" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-left: 4px solid #10b981 !important;">
+            <div class="card stat-card p-3 border-0 shadow-sm hover-lift rounded-4 h-100"
+              style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-left: 4px solid #10b981 !important;">
               <div class="text-success small fw-bold">🎉 Selected / Offer</div>
               <div class="stat-value text-success fw-bold" id="stat-selected-count">0</div>
             </div>
@@ -1138,7 +1512,8 @@
             <div class="card p-3 h-100">
               <h6 class="fw-semibold mb-3">Applications by Status</h6>
               <canvas id="chart-applications-status" height="200"></canvas>
-              <div id="chart-applications-status-empty" class="text-muted-custom small d-none">No applications yet.</div>
+              <div id="chart-applications-status-empty" class="text-muted-custom small d-none">No applications yet.
+              </div>
             </div>
           </div>
           <div class="col-lg-4">
@@ -1155,17 +1530,20 @@
         </div>
 
         <!-- My Applications & Live Status Tracker Card -->
-        <div class="card p-4 mb-4 border-0 shadow-sm" style="border-radius: 16px; background: #ffffff;">
+        <div id="dash-applications-section" class="card p-4 mb-4 border-0 shadow-sm">
           <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <div>
               <div class="d-flex align-items-center gap-2">
                 <h5 class="fw-bold mb-0">📋 My Applications &amp; Live Status Tracker</h5>
-                <span id="dash-apps-badge" class="badge bg-primary-subtle text-primary border px-2 py-1 rounded-pill small">0 Applications</span>
+                <span id="dash-apps-badge"
+                  class="badge bg-primary-subtle text-primary border px-2 py-1 rounded-pill small">0 Applications</span>
               </div>
-              <p class="text-muted small mb-0 mt-1">Real-time status updates from recruiters: Shortlisted ⭐, Selected 🎉, Interviewing, and Decisions.</p>
+              <p class="text-muted small mb-0 mt-1">Real-time status updates from recruiters: Shortlisted ⭐, Selected
+                🎉, Interviewing, and Decisions.</p>
             </div>
             <div class="d-flex align-items-center gap-2">
-              <button id="btn-refresh-my-apps" class="btn btn-sm btn-outline-primary fw-semibold d-flex align-items-center gap-1">
+              <button id="btn-refresh-my-apps"
+                class="btn btn-sm btn-outline-primary fw-semibold d-flex align-items-center gap-1">
                 🔄 Refresh Status
               </button>
               <a href="my-applications.html" class="btn btn-sm btn-primary fw-semibold">View All &rarr;</a>
@@ -1181,14 +1559,16 @@
         </div>
 
         <!-- Best Suited Job Position Card -->
-        <div id="dash-best-role-card" class="card p-4 mb-4 border-primary border-2 shadow-sm d-none" style="background: linear-gradient(135deg, #f4f7ff 0%, #ffffff 100%); border-radius: 12px;">
+        <div id="dash-best-role-card" class="card p-4 mb-4 border-primary border-2 shadow-sm d-none"
+          style="background: linear-gradient(135deg, #f4f7ff 0%, #ffffff 100%); border-radius: 12px;">
           <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
             <div class="d-flex align-items-center gap-3">
               <div class="fs-1 text-primary bg-white p-3 rounded-circle border shadow-sm">🌟</div>
               <div>
                 <span class="badge bg-primary text-white mb-1">Best Suited Job Position</span>
                 <h4 class="fw-bold mb-1 text-dark" id="dash-best-role-title">Loading best match...</h4>
-                <p class="text-muted-custom small mb-0" id="dash-best-role-explanation">Evaluating your resume skills against open positions...</p>
+                <p class="text-muted-custom small mb-0" id="dash-best-role-explanation">Evaluating your resume skills
+                  against open positions...</p>
               </div>
             </div>
             <div class="text-end">
@@ -1202,11 +1582,12 @@
         </div>
 
         <!-- Coding Assessments Card -->
-        <div class="card p-4 mb-4 border-0 shadow-sm" style="border-radius: 12px; background: #ffffff;">
+        <div id="dash-coding-section" class="card p-4 mb-4 border-0 shadow-sm">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
               <h5 class="fw-bold mb-1">💻 Assigned Coding Assessments</h5>
-              <p class="text-muted-custom small mb-0">Complete online coding assessments assigned to your job applications.</p>
+              <p class="text-muted-custom small mb-0">Complete online coding assessments assigned to your job
+                applications.</p>
             </div>
             <button id="btn-refresh-coding-assessments" class="btn btn-sm btn-outline-primary">🔄 Refresh</button>
           </div>
@@ -1216,13 +1597,15 @@
         </div>
 
         <!-- Pre-Screening Status Card -->
-        <div class="card p-4 mb-4 border-0 shadow-sm" style="border-radius: 12px; background: #ffffff;">
+        <div class="card p-4 mb-4 border-0 shadow-sm">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
               <h5 class="fw-bold mb-1">📋 Pre-Screening Status</h5>
-              <p class="text-muted-custom small mb-0">Track your automated WhatsApp/SMS pre-screening questionnaires for active job applications.</p>
+              <p class="text-muted-custom small mb-0">Track your automated WhatsApp/SMS pre-screening questionnaires for
+                active job applications.</p>
             </div>
-            <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-1 rounded-pill">Live Screening</span>
+            <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-1 rounded-pill">Live
+              Screening</span>
           </div>
           <div id="candidate-screening-container">
             <div class="text-muted small text-center py-3">Loading screening status...</div>
@@ -1230,11 +1613,12 @@
         </div>
 
         <!-- Scheduled Voice & AI Interviews Card -->
-        <div class="card p-4 mb-4 border-0 shadow-sm" style="border-radius: 12px; background: #ffffff;">
+        <div id="dash-voice-section" class="card p-4 mb-4 border-0 shadow-sm">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
               <h5 class="fw-bold mb-1">🎙️ Scheduled Voice &amp; AI Interviews</h5>
-              <p class="text-muted-custom small mb-0">Upcoming live voice interviews and AI mock sessions with direct room join links.</p>
+              <p class="text-muted-custom small mb-0">Upcoming live voice interviews and AI mock sessions with direct
+                room join links.</p>
             </div>
             <button id="btn-refresh-voice-interviews" class="btn btn-sm btn-outline-primary">🔄 Refresh</button>
           </div>
@@ -1244,15 +1628,19 @@
         </div>
 
         <!-- Advanced Job-Specific ATS Score Analysis Card -->
-        <div id="dash-ats-analysis-card" class="card p-4 mb-4 border-0 shadow-sm" style="border-radius: 12px; background: #ffffff;">
+        <div id="dash-ats-analysis-card" class="card p-4 mb-4 border-0 shadow-sm">
           <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <div>
               <h5 class="fw-bold mb-1">🎯 Advanced Job-Specific ATS Score Analysis</h5>
-              <p class="text-muted-custom small mb-0">Detailed 6-part weighted match breakdown based on your profile &amp; target job.</p>
+              <p class="text-muted-custom small mb-0">Detailed 6-part weighted match breakdown based on your profile
+                &amp; target job.</p>
             </div>
             <div class="d-flex align-items-center gap-2">
-              <button id="btn-improve-resume" class="btn btn-sm btn-primary fw-bold px-3 py-1 shadow-sm d-inline-flex align-items-center gap-1">✨ Improve My Resume</button>
-              <button id="btn-refresh-ats" class="btn btn-sm btn-outline-primary fw-semibold">🔄 Refresh Analysis</button>
+              <button id="btn-improve-resume"
+                class="btn btn-sm btn-primary fw-bold px-3 py-1 shadow-sm d-inline-flex align-items-center gap-1">✨
+                Improve My Resume</button>
+              <button id="btn-refresh-ats" class="btn btn-sm btn-outline-primary fw-semibold">🔄 Refresh
+                Analysis</button>
             </div>
           </div>
 
@@ -1292,7 +1680,8 @@
                   <span id="ats-val-keywords">0%</span>
                 </div>
                 <div class="progress mb-2" style="height: 8px;">
-                  <div id="ats-bar-keywords" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+                  <div id="ats-bar-keywords" class="progress-bar bg-success" role="progressbar" style="width: 0%;">
+                  </div>
                 </div>
               </div>
 
@@ -1302,7 +1691,8 @@
                   <span id="ats-val-responsibilities">0%</span>
                 </div>
                 <div class="progress mb-2" style="height: 8px;">
-                  <div id="ats-bar-responsibilities" class="progress-bar bg-warning" role="progressbar" style="width: 0%;"></div>
+                  <div id="ats-bar-responsibilities" class="progress-bar bg-warning" role="progressbar"
+                    style="width: 0%;"></div>
                 </div>
               </div>
 
@@ -1312,7 +1702,8 @@
                   <span id="ats-val-education">0%</span>
                 </div>
                 <div class="progress mb-2" style="height: 8px;">
-                  <div id="ats-bar-education" class="progress-bar bg-secondary" role="progressbar" style="width: 0%;"></div>
+                  <div id="ats-bar-education" class="progress-bar bg-secondary" role="progressbar" style="width: 0%;">
+                  </div>
                 </div>
               </div>
 
@@ -1346,7 +1737,8 @@
               <div class="mb-3">
                 <h6 class="fw-bold mb-2">Matched vs Missing Keywords</h6>
                 <div class="p-2 bg-light rounded small">
-                  <div class="mb-1"><strong>Matched:</strong> <span id="ats-matched-keywords-text" class="text-success">—</span></div>
+                  <div class="mb-1"><strong>Matched:</strong> <span id="ats-matched-keywords-text"
+                      class="text-success">—</span></div>
                   <div><strong>Missing:</strong> <span id="ats-missing-keywords-text" class="text-danger">—</span></div>
                 </div>
               </div>
@@ -1354,7 +1746,8 @@
               <div>
                 <h6 class="fw-bold mb-2 text-primary">💡 Job-Specific Resume Improvement Suggestions</h6>
                 <ul id="ats-ai-suggestions-list" class="list-group list-group-flush small border rounded">
-                  <li class="list-group-item text-muted">Upload resume or select a target job to generate suggestions.</li>
+                  <li class="list-group-item text-muted">Upload resume or select a target job to generate suggestions.
+                  </li>
                 </ul>
               </div>
             </div>
@@ -1366,7 +1759,8 @@
           <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <div>
               <h5 class="fw-bold mb-1">🔍 Search &amp; Explore Jobs by Target Role</h5>
-              <p class="text-muted-custom small mb-0">Search all open job positions related to your primary or target role.</p>
+              <p class="text-muted-custom small mb-0">Search all open job positions related to your primary or target
+                role.</p>
             </div>
             <a href="jobs.html" class="btn btn-sm btn-outline-primary fw-semibold">View All Jobs &rarr;</a>
           </div>
@@ -1381,7 +1775,8 @@
                 <option value="Frontend Developer">Frontend Developer</option>
                 <option value="Full Stack Developer">Full Stack Developer</option>
                 <option value="Data Analyst">Data Analyst</option>
-                <option value="Data Scientist / Machine Learning Engineer">Data Scientist / Machine Learning Engineer</option>
+                <option value="Data Scientist / Machine Learning Engineer">Data Scientist / Machine Learning Engineer
+                </option>
                 <option value="DevOps / Cloud Engineer">DevOps / Cloud Engineer</option>
                 <option value="QA / Automation Test Engineer">QA / Automation Test Engineer</option>
                 <option value="UI/UX Designer">UI/UX Designer</option>
@@ -1396,8 +1791,10 @@
               </select>
             </div>
             <div class="col-md-5">
-              <label for="dash-search-keyword" class="form-label small text-muted fw-semibold mb-1">Job Title Keyword</label>
-              <input type="text" id="dash-search-keyword" class="form-control" placeholder="Search keyword (e.g. Python, Developer)" />
+              <label for="dash-search-keyword" class="form-label small text-muted fw-semibold mb-1">Job Title
+                Keyword</label>
+              <input type="text" id="dash-search-keyword" class="form-control"
+                placeholder="Search keyword (e.g. Python, Developer)" />
             </div>
             <div class="col-md-2 d-flex align-items-end">
               <button id="dash-search-btn" class="btn btn-primary w-100 fw-semibold">Search</button>
@@ -1431,13 +1828,16 @@
   </div>
 
   <!-- Edit Candidate Profile Modal with 2-Step Wizard (Personal Details -> Basic Information) -->
-  <div class="modal fade" id="editCandProfileModal" tabindex="-1" aria-labelledby="editCandProfileModalLabel" aria-hidden="true">
+  <div class="modal fade" id="editCandProfileModal" tabindex="-1" aria-labelledby="editCandProfileModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
         <div class="modal-header border-bottom bg-light px-4 py-3">
           <div>
-            <h5 class="modal-title fw-bold text-dark mb-0" id="editCandProfileModalLabel">👤 Candidate Profile &amp; Details</h5>
-            <small class="text-muted" id="profile-step-subtitle">Step 1 of 2: Enter Personal Details, then proceed to Basic Information</small>
+            <h5 class="modal-title fw-bold text-dark mb-0" id="editCandProfileModalLabel">👤 Candidate Profile &amp;
+              Details</h5>
+            <small class="text-muted" id="profile-step-subtitle">Step 1 of 2: Enter Personal Details, then proceed to
+              Basic Information</small>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
@@ -1445,11 +1845,17 @@
         <div class="modal-body p-4">
           <!-- Step Indicator Navigation (Pill Tabs) -->
           <div class="d-flex align-items-center justify-content-between mb-4 p-1 bg-light rounded-pill border">
-            <button type="button" class="btn btn-sm rounded-pill fw-bold flex-fill py-2 btn-primary text-white shadow-sm" id="tab-step-personal">
-              <span class="badge bg-white text-primary rounded-circle me-1" id="badge-step-1">1</span> 👤 Personal Details
+            <button type="button"
+              class="btn btn-sm rounded-pill fw-bold flex-fill py-2 btn-primary text-white shadow-sm"
+              id="tab-step-personal">
+              <span class="badge bg-white text-primary rounded-circle me-1" id="badge-step-1">1</span> 👤 Personal
+              Details
             </button>
-            <button type="button" class="btn btn-sm rounded-pill fw-bold flex-fill py-2 btn-outline-secondary border-0 text-muted" id="tab-step-basic">
-              <span class="badge bg-secondary text-white rounded-circle me-1" id="badge-step-2">2</span> 📋 Basic Information
+            <button type="button"
+              class="btn btn-sm rounded-pill fw-bold flex-fill py-2 btn-outline-secondary border-0 text-muted"
+              id="tab-step-basic">
+              <span class="badge bg-secondary text-white rounded-circle me-1" id="badge-step-2">2</span> 📋 Basic
+              Information
             </button>
           </div>
 
@@ -1461,36 +1867,48 @@
             <div id="section-personal-details" class="profile-step-section">
               <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
                 <h6 class="fw-bold text-dark mb-0">👤 Personal &amp; Contact Details</h6>
-                <span class="badge bg-primary-subtle text-primary border rounded-pill px-2.5 py-1 small">Step 1 of 2</span>
+                <span class="badge bg-primary-subtle text-primary border rounded-pill px-2.5 py-1 small">Step 1 of
+                  2</span>
               </div>
 
               <!-- Auto-Fill from Resume Upload Section -->
-              <div class="card border border-primary border-opacity-25 bg-primary bg-opacity-10 rounded-3 p-3 mb-3 shadow-xs" id="resume-autofill-banner">
+              <div
+                class="card border border-primary border-opacity-25 bg-primary bg-opacity-10 rounded-3 p-3 mb-3 shadow-xs"
+                id="resume-autofill-banner">
                 <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                   <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow-sm" style="width: 44px; height: 44px; min-width: 44px;">
+                    <div
+                      class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow-sm"
+                      style="width: 44px; height: 44px; min-width: 44px;">
                       <i class="bi bi-file-earmark-arrow-up-fill fs-5"></i>
                     </div>
                     <div>
                       <div class="fw-bold text-dark d-flex align-items-center gap-2">
                         <span>Auto-Fill from Resume</span>
-                        <span class="badge bg-primary text-white rounded-pill px-2 py-0.5" style="font-size: 0.7rem;">Auto-Extract</span>
+                        <span class="badge bg-primary text-white rounded-pill px-2 py-0.5"
+                          style="font-size: 0.7rem;">Auto-Extract</span>
                       </div>
-                      <small class="text-muted d-block">Upload your resume (PDF or DOCX) to automatically extract and fill Personal Details &amp; Basic Information.</small>
+                      <small class="text-muted d-block">Upload your resume (PDF or DOCX) to automatically extract and
+                        fill Personal Details &amp; Basic Information.</small>
                     </div>
                   </div>
                   <div class="d-flex align-items-center gap-2">
                     <input type="file" id="autofill-resume-file" accept=".pdf,.docx,.txt" class="d-none" />
-                    <button type="button" class="btn btn-primary px-3 py-2 fw-semibold rounded-pill shadow-sm d-flex align-items-center gap-2" id="btn-trigger-resume-autofill">
+                    <button type="button"
+                      class="btn btn-primary px-3 py-2 fw-semibold rounded-pill shadow-sm d-flex align-items-center gap-2"
+                      id="btn-trigger-resume-autofill">
                       <i class="bi bi-cloud-arrow-up"></i>
                       <span id="autofill-btn-text">Upload Resume</span>
-                      <span id="autofill-spinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                      <span id="autofill-spinner" class="spinner-border spinner-border-sm d-none" role="status"
+                        aria-hidden="true"></span>
                     </button>
                   </div>
                 </div>
-                <div id="autofill-status-alert" class="alert alert-success py-2 px-3 mb-0 mt-3 d-none align-items-center justify-content-between small">
+                <div id="autofill-status-alert"
+                  class="alert alert-success py-2 px-3 mb-0 mt-3 d-none align-items-center justify-content-between small">
                   <span id="autofill-status-msg"></span>
-                  <button type="button" class="btn-close btn-close-sm" onclick="this.parentElement.classList.add('d-none')"></button>
+                  <button type="button" class="btn-close btn-close-sm"
+                    onclick="this.parentElement.classList.add('d-none')"></button>
                 </div>
               </div>
 
@@ -1498,14 +1916,17 @@
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="edit-cand-name" class="form-label fw-semibold small">Full Name *</label>
-                  <input type="text" id="edit-cand-name" class="form-control" placeholder="e.g. Yuvaraj Sharma" required />
+                  <input type="text" id="edit-cand-name" class="form-control" placeholder="e.g. Yuvaraj Sharma"
+                    required />
                 </div>
                 <div class="col-md-6">
                   <label for="edit-cand-email" class="form-label fw-semibold small">Email Address</label>
-                  <input type="email" id="edit-cand-email" class="form-control" placeholder="e.g. candidate@example.com" />
+                  <input type="email" id="edit-cand-email" class="form-control"
+                    placeholder="e.g. candidate@example.com" />
                   <div class="form-text small text-muted d-flex justify-content-between align-items-center mt-1">
                     <span>Contact email extracted from resume.</span>
-                    <span class="badge bg-light text-secondary border">Account: <span id="cand-account-login-email"></span></span>
+                    <span class="badge bg-light text-secondary border">Account: <span
+                        id="cand-account-login-email"></span></span>
                   </div>
                 </div>
               </div>
@@ -1516,30 +1937,37 @@
                   <input type="tel" id="edit-cand-phone" class="form-control" placeholder="+1 (555) 000-0000" />
                 </div>
                 <div class="col-md-6">
-                  <label for="edit-cand-location" class="form-label fw-semibold small">Preferred Location / City *</label>
-                  <input type="text" id="edit-cand-location" class="form-control" placeholder="San Francisco, CA / Remote" />
+                  <label for="edit-cand-location" class="form-label fw-semibold small">Preferred Location / City
+                    *</label>
+                  <input type="text" id="edit-cand-location" class="form-control"
+                    placeholder="San Francisco, CA / Remote" />
                 </div>
               </div>
 
               <div class="mb-3">
                 <label for="edit-cand-photo" class="form-label fw-semibold small">Profile Photo URL</label>
-                <input type="url" id="edit-cand-photo" class="form-control" placeholder="https://images.unsplash.com/... or https://example.com/avatar.jpg" />
-                <div class="form-text small">Provide a direct image URL or leave blank to use your initialed avatar.</div>
+                <input type="url" id="edit-cand-photo" class="form-control"
+                  placeholder="https://images.unsplash.com/... or https://example.com/avatar.jpg" />
+                <div class="form-text small">Provide a direct image URL or leave blank to use your initialed avatar.
+                </div>
               </div>
 
               <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">🔗 Social &amp; Portfolio Links (Optional)</h6>
               <div class="row g-3 mb-3">
                 <div class="col-md-4">
                   <label for="edit-cand-linkedin" class="form-label fw-semibold small">LinkedIn URL</label>
-                  <input type="url" id="edit-cand-linkedin" class="form-control" placeholder="https://linkedin.com/in/username" />
+                  <input type="url" id="edit-cand-linkedin" class="form-control"
+                    placeholder="https://linkedin.com/in/username" />
                 </div>
                 <div class="col-md-4">
                   <label for="edit-cand-github" class="form-label fw-semibold small">GitHub URL</label>
-                  <input type="url" id="edit-cand-github" class="form-control" placeholder="https://github.com/username" />
+                  <input type="url" id="edit-cand-github" class="form-control"
+                    placeholder="https://github.com/username" />
                 </div>
                 <div class="col-md-4">
                   <label for="edit-cand-portfolio" class="form-label fw-semibold small">Portfolio Website URL</label>
-                  <input type="url" id="edit-cand-portfolio" class="form-control" placeholder="https://myportfolio.com" />
+                  <input type="url" id="edit-cand-portfolio" class="form-control"
+                    placeholder="https://myportfolio.com" />
                 </div>
               </div>
 
@@ -1558,17 +1986,20 @@
             <div id="section-basic-info" class="profile-step-section d-none">
               <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
                 <h6 class="fw-bold text-dark mb-0">📋 Basic Professional &amp; Academic Information</h6>
-                <span class="badge bg-success-subtle text-success border rounded-pill px-2.5 py-1 small">Step 2 of 2</span>
+                <span class="badge bg-success-subtle text-success border rounded-pill px-2.5 py-1 small">Step 2 of
+                  2</span>
               </div>
 
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="edit-cand-headline" class="form-label fw-semibold small">Professional Headline *</label>
-                  <input type="text" id="edit-cand-headline" class="form-control" placeholder="e.g. Full Stack Engineer | Python, React, Cloud" required />
+                  <input type="text" id="edit-cand-headline" class="form-control"
+                    placeholder="e.g. Full Stack Engineer | Python, React, Cloud" required />
                 </div>
                 <div class="col-md-6">
                   <label for="edit-cand-role" class="form-label fw-semibold small">Current / Desired Job Role</label>
-                  <input type="text" id="edit-cand-role" class="form-control" placeholder="e.g. Python Developer / Software Engineer" />
+                  <input type="text" id="edit-cand-role" class="form-control"
+                    placeholder="e.g. Python Developer / Software Engineer" />
                 </div>
               </div>
               <input type="hidden" id="edit-cand-resume-email" />
@@ -1576,22 +2007,28 @@
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="edit-cand-exp" class="form-label fw-semibold small">Years of Work Experience</label>
-                  <input type="number" step="0.5" min="0" max="40" id="edit-cand-exp" class="form-control" placeholder="e.g. 2.5" />
+                  <input type="number" step="0.5" min="0" max="40" id="edit-cand-exp" class="form-control"
+                    placeholder="e.g. 2.5" />
                 </div>
                 <div class="col-md-6">
-                  <label for="edit-cand-skills" class="form-label fw-semibold small">Key Skills (comma-separated)</label>
-                  <input type="text" id="edit-cand-skills" class="form-control" placeholder="Python, FastAPI, React, SQL, Docker, Git" />
+                  <label for="edit-cand-skills" class="form-label fw-semibold small">Key Skills
+                    (comma-separated)</label>
+                  <input type="text" id="edit-cand-skills" class="form-control"
+                    placeholder="Python, FastAPI, React, SQL, Docker, Git" />
                 </div>
               </div>
 
               <div class="mb-3">
                 <label for="edit-cand-summary" class="form-label fw-semibold small">About / Professional Summary</label>
-                <textarea id="edit-cand-summary" class="form-control" rows="3" placeholder="Brief summary of your background, technical expertise, and career aspirations..."></textarea>
+                <textarea id="edit-cand-summary" class="form-control" rows="3"
+                  placeholder="Brief summary of your background, technical expertise, and career aspirations..."></textarea>
               </div>
 
               <div class="mb-3">
-                <label for="edit-cand-certifications" class="form-label fw-semibold small">Certifications &amp; Licenses</label>
-                <input type="text" id="edit-cand-certifications" class="form-control" placeholder="e.g. AWS Certified Developer, Meta React Specialization" />
+                <label for="edit-cand-certifications" class="form-label fw-semibold small">Certifications &amp;
+                  Licenses</label>
+                <input type="text" id="edit-cand-certifications" class="form-control"
+                  placeholder="e.g. AWS Certified Developer, Meta React Specialization" />
               </div>
 
               <!-- College & Academic Credentials -->
@@ -1599,49 +2036,61 @@
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="edit-cand-college" class="form-label fw-semibold small">College / University Name</label>
-                  <input type="text" id="edit-cand-college" class="form-control" placeholder="e.g. Stanford University / IIT / NIT / State Univ" />
+                  <input type="text" id="edit-cand-college" class="form-control"
+                    placeholder="e.g. Stanford University / IIT / NIT / State Univ" />
                 </div>
                 <div class="col-md-6">
                   <label for="edit-cand-degree" class="form-label fw-semibold small">Degree</label>
-                  <input type="text" id="edit-cand-degree" class="form-control" placeholder="e.g. B.Tech / B.E. / BCA / MCA / B.Sc" />
+                  <input type="text" id="edit-cand-degree" class="form-control"
+                    placeholder="e.g. B.Tech / B.E. / BCA / MCA / B.Sc" />
                 </div>
               </div>
 
               <div class="row g-3 mb-3">
                 <div class="col-md-4">
                   <label for="edit-cand-branch" class="form-label fw-semibold small">Major / Branch</label>
-                  <input type="text" id="edit-cand-branch" class="form-control" placeholder="e.g. Computer Science &amp; Engineering" />
+                  <input type="text" id="edit-cand-branch" class="form-control"
+                    placeholder="e.g. Computer Science &amp; Engineering" />
                 </div>
                 <div class="col-md-4">
                   <label for="edit-cand-grad-year" class="form-label fw-semibold small">College Graduation Year</label>
-                  <input type="number" id="edit-cand-grad-year" class="form-control" placeholder="e.g. 2024" min="2000" max="2035" />
+                  <input type="number" id="edit-cand-grad-year" class="form-control" placeholder="e.g. 2024" min="2000"
+                    max="2035" />
                 </div>
                 <div class="col-md-4">
                   <label for="edit-cand-cgpa" class="form-label fw-semibold small">College CGPA / Percentage</label>
-                  <input type="number" step="0.01" id="edit-cand-cgpa" class="form-control" placeholder="e.g. 7.32" min="0" max="100" />
+                  <input type="number" step="0.01" id="edit-cand-cgpa" class="form-control" placeholder="e.g. 7.32"
+                    min="0" max="100" />
                 </div>
               </div>
 
               <!-- 12th Grade / HSC / Intermediate / Diploma Credentials -->
-              <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">🏫 12th Grade / HSC / Intermediate Credentials</h6>
+              <h6 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">🏫 12th Grade / HSC / Intermediate Credentials
+              </h6>
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                  <label for="edit-cand-12th-school" class="form-label fw-semibold small">12th School / Junior College Name</label>
-                  <input type="text" id="edit-cand-12th-school" class="form-control" placeholder="e.g. Model Higher Secondary School" />
+                  <label for="edit-cand-12th-school" class="form-label fw-semibold small">12th School / Junior College
+                    Name</label>
+                  <input type="text" id="edit-cand-12th-school" class="form-control"
+                    placeholder="e.g. Model Higher Secondary School" />
                 </div>
                 <div class="col-md-6">
                   <label for="edit-cand-12th-board" class="form-label fw-semibold small">12th Board / Stream</label>
-                  <input type="text" id="edit-cand-12th-board" class="form-control" placeholder="e.g. State Board / CBSE / ICSE / HSC / Diploma" />
+                  <input type="text" id="edit-cand-12th-board" class="form-control"
+                    placeholder="e.g. State Board / CBSE / ICSE / HSC / Diploma" />
                 </div>
               </div>
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="edit-cand-12th-year" class="form-label fw-semibold small">12th Completion Year</label>
-                  <input type="number" id="edit-cand-12th-year" class="form-control" placeholder="e.g. 2020" min="2000" max="2035" />
+                  <input type="number" id="edit-cand-12th-year" class="form-control" placeholder="e.g. 2020" min="2000"
+                    max="2035" />
                 </div>
                 <div class="col-md-6">
-                  <label for="edit-cand-12th-marks" class="form-label fw-semibold small">12th Percentage / Marks (%)</label>
-                  <input type="number" step="0.01" id="edit-cand-12th-marks" class="form-control" placeholder="e.g. 85.50" min="0" max="100" />
+                  <label for="edit-cand-12th-marks" class="form-label fw-semibold small">12th Percentage / Marks
+                    (%)</label>
+                  <input type="number" step="0.01" id="edit-cand-12th-marks" class="form-control"
+                    placeholder="e.g. 85.50" min="0" max="100" />
                 </div>
               </div>
 
@@ -1650,21 +2099,26 @@
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="edit-cand-10th-school" class="form-label fw-semibold small">10th School Name</label>
-                  <input type="text" id="edit-cand-10th-school" class="form-control" placeholder="e.g. Saint Paul High School" />
+                  <input type="text" id="edit-cand-10th-school" class="form-control"
+                    placeholder="e.g. Saint Paul High School" />
                 </div>
                 <div class="col-md-6">
                   <label for="edit-cand-10th-board" class="form-label fw-semibold small">10th Board</label>
-                  <input type="text" id="edit-cand-10th-board" class="form-control" placeholder="e.g. State Board / CBSE / ICSE / SSLC / Matriculation" />
+                  <input type="text" id="edit-cand-10th-board" class="form-control"
+                    placeholder="e.g. State Board / CBSE / ICSE / SSLC / Matriculation" />
                 </div>
               </div>
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label for="edit-cand-10th-year" class="form-label fw-semibold small">10th Completion Year</label>
-                  <input type="number" id="edit-cand-10th-year" class="form-control" placeholder="e.g. 2018" min="2000" max="2035" />
+                  <input type="number" id="edit-cand-10th-year" class="form-control" placeholder="e.g. 2018" min="2000"
+                    max="2035" />
                 </div>
                 <div class="col-md-6">
-                  <label for="edit-cand-10th-marks" class="form-label fw-semibold small">10th Percentage / Marks (%)</label>
-                  <input type="number" step="0.01" id="edit-cand-10th-marks" class="form-control" placeholder="e.g. 88.00" min="0" max="100" />
+                  <label for="edit-cand-10th-marks" class="form-label fw-semibold small">10th Percentage / Marks
+                    (%)</label>
+                  <input type="number" step="0.01" id="edit-cand-10th-marks" class="form-control"
+                    placeholder="e.g. 88.00" min="0" max="100" />
                 </div>
               </div>
 
@@ -1675,7 +2129,8 @@
                 </button>
                 <button type="submit" class="btn btn-primary px-4 py-2 fw-bold shadow-sm" id="save-cand-profile-btn">
                   <span id="save-cand-profile-text">Save Profile ✓</span>
-                  <span id="save-cand-profile-spinner" class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                  <span id="save-cand-profile-spinner" class="spinner-border spinner-border-sm ms-2 d-none"
+                    role="status" aria-hidden="true"></span>
                 </button>
               </div>
             </div>
@@ -1694,8 +2149,10 @@
           <div class="d-flex align-items-center gap-2">
             <span class="fs-4">✨</span>
             <div>
-              <h5 class="modal-title fw-bold mb-0" id="resume-improve-modal-title">Resume Improvement &amp; Resume Coach Report</h5>
-              <span class="small opacity-75" id="resume-improve-modal-subtitle">Job-specific automated analysis, weak sentence rewriting &amp; metric suggestions</span>
+              <h5 class="modal-title fw-bold mb-0" id="resume-improve-modal-title">Resume Improvement &amp; Resume Coach
+                Report</h5>
+              <span class="small opacity-75" id="resume-improve-modal-subtitle">Job-specific automated analysis, weak
+                sentence rewriting &amp; metric suggestions</span>
             </div>
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -1704,7 +2161,8 @@
           <div class="text-center py-5 text-muted">
             <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;"></div>
             <h5 class="fw-bold text-dark">Analyzing Resume against Target Job...</h5>
-            <p class="small text-secondary mb-0">Detecting weak sentences, missing keywords, achievement metric opportunities, and grammar fixes.</p>
+            <p class="small text-secondary mb-0">Detecting weak sentences, missing keywords, achievement metric
+              opportunities, and grammar fixes.</p>
           </div>
         </div>
         <div class="modal-footer border-top bg-light p-3">
@@ -1732,12 +2190,14 @@
           <!-- Toggle Tabs: Aptitude vs Coding -->
           <ul class="nav nav-pills nav-fill mb-3 p-1 bg-light rounded-pill" role="tablist">
             <li class="nav-item">
-              <button class="nav-link active rounded-pill fw-bold" id="tab-btn-lb-apt" data-bs-toggle="pill" data-bs-target="#tab-lb-apt" type="button">
+              <button class="nav-link active rounded-pill fw-bold" id="tab-btn-lb-apt" data-bs-toggle="pill"
+                data-bs-target="#tab-lb-apt" type="button">
                 🧠 Aptitude Rankings
               </button>
             </li>
             <li class="nav-item">
-              <button class="nav-link rounded-pill fw-bold" id="tab-btn-lb-coding" data-bs-toggle="pill" data-bs-target="#tab-lb-coding" type="button">
+              <button class="nav-link rounded-pill fw-bold" id="tab-btn-lb-coding" data-bs-toggle="pill"
+                data-bs-target="#tab-lb-coding" type="button">
                 💻 Coding Rankings
               </button>
             </li>
@@ -1760,7 +2220,8 @@
                   <tbody id="lb-apt-tbody">
                     <tr>
                       <td colspan="5" class="text-center py-4 text-muted">
-                        <div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading aptitude leaderboard...
+                        <div class="spinner-border spinner-border-sm text-primary me-2"></div>Loading aptitude
+                        leaderboard...
                       </td>
                     </tr>
                   </tbody>
@@ -1784,7 +2245,8 @@
                   <tbody id="lb-coding-tbody">
                     <tr>
                       <td colspan="5" class="text-center py-4 text-muted">
-                        <div class="spinner-border spinner-border-sm text-success me-2"></div>Loading coding leaderboard...
+                        <div class="spinner-border spinner-border-sm text-success me-2"></div>Loading coding
+                        leaderboard...
                       </td>
                     </tr>
                   </tbody>
@@ -1794,7 +2256,8 @@
           </div>
         </div>
         <div class="modal-footer border-top bg-light p-3 d-flex justify-content-between align-items-center">
-          <span class="text-muted small">🔒 Privacy: Real names are masked to other students when Anonymous mode is active.</span>
+          <span class="text-muted small">🔒 Privacy: Real names are masked to other students when Anonymous mode is
+            active.</span>
           <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Close</button>
         </div>
       </div>
@@ -1819,12 +2282,14 @@
           <!-- Toggle Tabs: Aptitude History vs Coding History -->
           <ul class="nav nav-pills nav-fill mb-3 p-1 bg-light rounded-pill" role="tablist">
             <li class="nav-item">
-              <button class="nav-link active rounded-pill fw-bold" id="tab-btn-hist-apt" data-bs-toggle="pill" data-bs-target="#tab-hist-apt" type="button">
+              <button class="nav-link active rounded-pill fw-bold" id="tab-btn-hist-apt" data-bs-toggle="pill"
+                data-bs-target="#tab-hist-apt" type="button">
                 🧠 Aptitude Practice History
               </button>
             </li>
             <li class="nav-item">
-              <button class="nav-link rounded-pill fw-bold" id="tab-btn-hist-coding" data-bs-toggle="pill" data-bs-target="#tab-hist-coding" type="button">
+              <button class="nav-link rounded-pill fw-bold" id="tab-btn-hist-coding" data-bs-toggle="pill"
+                data-bs-target="#tab-hist-coding" type="button">
                 💻 Coding Challenges History
               </button>
             </li>
@@ -1904,4 +2369,5 @@
     })();
   </script>
 </body>
+
 </html>

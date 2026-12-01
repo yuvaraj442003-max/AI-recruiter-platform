@@ -256,7 +256,12 @@ CRITICAL RULES:
 - Set correct_option_index to 0, 1, 2, or 3 (distribute randomly).
 - No markdown wrappers, no backticks, only parseable JSON.
 """
-        raw_res = generate_llm(prompt)
+        raw_res = generate_llm(
+            "You are an expert quantitative and logical aptitude question author. Return only valid JSON.",
+            prompt,
+        )
+        if not raw_res:
+            raise ValueError("LLM returned empty response")
         clean_json = raw_res.strip()
         if clean_json.startswith("```"):
             clean_json = clean_json.split("\n", 1)[1]

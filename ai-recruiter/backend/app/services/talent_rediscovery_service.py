@@ -126,7 +126,6 @@ def get_eligible_candidate_pool(db: Session, job: Job, rules: Optional[Dict[str,
         .options(
             joinedload(CandidateProfile.user),
             joinedload(CandidateProfile.candidate_skills).joinedload(CandidateSkill.skill),
-            joinedload(CandidateProfile.applications),
         )
         .filter(User.is_active == True)
     )

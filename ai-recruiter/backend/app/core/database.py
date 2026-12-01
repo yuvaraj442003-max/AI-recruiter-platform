@@ -15,7 +15,14 @@ logger = logging.getLogger("ai_recruiter.database")
 
 
 def _create_database_engine(url: str):
-    """Creates a SQLAlchemy engine configured exclusively for PostgreSQL with production pooling."""
+    """Creates a SQLAlchemy engine configured for PostgreSQL or SQLite."""
+    if url.startswith("sqlite"):
+        return create_engine(
+            url,
+            connect_args={"check_same_thread": False},
+            pool_pre_ping=True,
+            future=True,
+        )
     return create_engine(
         url,
         connect_args={"connect_timeout": 10},

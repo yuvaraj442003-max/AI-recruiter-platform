@@ -288,44 +288,79 @@ var escapeHtml = window.escapeHtml;
         </div>
       `;
     }).join('');
+    applyDirectoryFilters();
+  }
+
+  let activeDirectorySearch = "";
+
+  function applyDirectoryFilters() {
+    const cards = document.querySelectorAll(".dir-module-card");
+    let visibleCount = 0;
+
+    cards.forEach(c => {
+      const cStage = String(c.getAttribute("data-stage") || "");
+      const stageMatch = (activeFilterStage === "all" || cStage === activeFilterStage);
+      if (!stageMatch) {
+        c.style.display = "none";
+        return;
+      }
+
+      const rows = c.querySelectorAll(".dir-topic-row");
+      let matchingRows = 0;
+      rows.forEach(r => {
+        const text = r.getAttribute("data-topic-search") || "";
+        if (!activeDirectorySearch || text.includes(activeDirectorySearch)) {
+          r.style.display = "flex";
+          matchingRows++;
+        } else {
+          r.style.display = "none";
+        }
+      });
+
+      if (!activeDirectorySearch || matchingRows > 0 || rows.length === 0) {
+        c.style.display = "block";
+        visibleCount++;
+      } else {
+        c.style.display = "none";
+      }
+    });
+
+    const container = document.getElementById("all-modules-directory-list");
+    if (container) {
+      let emptyNotice = document.getElementById("dir-empty-filter-notice");
+      if (visibleCount === 0 && cards.length > 0) {
+        if (!emptyNotice) {
+          emptyNotice = document.createElement("div");
+          emptyNotice.id = "dir-empty-filter-notice";
+          emptyNotice.className = "card border-0 shadow-sm rounded-4 p-5 text-center bg-white";
+          emptyNotice.innerHTML = `<div class="fs-2 mb-2">🔍</div><h5 class="fw-bold text-dark mb-1">No matching topics found</h5><p class="text-muted small mb-0">Try selecting "All Stages" or clearing your search query.</p>`;
+          container.appendChild(emptyNotice);
+        }
+        emptyNotice.style.display = "block";
+      } else if (emptyNotice) {
+        emptyNotice.style.display = "none";
+      }
+    }
   }
 
   window.filterDirectoryStage = function (stage, btn) {
     activeFilterStage = String(stage);
     document.querySelectorAll(".filter-stage-btn").forEach(b => {
       b.classList.remove("active", "btn-primary", "btn-success", "btn-warning", "btn-danger", "text-white");
+      if (!btn && b.getAttribute("data-stage") === activeFilterStage) {
+        b.classList.add("active");
+      }
     });
     if (btn) {
       btn.classList.add("active");
-      if (stage === "1") btn.classList.add("btn-success");
-      else if (stage === "2") btn.classList.add("btn-primary");
-      else if (stage === "3") btn.classList.add("btn-warning");
-      else if (stage === "4") btn.classList.add("btn-danger");
-      else btn.classList.add("btn-primary");
     }
 
-    const cards = document.querySelectorAll(".dir-module-card");
-    cards.forEach(c => {
-      const cStage = c.getAttribute("data-stage");
-      if (activeFilterStage === "all" || cStage === activeFilterStage) {
-        c.style.display = "block";
-      } else {
-        c.style.display = "none";
-      }
-    });
+    applyDirectoryFilters();
   };
 
   window.searchDirectoryTopics = function (q) {
-    const query = (q || "").trim().toLowerCase();
-    const rows = document.querySelectorAll(".dir-topic-row");
-    rows.forEach(r => {
-      const text = r.getAttribute("data-topic-search") || "";
-      if (!query || text.includes(query)) {
-        r.style.display = "flex";
-      } else {
-        r.style.display = "none";
-      }
-    });
+    activeDirectorySearch = (q || "").trim().toLowerCase();
+    applyDirectoryFilters();
   };
 
   // =========================================================================
