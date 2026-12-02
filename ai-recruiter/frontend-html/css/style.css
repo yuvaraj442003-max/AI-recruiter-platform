@@ -1492,11 +1492,14 @@ nav.sticky-top {
 }
 
 .cta-banner-gradient {
-  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 40%, #064e3b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 15% 25%, rgba(79, 70, 229, 0.45) 0%, transparent 48%),
+              radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.35) 0%, transparent 48%),
+              linear-gradient(135deg, #050b1e 0%, #0f172a 50%, #1e1b4b 100%);
+  border: 1px solid rgba(129, 140, 248, 0.32);
   border-radius: 28px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.65), 0 0 36px rgba(99, 102, 241, 0.2);
 }
 
 .skill-tag-pill {
@@ -3331,6 +3334,7 @@ body[data-required-role="recruiter"] main .form-select:focus {
 
 /* Fixed Sidebar + Independently Scrollable Right Content (Desktop) */
 @media (min-width: 768px) {
+
   .candidate-sidebar,
   .recruiter-sidebar {
     position: fixed !important;
@@ -3341,21 +3345,122 @@ body[data-required-role="recruiter"] main .form-select:focus {
     z-index: 1060 !important;
   }
 
-  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none) + main,
-  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none) + main,
-  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none) + div.flex-grow-1,
-  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none) + div.flex-grow-1 {
+  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none)+main,
+  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none)+main,
+  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none)+div.flex-grow-1,
+  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none)+div.flex-grow-1 {
     margin-left: 270px !important;
     width: calc(100% - 270px) !important;
     min-width: 0 !important;
   }
 
-  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none) + main,
-  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none) + main,
-  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none) + div.flex-grow-1:not(.overflow-hidden):not(#main-workspace-container),
-  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none) + div.flex-grow-1:not(.overflow-hidden):not(#main-workspace-container) {
+  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none)+main,
+  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none)+main,
+  .candidate-sidebar:not([style*="display: none"]):not(.d-md-none)+div.flex-grow-1:not(.overflow-hidden):not(#main-workspace-container),
+  .recruiter-sidebar:not([style*="display: none"]):not(.d-md-none)+div.flex-grow-1:not(.overflow-hidden):not(#main-workspace-container) {
     height: 100vh !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
   }
+}
+
+/* ============================================================================
+   V6.0 FLAGSHIP SAAS DESIGN POLISH (SCROLLBARS, AUTH, MODALS, HERO)
+   ============================================================================ */
+
+/* Sleek Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* Auth Pages (Login, Register, Reset, Verify) */
+body.ar-auth-page {
+  background-color: #050b1e !important;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(14, 165, 233, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.18) 0%, transparent 55%),
+    linear-gradient(135deg, #050b1e 0%, #0b1433 50%, #16103b 100%) !important;
+  background-attachment: fixed !important;
+  position: relative;
+}
+
+body.ar-auth-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.ar-auth-page>div {
+  position: relative;
+  z-index: 1;
+}
+
+body.ar-auth-page .card {
+  border-radius: 24px !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 28px 65px -15px rgba(2, 6, 23, 0.72), 0 0 36px rgba(99, 102, 241, 0.18) !important;
+}
+
+/* Modern Modal Surfaces */
+.modal-content {
+  border-radius: 22px !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.25) !important;
+  overflow: hidden;
+}
+
+[data-bs-theme="dark"] .modal-content {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Hero Action Enhancements */
+.btn-hero-campus {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(253, 224, 71, 0.45) !important;
+  box-shadow: 0 8px 24px -4px rgba(217, 119, 6, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.btn-hero-campus:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 28px -4px rgba(245, 158, 11, 0.6) !important;
+}
+
+.btn-hero-glass {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px -4px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+.btn-hero-glass:hover {
+  background: rgba(255, 255, 255, 0.17) !important;
+  border-color: rgba(125, 211, 252, 0.6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 28px -4px rgba(14, 165, 233, 0.3) !important;
 }

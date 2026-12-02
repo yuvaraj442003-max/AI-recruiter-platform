@@ -5,13 +5,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recruiter Platform — Autonomous Talent Matching & Verified Candidate Intelligence</title>
-  <meta name="description" content="Next-generation talent recruitment ecosystem offering multi-profession ATS resume evaluations, semantic talent rediscovery, proctored coding assessments, and voice interviews." />
+  <meta name="description"
+    content="Next-generation talent recruitment ecosystem offering multi-profession ATS resume evaluations, semantic talent rediscovery, proctored coding assessments, and voice interviews." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5.2" />
+  <link rel="stylesheet" href="css/style.css?v=6.0" />
   <style>
+    body {
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.06) 0px, transparent 45%),
+        radial-gradient(at 100% 25%, rgba(14, 165, 233, 0.05) 0px, transparent 45%);
+    }
+    [data-bs-theme="dark"] body {
+      background-color: #090d16;
+    }
+
+    #main-nav .nav-link {
+      border-radius: 9999px;
+      padding: 0.45rem 0.85rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #main-nav .nav-link:hover {
+      background: rgba(99, 102, 241, 0.09);
+      color: #4f46e5 !important;
+    }
+
     /* Crystal-Clear Hero Visibility */
     .hero-section h1,
     .hero-section .display-3,
@@ -37,12 +59,14 @@
       overflow: hidden;
       display: block;
     }
+
     .hero-kpi-card:hover {
       transform: translateY(-5px);
       background: rgba(30, 41, 59, 0.88) !important;
       border-color: rgba(129, 140, 248, 0.55) !important;
       box-shadow: 0 18px 38px -4px rgba(0, 0, 0, 0.7), 0 0 24px rgba(99, 102, 241, 0.4) !important;
     }
+
     .hero-kpi-value {
       font-size: 2.35rem;
       font-weight: 800;
@@ -51,6 +75,7 @@
       margin-bottom: 0.35rem;
       display: block;
     }
+
     .hero-kpi-label {
       color: #e2e8f0 !important;
       font-size: 0.875rem;
@@ -59,24 +84,28 @@
       opacity: 0.95;
       display: block;
     }
+
     .hero-val-cyan {
       color: #38bdf8 !important;
       background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .hero-val-amber {
       color: #fde047 !important;
       background: linear-gradient(135deg, #ffffff 30%, #fde047 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .hero-val-emerald {
       color: #4ade80 !important;
       background: linear-gradient(135deg, #ffffff 30%, #4ade80 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .hero-val-indigo {
       color: #a5b4fc !important;
       background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
@@ -98,6 +127,7 @@
       overflow: hidden;
       color: #f8fafc;
     }
+
     .portfolio-glow-orb {
       position: absolute;
       top: -80px;
@@ -110,6 +140,7 @@
       pointer-events: none;
       z-index: 0;
     }
+
     .portfolio-grid-overlay {
       position: absolute;
       inset: 0;
@@ -118,6 +149,7 @@
       pointer-events: none;
       z-index: 0;
     }
+
     .portfolio-theme-tab-btn {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -132,18 +164,21 @@
       cursor: pointer;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .portfolio-theme-tab-btn:hover {
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       border-color: rgba(129, 140, 248, 0.5);
       transform: translateY(-2px);
     }
+
     .portfolio-theme-tab-btn.active {
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.3);
       box-shadow: 0 8px 24px -4px rgba(79, 70, 229, 0.6), 0 0 15px rgba(124, 58, 237, 0.4);
     }
+
     .home-prompt-chip {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -156,12 +191,14 @@
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       white-space: nowrap;
     }
+
     .home-prompt-chip:hover {
       background: rgba(99, 102, 241, 0.35);
       border-color: #818cf8;
       color: #ffffff;
       transform: translateY(-1px);
     }
+
     .browser-frame-container {
       background: #0f172a;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -172,6 +209,7 @@
       z-index: 1;
       transition: border-color 0.3s ease;
     }
+
     .browser-chrome-bar {
       background: rgba(30, 41, 59, 0.9);
       backdrop-filter: blur(12px);
@@ -182,6 +220,7 @@
       justify-content: space-between;
       gap: 1rem;
     }
+
     .browser-url-pill {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -196,48 +235,58 @@
       max-width: 520px;
       flex-grow: 1;
     }
+
     .browser-url-pill .url-host {
       color: #818cf8;
       font-weight: 600;
     }
+
     .browser-url-pill .url-path {
       color: #f1f5f9;
     }
+
     .browser-view-stage {
       padding: 2.25rem;
       transition: background 0.4s ease, color 0.4s ease;
       min-height: 480px;
     }
+
     .stage-modern-bento {
       background: radial-gradient(circle at 10% 20%, rgba(79, 70, 229, 0.12) 0%, transparent 40%),
-                  radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
-                  #0b1120;
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+        #0b1120;
       color: #f8fafc;
     }
+
     .stage-cyber-terminal {
       background: #030712;
       color: #4ade80;
       font-family: 'Fira Code', monospace;
     }
+
     .stage-obsidian-luxury {
       background: radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.18) 0%, transparent 60%),
-                  #070708;
+        #070708;
       color: #fef08a;
     }
+
     .stage-swiss-minimal {
       background: #f8fafc;
       color: #0f172a;
     }
+
     .stage-handcrafted-studio {
       background: radial-gradient(circle at 15% 25%, rgba(249, 115, 22, 0.18) 0%, transparent 45%),
-                  radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
-                  #0c0f1d;
+        radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+        #0c0f1d;
       color: #f8fafc;
     }
+
     .stage-splitscreen-studio {
       background: linear-gradient(135deg, #090d16 0%, #111827 50%, #1e1b4b 100%);
       color: #f8fafc;
     }
+
     .preview-card-bento {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -246,11 +295,13 @@
       backdrop-filter: blur(10px);
       transition: all 0.3s ease;
     }
+
     .preview-card-bento:hover {
       background: rgba(255, 255, 255, 0.07);
       border-color: rgba(255, 255, 255, 0.2);
       transform: translateY(-2px);
     }
+
     .preview-stat-pill {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -258,6 +309,7 @@
       padding: 0.85rem 1rem;
       text-align: center;
     }
+
     .subdomain-claim-bar {
       background: rgba(30, 41, 59, 0.7);
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -271,6 +323,7 @@
       margin: 0 auto;
       box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.4);
     }
+
     .subdomain-claim-bar input {
       background: transparent;
       border: none;
@@ -280,9 +333,11 @@
       font-size: 1.05rem;
       flex-grow: 1;
     }
+
     .subdomain-claim-bar input::placeholder {
       color: #64748b;
     }
+
     .pulsing-live-dot {
       width: 8px;
       height: 8px;
@@ -292,9 +347,19 @@
       box-shadow: 0 0 10px #10b981;
       animation: pulseGlow 2s infinite;
     }
+
     @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
     }
 
     /* Placement Compass Section Styles */
@@ -305,43 +370,54 @@
       background: #ffffff !important;
       outline: none;
     }
+
     .qualification-pill-btn:hover {
       border-color: #6366f1 !important;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(99, 102, 241, 0.15);
     }
+
     .qualification-pill-btn.active {
       border-color: #6366f1 !important;
       background: #f5f3ff !important;
       box-shadow: 0 8px 24px rgba(99, 102, 241, 0.22);
     }
+
     .qualification-pill-btn.active .fw-bold {
       color: #4f46e5 !important;
     }
+
     [data-bs-theme="dark"] .qualification-pill-btn {
       background: rgba(30, 41, 59, 0.7) !important;
       border-color: rgba(255, 255, 255, 0.1) !important;
     }
+
     [data-bs-theme="dark"] .qualification-pill-btn:hover {
       background: rgba(30, 41, 59, 0.95) !important;
       border-color: #818cf8 !important;
     }
+
     [data-bs-theme="dark"] .qualification-pill-btn.active {
       background: rgba(99, 102, 241, 0.2) !important;
       border-color: #818cf8 !important;
     }
+
     [data-bs-theme="dark"] .qualification-pill-btn.active .fw-bold {
       color: #a5b4fc !important;
     }
+
     .hover-lift {
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     .hover-lift:hover {
       transform: translateY(-2px);
     }
+
     .cursor-pointer {
       cursor: pointer;
     }
+
     .compass-search-chip {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -357,12 +433,14 @@
       gap: 4px;
       user-select: none;
     }
+
     .compass-search-chip:hover {
       background: rgba(99, 102, 241, 0.25);
       border-color: #818cf8;
       color: #ffffff;
       transform: translateY(-1px);
     }
+
     .compass-search-chip.active {
       background: #6366f1 !important;
       border-color: #6366f1 !important;
@@ -377,18 +455,26 @@
   <!-- Top Glassmorphism Sticky Navbar -->
   <nav class="navbar navbar-expand-lg glass-nav sticky-top py-3" id="main-nav">
     <div class="container">
-      <a class="navbar-brand text-primary-custom fw-extrabold fs-4 d-flex align-items-center gap-2" href="index.html" id="nav-brand-link">
-        <span class="p-2 rounded-3 bg-primary text-white shadow-sm fs-5 d-inline-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">💼</span>
+      <a class="navbar-brand text-primary-custom fw-extrabold fs-4 d-flex align-items-center gap-2" href="index.html"
+        id="nav-brand-link">
+        <span class="p-2 rounded-3 text-white shadow-sm fs-5 d-inline-flex align-items-center justify-content-center"
+          style="width: 38px; height: 38px; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);">💼</span>
         <span style="letter-spacing: -0.03em;">Recruiter Platform</span>
-        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill fs-8 fw-semibold ms-1">v2.5 Pro</span>
+        <span
+          class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill fs-8 fw-semibold ms-1">v2.5
+          Pro</span>
       </a>
 
-      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium gap-lg-1">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium gap-lg-1 text-nowrap">
+          <li class="nav-item">
+            <a class="nav-link text-secondary" href="#platform-overview">Overview</a>
+          </li>
           <li class="nav-item">
             <a class="nav-link text-secondary" href="#portals">Workspaces</a>
           </li>
@@ -396,19 +482,13 @@
             <a class="nav-link text-secondary" href="#simulator">Live Demo</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#capabilities">Capabilities</a>
+            <a class="nav-link text-secondary" href="#portfolio-showcase" id="nav-portfolio-link">Portfolio Studio</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#how-it-works">How It Works</a>
+            <a class="nav-link text-secondary" href="study-materials.html" id="nav-campus-link">Campus Hub</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#portfolio-showcase" id="nav-portfolio-link">✨ Interactive Portfolio <span class="badge bg-primary-subtle text-primary rounded-pill ms-1 fs-9">New</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-secondary" href="study-materials.html" id="nav-campus-link">🎓 Campus Hub <span class="badge bg-success-subtle text-success rounded-pill ms-1 fs-9">Live</span></a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-secondary d-flex align-items-center gap-1" href="#placement-compass-section" id="nav-compass-link">🧭 Placement Compass <span class="badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-25 rounded-pill fs-9">Careers</span></a>
+            <a class="nav-link text-secondary" href="#placement-compass-section" id="nav-compass-link">Placement Compass</a>
           </li>
           <li class="nav-item">
             <a class="nav-link text-secondary" href="jobs.html">Browse Jobs</a>
@@ -417,11 +497,15 @@
 
         <div class="d-flex align-items-center gap-2" id="nav-user-controls">
           <!-- Theme Toggle Button -->
-          <button class="btn btn-outline-secondary btn-sm rounded-circle p-2 d-flex align-items-center justify-content-center me-1" id="theme-toggle-btn" title="Toggle Light/Dark Theme" style="width: 36px; height: 36px;">
+          <button
+            class="btn btn-outline-secondary btn-sm rounded-circle p-2 d-flex align-items-center justify-content-center me-1"
+            id="theme-toggle-btn" title="Toggle Light/Dark Theme" style="width: 36px; height: 36px;">
             <span id="theme-toggle-icon">🌙</span>
           </button>
-          <a href="login.html" class="btn btn-outline-primary fw-semibold px-3 py-2 rounded-3" id="nav-login-btn">Sign In</a>
-          <a href="register.html" class="btn btn-gradient fw-bold px-4 py-2 rounded-3 shadow-sm" id="nav-register-btn">Get Started</a>
+          <a href="login.html" class="btn btn-outline-primary fw-semibold px-3 py-2 rounded-3" id="nav-login-btn">Sign
+            In</a>
+          <a href="register.html" class="btn btn-gradient fw-bold px-4 py-2 rounded-3 shadow-sm"
+            id="nav-register-btn">Get Started</a>
         </div>
       </div>
     </div>
@@ -431,40 +515,51 @@
   <header class="hero-section hero-mesh-bg py-5 position-relative overflow-hidden" id="hero">
     <div class="hero-grid-pattern"></div>
     <div class="container py-5 text-center text-white position-relative" style="z-index: 2;">
-      
+
       <!-- Ambient Glow Badge -->
       <div class="mb-4">
         <div class="hero-badge-pill">
           <span class="pulse-dot-indigo"></span>
-          <span class="fw-semibold text-light">Next-Gen Autonomous Talent Matching &amp; Verified Talent Intelligence</span>
+          <span class="fw-semibold text-light">All-in-One Career Preparation, Campus Placement &amp; Smart Hiring Platform</span>
         </div>
       </div>
 
       <!-- Main Heading -->
-      <h1 class="display-3 fw-extrabold mb-3 text-white hero-title-white" style="letter-spacing: -0.035em; line-height: 1.15; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">
-        <span class="hero-title-white" style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-shadow: 0 2px 20px rgba(255, 255, 255, 0.25), 0 0 35px rgba(99, 102, 241, 0.35); display: inline-block;">Autonomous Recruitment &amp;</span> <br class="d-none d-md-block" />
-        <span class="text-gradient-indigo" style="background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">Verified Talent Discovery</span>
+      <h1 class="display-3 fw-extrabold mb-3 text-white hero-title-white"
+        style="letter-spacing: -0.035em; line-height: 1.15; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;">
+        <span class="hero-title-white"
+          style="color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-shadow: 0 2px 20px rgba(255, 255, 255, 0.25), 0 0 35px rgba(99, 102, 241, 0.35); display: inline-block;">Prepare Smarter.</span> <br class="d-none d-md-block" />
+        <span class="text-gradient-indigo"
+          style="background: linear-gradient(135deg, #a5b4fc 0%, #38bdf8 50%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">Hire Verified Talent.</span>
       </h1>
 
-      <p class="lead mb-4 mx-auto text-light opacity-90" style="max-width: 820px; font-size: 1.22rem; font-weight: 400; line-height: 1.65;">
-        Empowering <strong class="text-white">Candidates</strong> with multi-profession ATS resume evaluations &amp; instant job matching, and <strong class="text-white">Recruiters</strong> with automated semantic NLP ranking, silver-medalist talent rediscovery, and proctored technical assessments.
+      <p class="lead mb-4 mx-auto text-light opacity-90"
+        style="max-width: 820px; font-size: 1.18rem; font-weight: 400; line-height: 1.65;">
+        One unified platform where <strong class="text-white">Candidates</strong> analyze resumes with ATS scoring, build portfolios, and practice coding &amp; interviews; <strong class="text-white">Students</strong> explore 10th/12th &amp; college career roadmaps; and <strong class="text-white">Recruiters</strong> screen, rank, and evaluate applicants effortlessly.
       </p>
 
       <!-- Hero Actions -->
       <div id="hero-actions" class="d-flex justify-content-center flex-wrap gap-3 mt-4 pt-1">
-        <a href="candidate-portal.html" class="btn btn-candidate btn-shine btn-lg fw-bold px-4 py-3 shadow-lg hover-lift rounded-4 d-inline-flex align-items-center gap-2" id="hero-candidate-btn">
+        <a href="candidate-portal.html"
+          class="btn btn-candidate btn-shine btn-lg fw-bold px-4 py-3 shadow-lg hover-lift rounded-4 d-inline-flex align-items-center gap-2"
+          id="hero-candidate-btn">
           <span>👨‍💻 Candidate Workspace</span>
           <span class="fs-6">&rarr;</span>
         </a>
-        <a href="study-materials.html" class="btn btn-warning btn-shine btn-lg fw-bold px-4 py-3 shadow-lg hover-lift rounded-4 d-inline-flex align-items-center gap-2 text-dark" id="hero-campus-btn">
+        <a href="study-materials.html"
+          class="btn btn-hero-campus btn-shine btn-lg fw-bold px-4 py-3 shadow-lg hover-lift rounded-4 d-inline-flex align-items-center gap-2"
+          id="hero-campus-btn">
           <span>🎓 Campus Placement Hub &amp; Textbooks</span>
           <span class="fs-6">&rarr;</span>
         </a>
-        <a href="recruiter-portal.html" class="btn btn-recruiter btn-shine btn-lg fw-bold px-4 py-3 shadow-lg hover-lift rounded-4 d-inline-flex align-items-center gap-2" id="hero-recruiter-btn">
+        <a href="recruiter-portal.html"
+          class="btn btn-recruiter btn-shine btn-lg fw-bold px-4 py-3 shadow-lg hover-lift rounded-4 d-inline-flex align-items-center gap-2"
+          id="hero-recruiter-btn">
           <span>💼 Recruiter Workspace</span>
           <span class="fs-6">&rarr;</span>
         </a>
-        <a href="#simulator" class="btn btn-outline-light btn-lg fw-semibold px-4 py-3 hover-lift rounded-4 d-inline-flex align-items-center gap-2">
+        <a href="#simulator"
+          class="btn btn-hero-glass btn-lg fw-semibold px-4 py-3 hover-lift rounded-4 d-inline-flex align-items-center gap-2">
           <span>⚡ Live Recruitment Simulator</span>
         </a>
       </div>
@@ -499,14 +594,79 @@
     </div>
   </header>
 
+  <!-- Clear 3-Pillar Platform Overview (Immediate Purpose Clarity) -->
+  <section class="py-5 border-bottom bg-body" id="platform-overview">
+    <div class="container py-2">
+      <div class="text-center mb-4">
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-3 py-1.5 fw-semibold mb-2">How This Platform Helps You</span>
+        <h2 class="fw-bold fs-2 mb-2" style="letter-spacing: -0.02em;">Everything You Need — Built Around 3 Core Journeys</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width: 680px;">
+          Whether you are preparing for your first job, planning your academic career after 10th/12th, or hiring engineers at scale, choose your workspace below.
+        </p>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-md-4">
+          <div class="card h-100 p-4 border-0 shadow-sm hover-lift bg-body-tertiary" style="border-radius: 20px; border: 1px solid rgba(148, 163, 184, 0.22) !important;">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 fs-4" style="width: 48px; height: 48px; background: rgba(99, 102, 241, 0.12); color: #4f46e5;">👨‍💻</span>
+              <div>
+                <div class="small fw-bold text-primary text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.05em;">Job Seekers</div>
+                <h5 class="fw-bold mb-0">Candidate Workspace</h5>
+              </div>
+            </div>
+            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.6;">
+              Upload your resume for instant ATS scoring, build a live portfolio website, practice DSA coding &amp; AI mock interviews, and track job applications.
+            </p>
+            <a href="candidate-portal.html" class="fw-semibold small text-decoration-none text-primary">Open Candidate Portal &rarr;</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 p-4 border-0 shadow-sm hover-lift bg-body-tertiary" style="border-radius: 20px; border: 1px solid rgba(148, 163, 184, 0.22) !important;">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 fs-4" style="width: 48px; height: 48px; background: rgba(14, 165, 233, 0.12); color: #0284c7;">🧭</span>
+              <div>
+                <div class="small fw-bold text-info text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.05em;">Students &amp; Campus</div>
+                <h5 class="fw-bold mb-0">Placement Compass &amp; Hub</h5>
+              </div>
+            </div>
+            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.6;">
+              Discover 10th/12th &amp; college career paths, predict eligible companies by CGPA, study 14 guided course tracks, and take weekly aptitude sprints.
+            </p>
+            <a href="placement-compass.html" class="fw-semibold small text-decoration-none text-info">Explore Placement Compass &rarr;</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 p-4 border-0 shadow-sm hover-lift bg-body-tertiary" style="border-radius: 20px; border: 1px solid rgba(148, 163, 184, 0.22) !important;">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-3 fs-4" style="width: 48px; height: 48px; background: rgba(16, 185, 129, 0.12); color: #059669;">💼</span>
+              <div>
+                <div class="small fw-bold text-success text-uppercase" style="font-size: 0.72rem; letter-spacing: 0.05em;">Employers &amp; HR</div>
+                <h5 class="fw-bold mb-0">Recruiter Workspace</h5>
+              </div>
+            </div>
+            <p class="text-secondary small mb-3 flex-grow-1" style="line-height: 1.6;">
+              Post job openings, rank applicants with semantic matching, rediscover past candidates with vector search, and review proctored scorecards.
+            </p>
+            <a href="recruiter-portal.html" class="fw-semibold small text-decoration-none text-success">Open Recruiter Portal &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive Live Recruitment Simulator Preview Section -->
   <section class="py-5 bg-body-tertiary border-bottom" id="simulator">
     <div class="container py-4">
       <div class="text-center mb-5">
-        <span class="badge badge-glow-indigo fw-semibold px-3 py-2 rounded-pill mb-2 fs-7">⚡ Interactive Demonstration</span>
+        <span class="badge badge-glow-indigo fw-semibold px-3 py-2 rounded-pill mb-2 fs-7">⚡ Interactive
+          Demonstration</span>
         <h2 class="fw-bold fs-2" style="letter-spacing: -0.02em;">Experience Autonomous Automated Evaluation</h2>
         <p class="text-muted-custom fs-5 mx-auto" style="max-width: 680px;">
-          Select a role below to watch how our multi-tiered engine parses resumes, extracts skills, calculates ATS compatibility, and validates technical integrity.
+          Select a role below to watch how our multi-tiered engine parses resumes, extracts skills, calculates ATS
+          compatibility, and validates technical integrity.
         </p>
 
         <!-- Role Selectors -->
@@ -533,9 +693,11 @@
                 <span class="preview-dot bg-danger opacity-75"></span>
                 <span class="preview-dot bg-warning opacity-75"></span>
                 <span class="preview-dot bg-success opacity-75"></span>
-                <span class="ms-2 small text-secondary font-monospace" id="mockup-system-status">recruiter-platform-engine :: v2.5 :: active</span>
+                <span class="ms-2 small text-secondary font-monospace"
+                  id="mockup-system-status">recruiter-platform-engine :: v2.5 :: active</span>
               </div>
-              <div class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 font-monospace small">
+              <div
+                class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 font-monospace small">
                 ● Live Model Inference
               </div>
             </div>
@@ -546,22 +708,28 @@
                 <!-- Left: Candidate Profile & Scores -->
                 <div class="col-md-7">
                   <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="rounded-circle bg-primary bg-opacity-25 border border-primary border-opacity-50 p-3 text-center fs-3" id="demo-avatar" style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
+                    <div
+                      class="rounded-circle bg-primary bg-opacity-25 border border-primary border-opacity-50 p-3 text-center fs-3"
+                      id="demo-avatar"
+                      style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center;">
                       👨‍💻
                     </div>
                     <div>
                       <h4 class="fw-bold mb-1" id="demo-candidate-name">Alex Rivera</h4>
-                      <p class="text-secondary small mb-0" id="demo-role-title">Senior Fullstack Developer • 5 Years Exp</p>
+                      <p class="text-secondary small mb-0" id="demo-role-title">Senior Fullstack Developer • 5 Years Exp
+                      </p>
                     </div>
                   </div>
 
-                  <div class="p-3 rounded-3 mb-3" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
+                  <div class="p-3 rounded-3 mb-3"
+                    style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                       <span class="small text-secondary fw-semibold">ATS Compatibility &amp; Semantic Match</span>
                       <span class="fw-extrabold text-info fs-5" id="demo-score-text">95%</span>
                     </div>
                     <div class="progress" style="height: 8px; background: rgba(255, 255, 255, 0.1);">
-                      <div class="progress-bar bg-gradient" id="demo-progress-bar" role="progressbar" style="width: 95%; background: linear-gradient(90deg, #4f46e5, #06b6d4);"></div>
+                      <div class="progress-bar bg-gradient" id="demo-progress-bar" role="progressbar"
+                        style="width: 95%; background: linear-gradient(90deg, #4f46e5, #06b6d4);"></div>
                     </div>
                   </div>
 
@@ -577,14 +745,17 @@
                   </div>
 
                   <p class="small text-secondary mb-0" id="demo-ai-summary" style="line-height: 1.6;">
-                    <em>"Strong semantic alignment with backend microservice scaling and distributed event queues. High aptitude in async architectures."</em>
+                    <em>"Strong semantic alignment with backend microservice scaling and distributed event queues. High
+                      aptitude in async architectures."</em>
                   </p>
                 </div>
 
                 <!-- Right: Proctoring & Voice Scorecard Mini Card -->
                 <div class="col-md-5">
-                  <div class="p-3 rounded-4" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1);">
-                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                  <div class="p-3 rounded-4"
+                    style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div
+                      class="d-flex align-items-center justify-content-between mb-3 border-bottom border-secondary border-opacity-25 pb-2">
                       <span class="small text-light fw-bold">Verified Assessments</span>
                       <span class="badge bg-success small">Proctored ✓</span>
                     </div>
@@ -596,7 +767,8 @@
                       </div>
                       <div class="d-flex justify-content-between small mb-1">
                         <span class="text-secondary">Proctor Integrity Rating:</span>
-                        <span class="badge bg-success-subtle text-success border border-success-subtle" id="demo-integrity-badge">99% Clean</span>
+                        <span class="badge bg-success-subtle text-success border border-success-subtle"
+                          id="demo-integrity-badge">99% Clean</span>
                       </div>
                       <div class="d-flex justify-content-between small">
                         <span class="text-secondary">Tab Switches / Flags:</span>
@@ -612,7 +784,8 @@
                       </div>
                     </div>
 
-                    <a href="upload-resume.html" class="btn btn-primary w-100 btn-sm fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2">
+                    <a href="upload-resume.html"
+                      class="btn btn-primary w-100 btn-sm fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2">
                       <span>Test Your Resume Live</span> &rarr;
                     </a>
                   </div>
@@ -630,7 +803,8 @@
     <div class="text-center mb-5">
       <span class="badge badge-glow-indigo fw-semibold px-3 py-2 rounded-pill mb-2 fs-7">🚀 Dedicated Workspaces</span>
       <h2 class="fw-bold fs-2" style="letter-spacing: -0.02em;">Choose Your Portal</h2>
-      <p class="text-muted-custom fs-5">Access tailored portals equipped with specialized advanced recruitment tools &amp; live analytics.</p>
+      <p class="text-muted-custom fs-5">Access tailored portals equipped with specialized advanced recruitment tools
+        &amp; live analytics.</p>
     </div>
 
     <div class="row g-4 mb-5">
@@ -638,18 +812,23 @@
       <div class="col-md-6">
         <div class="card h-100 p-4 border-0 glass-card-v3 card-accent-primary" style="border-radius: 24px;">
           <div class="d-flex align-items-center gap-3 mb-3">
-            <div class="fs-3 p-3 bg-primary-subtle rounded-4 text-primary d-flex align-items-center justify-content-center" style="width: 62px; height: 62px; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.2);">👨‍💻</div>
+            <div
+              class="fs-3 p-3 bg-primary-subtle rounded-4 text-primary d-flex align-items-center justify-content-center"
+              style="width: 62px; height: 62px; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.2);">👨‍💻</div>
             <div>
               <span class="badge badge-glow-indigo fw-bold mb-1 px-3 py-1 rounded-pill">For Job Seekers</span>
               <h3 class="fw-bold mb-0 fs-4">Candidate Portal</h3>
             </div>
           </div>
           <p class="text-secondary mb-4 flex-grow-1" style="line-height: 1.65; font-size: 1.02rem;">
-            Upload your resume for multi-profession ATS scoring, discover top job role compatibility matches, track your applications live, complete proctored technical coding assessments, and exchange voice notes with recruiters.
+            Upload your resume for multi-profession ATS scoring, discover top job role compatibility matches, track your
+            applications live, complete proctored technical coding assessments, and exchange voice notes with
+            recruiters.
           </p>
           <ul class="list-unstyled mb-4 small text-secondary">
             <li class="mb-2 d-flex align-items-center gap-2">
-              <span class="text-success fw-bold">✓</span> Multi-Profession ATS Resume Diagnostic with missing keyword alerts
+              <span class="text-success fw-bold">✓</span> Multi-Profession ATS Resume Diagnostic with missing keyword
+              alerts
             </li>
             <li class="mb-2 d-flex align-items-center gap-2">
               <span class="text-success fw-bold">✓</span> Interactive Proctored Coding Sandbox with test case execution
@@ -659,7 +838,9 @@
             </li>
           </ul>
           <div class="d-flex flex-wrap gap-2 pt-3 border-top">
-            <a href="candidate-portal.html" class="btn btn-candidate btn-shine fw-semibold px-4 py-2.5 flex-grow-1 hover-lift rounded-pill" id="card-candidate-portal-btn">
+            <a href="candidate-portal.html"
+              class="btn btn-candidate btn-shine fw-semibold px-4 py-2.5 flex-grow-1 hover-lift rounded-pill"
+              id="card-candidate-portal-btn">
               Go to Candidate Portal &rarr;
             </a>
             <a href="upload-resume.html" class="btn btn-outline-primary fw-medium px-4 py-2.5 rounded-pill">
@@ -673,14 +854,17 @@
       <div class="col-md-6">
         <div class="card h-100 p-4 border-0 glass-card-v3 card-accent-success" style="border-radius: 24px;">
           <div class="d-flex align-items-center gap-3 mb-3">
-            <div class="fs-3 p-3 bg-success-subtle rounded-4 text-success d-flex align-items-center justify-content-center" style="width: 62px; height: 62px; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.2);">💼</div>
+            <div
+              class="fs-3 p-3 bg-success-subtle rounded-4 text-success d-flex align-items-center justify-content-center"
+              style="width: 62px; height: 62px; box-shadow: 0 6px 18px rgba(16, 185, 129, 0.2);">💼</div>
             <div>
               <span class="badge badge-glow-emerald fw-bold mb-1 px-3 py-1 rounded-pill">For Employers &amp; HR</span>
               <h3 class="fw-bold mb-0 fs-4">Recruiter Portal</h3>
             </div>
           </div>
           <p class="text-secondary mb-4 flex-grow-1" style="line-height: 1.65; font-size: 1.02rem;">
-            Post job openings with automated description assistance, rank applicant resumes using semantic NLP matching scores, explore silver-medalist talent pools, proctor coding exams, and evaluate audio scorecard notes.
+            Post job openings with automated description assistance, rank applicant resumes using semantic NLP matching
+            scores, explore silver-medalist talent pools, proctor coding exams, and evaluate audio scorecard notes.
           </p>
           <ul class="list-unstyled mb-4 small text-secondary">
             <li class="mb-2 d-flex align-items-center gap-2">
@@ -694,7 +878,9 @@
             </li>
           </ul>
           <div class="d-flex flex-wrap gap-2 pt-3 border-top">
-            <a href="recruiter-portal.html" class="btn btn-recruiter btn-shine text-white fw-semibold px-4 py-2.5 flex-grow-1 hover-lift rounded-pill" id="card-recruiter-portal-btn">
+            <a href="recruiter-portal.html"
+              class="btn btn-recruiter btn-shine text-white fw-semibold px-4 py-2.5 flex-grow-1 hover-lift rounded-pill"
+              id="card-recruiter-portal-btn">
               Go to Recruiter Portal &rarr;
             </a>
             <a href="post-job.html" class="btn btn-outline-success fw-medium px-4 py-2.5 rounded-pill">
@@ -714,62 +900,91 @@
 
       <!-- Section Header -->
       <div class="text-center position-relative mb-5" style="z-index: 2;">
-        <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(129, 140, 248, 0.35);">
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3"
+          style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(129, 140, 248, 0.35);">
           <span class="pulsing-live-dot"></span>
-          <span class="text-info fw-bold small text-uppercase" style="letter-spacing: 0.08em;">Interactive Portfolio Studio</span>
+          <span class="text-info fw-bold small text-uppercase" style="letter-spacing: 0.08em;">Interactive Portfolio
+            Studio</span>
           <span class="badge bg-primary text-white rounded-pill px-2 py-0.5" style="font-size: 0.7rem;">80 Themes</span>
         </div>
         <h2 class="display-5 fw-extrabold text-white mb-3" style="letter-spacing: -0.03em;">
           Your Career, Reimagined as an <br class="d-none d-md-block">
-          <span class="text-gradient-indigo" style="background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Award-Winning Portfolio</span>
+          <span class="text-gradient-indigo"
+            style="background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Award-Winning
+            Portfolio</span>
         </h2>
-        <p class="lead text-light opacity-80 mx-auto mb-4" style="max-width: 720px; font-size: 1.15rem; line-height: 1.65;">
-          Tired of flat PDFs? Recruiter Platform transforms your resume, verified coding sandbox scores, and interview rubrics into a live, interactive personal website with custom subdomains and recruiter-verified badges.
+        <p class="lead text-light opacity-80 mx-auto mb-4"
+          style="max-width: 720px; font-size: 1.15rem; line-height: 1.65;">
+          Tired of flat PDFs? Recruiter Platform transforms your resume, verified coding sandbox scores, and interview
+          rubrics into a live, interactive personal website with custom subdomains and recruiter-verified badges.
         </p>
 
         <!-- INTERACTIVE CUSTOM PORTFOLIO PROMPT CREATOR -->
-        <div class="website-prompt-card mx-auto mb-4 text-start" style="max-width: 860px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 20px; padding: 1.6rem; box-shadow: 0 16px 45px -10px rgba(79, 70, 229, 0.45); backdrop-filter: blur(16px);">
+        <div class="website-prompt-card mx-auto mb-4 text-start"
+          style="max-width: 860px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(129, 140, 248, 0.35); border-radius: 20px; padding: 1.6rem; box-shadow: 0 16px 45px -10px rgba(79, 70, 229, 0.45); backdrop-filter: blur(16px);">
           <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
               <span class="fs-5">✨</span>
               <h5 class="fw-bold mb-0 text-white">Create Your Portfolio with Your Own Prompt</h5>
             </div>
-            <span class="badge bg-indigo-subtle text-light border border-white-subtle fw-semibold" style="font-size: 0.72rem;">Smart Dynamic Engine</span>
+            <span class="badge bg-indigo-subtle text-light border border-white-subtle fw-semibold"
+              style="font-size: 0.72rem;">Smart Dynamic Engine</span>
           </div>
           <p class="text-white-50 small mb-3">
-            Describe the portfolio you want in your own words — specifying your preferred design, layout, theme, colors, and requirements. The system will generate a unique, modern website tailored to your exact prompt.
+            Describe the portfolio you want in your own words — specifying your preferred design, layout, theme, colors,
+            and requirements. The system will generate a unique, modern website tailored to your exact prompt.
           </p>
 
           <!-- Prompt Textarea -->
           <div class="position-relative mb-2.5">
-            <textarea id="home-portfolio-prompt" rows="3" class="form-control" style="background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(129, 140, 248, 0.4); color: #ffffff; border-radius: 14px; font-size: 0.95rem; resize: none; padding: 0.85rem; line-height: 1.55;" placeholder="Describe your dream portfolio... e.g. Create a sleek modern Bento grid portfolio for a Senior Cloud &amp; Distributed Systems Engineer with dark obsidian theme, neon cyan accents, sub-100ms latency metrics, interactive 3D cards, and live project demos..."></textarea>
+            <textarea id="home-portfolio-prompt" rows="3" class="form-control"
+              style="background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(129, 140, 248, 0.4); color: #ffffff; border-radius: 14px; font-size: 0.95rem; resize: none; padding: 0.85rem; line-height: 1.55;"
+              placeholder="Describe your dream portfolio... e.g. Create a sleek modern Bento grid portfolio for a Senior Cloud &amp; Distributed Systems Engineer with dark obsidian theme, neon cyan accents, sub-100ms latency metrics, interactive 3D cards, and live project demos..."></textarea>
           </div>
 
           <!-- Quick Template Starters & Preference Modifiers -->
           <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1.5 flex-wrap gap-1">
-              <span class="text-white-50 small fw-semibold" style="font-size: 0.72rem;">⚡ Quick Style Templates &amp; Directives (Click to load or customize):</span>
+              <span class="text-white-50 small fw-semibold" style="font-size: 0.72rem;">⚡ Quick Style Templates &amp;
+                Directives (Click to load or customize):</span>
               <span class="text-white-50 small" style="font-size: 0.68rem;">Tap any chip to inject</span>
             </div>
             <div class="d-flex flex-wrap gap-1.5">
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('bento')">🍱 Bento Grid</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('handcrafted')">✨ Hand-Crafted Designer</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('splitscreen')">🪞 Split-Screen 3D</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('terminal')">💻 Terminal IDE</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('cyber')">⚡ Cyberpunk HUD</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('swiss')">📐 Minimal Swiss</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('creative')">🎨 Creative Studio</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('executive')">💼 Executive Dossier</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptModifier('with electric indigo and emerald green accents')">🔮 Indigo &amp; Emerald</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptModifier('with glowing neon cyan and violet highlights')">💎 Cyber Cyan</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptModifier('in deep OLED midnight dark theme')">🌙 OLED Dark</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptModifier('featuring interactive 3D perspective card tilt physics and glass glow')">✨ 3D Tilt Cards</button>
-              <button type="button" class="home-prompt-chip" onclick="applyHomePromptModifier('highlighting quantified business KPIs and scale metrics')">📊 Scale KPIs</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('bento')">🍱 Bento
+                Grid</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('handcrafted')">✨ Hand-Crafted
+                Designer</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('splitscreen')">🪞
+                Split-Screen 3D</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('terminal')">💻 Terminal
+                IDE</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('cyber')">⚡ Cyberpunk
+                HUD</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('swiss')">📐 Minimal
+                Swiss</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('creative')">🎨 Creative
+                Studio</button>
+              <button type="button" class="home-prompt-chip" onclick="applyHomePromptIdea('executive')">💼 Executive
+                Dossier</button>
+              <button type="button" class="home-prompt-chip"
+                onclick="applyHomePromptModifier('with electric indigo and emerald green accents')">🔮 Indigo &amp;
+                Emerald</button>
+              <button type="button" class="home-prompt-chip"
+                onclick="applyHomePromptModifier('with glowing neon cyan and violet highlights')">💎 Cyber Cyan</button>
+              <button type="button" class="home-prompt-chip"
+                onclick="applyHomePromptModifier('in deep OLED midnight dark theme')">🌙 OLED Dark</button>
+              <button type="button" class="home-prompt-chip"
+                onclick="applyHomePromptModifier('featuring interactive 3D perspective card tilt physics and glass glow')">✨
+                3D Tilt Cards</button>
+              <button type="button" class="home-prompt-chip"
+                onclick="applyHomePromptModifier('highlighting quantified business KPIs and scale metrics')">📊 Scale
+                KPIs</button>
             </div>
           </div>
 
           <!-- Bottom Action Row -->
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-2 border-top border-white-subtle">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3 pt-2 border-top border-white-subtle">
             <div class="text-white-50 small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
               <span>🔒 100% Genuine Facts</span>
               <span>•</span>
@@ -777,13 +992,16 @@
               <span>•</span>
               <span>Subdomain Hosting</span>
             </div>
-            <button type="button" class="btn btn-gradient fw-bold px-4 py-2.5 rounded-pill shadow-sm d-inline-flex align-items-center gap-2" onclick="generatePortfolioFromHomePrompt()">
+            <button type="button"
+              class="btn btn-gradient fw-bold px-4 py-2.5 rounded-pill shadow-sm d-inline-flex align-items-center gap-2"
+              onclick="generatePortfolioFromHomePrompt()">
               <span>🚀 Generate Interactive Portfolio</span> <span>&rarr;</span>
             </button>
           </div>
         </div>
 
-        <div class="text-center text-white-50 small mb-2 fw-semibold" style="letter-spacing: 0.05em; font-size: 0.75rem;">
+        <div class="text-center text-white-50 small mb-2 fw-semibold"
+          style="letter-spacing: 0.05em; font-size: 0.75rem;">
           OR EXPLORE INTERACTIVE LIVE SHOWCASE THEMES BELOW
         </div>
 
@@ -823,17 +1041,23 @@
           <!-- Dynamic URL Pill -->
           <div class="browser-url-pill">
             <span class="text-secondary">🔒</span>
-            <span class="url-host">https://airecruiter.io/p/</span><span class="url-path" id="showcase-slug-display">yuvaraj-sharma</span>
-            <span class="ms-auto badge bg-success-subtle text-success border border-success-subtle px-2 py-0.5 rounded-pill" style="font-size: 0.68rem; font-family: sans-serif;">
+            <span class="url-host">https://airecruiter.io/p/</span><span class="url-path"
+              id="showcase-slug-display">yuvaraj-sharma</span>
+            <span
+              class="ms-auto badge bg-success-subtle text-success border border-success-subtle px-2 py-0.5 rounded-pill"
+              style="font-size: 0.68rem; font-family: sans-serif;">
               ● ONLINE
             </span>
           </div>
 
           <div class="d-flex align-items-center gap-2">
-            <button class="btn btn-sm btn-outline-light py-1 px-2.5 rounded-2 small d-none d-sm-inline-flex align-items-center gap-1" id="copy-mockup-url-btn" onclick="copyShowcaseUrl()" title="Copy Link">
+            <button
+              class="btn btn-sm btn-outline-light py-1 px-2.5 rounded-2 small d-none d-sm-inline-flex align-items-center gap-1"
+              id="copy-mockup-url-btn" onclick="copyShowcaseUrl()" title="Copy Link">
               <span>📋</span> <span id="copy-mockup-btn-text">Copy Link</span>
             </button>
-            <a href="portfolio.html" target="_blank" class="btn btn-sm btn-primary py-1 px-3 rounded-2 fw-semibold small d-inline-flex align-items-center gap-1">
+            <a href="portfolio.html" target="_blank"
+              class="btn btn-sm btn-primary py-1 px-3 rounded-2 fw-semibold small d-inline-flex align-items-center gap-1">
               <span>Preview</span> <span>&nearr;</span>
             </a>
           </div>
@@ -841,20 +1065,28 @@
 
         <!-- Browser Stage Body (Dynamically switches on theme tabs) -->
         <div class="browser-view-stage stage-modern-bento" id="showcase-stage-body">
-          
+
           <!-- Candidate Mini Hero Header -->
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-25" id="showcase-candidate-header">
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-25"
+            id="showcase-candidate-header">
             <div class="d-flex align-items-center gap-3">
               <div class="position-relative">
-                <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-lg" id="showcase-avatar" style="width: 64px; height: 64px; font-size: 1.6rem; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);">
+                <div
+                  class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-lg"
+                  id="showcase-avatar"
+                  style="width: 64px; height: 64px; font-size: 1.6rem; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);">
                   👨‍💻
                 </div>
-                <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-2 border-dark rounded-circle" title="Verified Candidate"></span>
+                <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-2 border-dark rounded-circle"
+                  title="Verified Candidate"></span>
               </div>
               <div>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                   <h4 class="fw-bold mb-0 text-white" id="showcase-name">Yuvaraj Sharma</h4>
-                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill small px-2 py-0.5" id="showcase-verified-tag">
+                  <span
+                    class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill small px-2 py-0.5"
+                    id="showcase-verified-tag">
                     ✓ Verified Candidate
                   </span>
                 </div>
@@ -865,7 +1097,9 @@
             </div>
 
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-dark border border-secondary border-opacity-50 text-light px-3 py-2 rounded-pill small" id="showcase-status-badge">
+              <span
+                class="badge bg-dark border border-secondary border-opacity-50 text-light px-3 py-2 rounded-pill small"
+                id="showcase-status-badge">
                 🟢 Available for Senior / Staff Roles
               </span>
               <a href="portfolio-builder.html" class="btn btn-sm btn-gradient fw-bold px-3 py-2 rounded-pill shadow-sm">
@@ -876,10 +1110,11 @@
 
           <!-- Dynamic Bento Grid Inside Mockup -->
           <div class="row g-3" id="showcase-bento-grid">
-            
+
             <!-- Bento 1: Verified Scorecards -->
             <div class="col-lg-4 col-md-6">
-              <div class="preview-card-bento h-100 d-flex flex-column justify-content-between" id="showcase-card-metrics">
+              <div class="preview-card-bento h-100 d-flex flex-column justify-content-between"
+                id="showcase-card-metrics">
                 <div>
                   <div class="d-flex justify-content-between align-items-center mb-3">
                     <span class="badge bg-primary bg-opacity-20 text-info fw-bold px-2.5 py-1 rounded-pill small">
@@ -887,7 +1122,7 @@
                     </span>
                     <span class="small text-muted-custom">100% Authentic</span>
                   </div>
-                  
+
                   <div class="row g-2 text-center mb-3">
                     <div class="col-6">
                       <div class="preview-stat-pill">
@@ -903,7 +1138,9 @@
                     </div>
                   </div>
 
-                  <div class="small text-light opacity-90 p-2.5 rounded-3 mb-2" style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);" id="showcase-rubric-box">
+                  <div class="small text-light opacity-90 p-2.5 rounded-3 mb-2"
+                    style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);"
+                    id="showcase-rubric-box">
                     <div class="d-flex justify-content-between mb-1">
                       <span>Voice Interview:</span>
                       <strong class="text-warning">9.8 / 10 Communication</strong>
@@ -915,7 +1152,8 @@
                   </div>
                 </div>
 
-                <div class="small text-secondary pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                <div
+                  class="small text-secondary pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
                   <span>Signed by Recruiter Key</span>
                   <span class="text-success fw-semibold">SHA-256 Verified</span>
                 </div>
@@ -924,10 +1162,12 @@
 
             <!-- Bento 2: Featured Interactive Project Showcase -->
             <div class="col-lg-5 col-md-6">
-              <div class="preview-card-bento h-100 d-flex flex-column justify-content-between" id="showcase-card-project">
+              <div class="preview-card-bento h-100 d-flex flex-column justify-content-between"
+                id="showcase-card-project">
                 <div>
                   <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="badge bg-success bg-opacity-20 text-success fw-bold px-2.5 py-1 rounded-pill small" id="showcase-project-badge">
+                    <span class="badge bg-success bg-opacity-20 text-success fw-bold px-2.5 py-1 rounded-pill small"
+                      id="showcase-project-badge">
                       🚀 Production Project
                     </span>
                     <span class="small text-light opacity-60">Starred 1.4k ★</span>
@@ -937,22 +1177,28 @@
                     Distributed Neural Vector Engine
                   </h5>
                   <p class="text-light opacity-80 small mb-3" id="showcase-project-desc" style="line-height: 1.55;">
-                    Sub-millisecond semantic search engine indexing 50M+ candidate embeddings using Rust, Qdrant vector spaces, and asynchronous worker pools.
+                    Sub-millisecond semantic search engine indexing 50M+ candidate embeddings using Rust, Qdrant vector
+                    spaces, and asynchronous worker pools.
                   </p>
 
                   <div class="d-flex flex-wrap gap-1.5 mb-3" id="showcase-project-tags">
                     <span class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">Rust</span>
-                    <span class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">FastAPI</span>
-                    <span class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">Qdrant</span>
-                    <span class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">PyTorch</span>
+                    <span
+                      class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">FastAPI</span>
+                    <span
+                      class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">Qdrant</span>
+                    <span
+                      class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">PyTorch</span>
                   </div>
                 </div>
 
                 <div class="d-flex gap-2 pt-2 border-top border-secondary border-opacity-25">
-                  <a href="portfolio.html" target="_blank" class="btn btn-sm btn-outline-info flex-grow-1 py-1.5 rounded-3 fw-semibold small text-decoration-none text-center">
+                  <a href="portfolio.html" target="_blank"
+                    class="btn btn-sm btn-outline-info flex-grow-1 py-1.5 rounded-3 fw-semibold small text-decoration-none text-center">
                     ▶ Run Sandbox Demo
                   </a>
-                  <a href="https://github.com" target="_blank" class="btn btn-sm btn-outline-light px-3 py-1.5 rounded-3 small text-decoration-none">
+                  <a href="https://github.com" target="_blank"
+                    class="btn btn-sm btn-outline-light px-3 py-1.5 rounded-3 small text-decoration-none">
                     GitHub &rarr;
                   </a>
                 </div>
@@ -961,7 +1207,8 @@
 
             <!-- Bento 3: Verified Skills & Instant Recruiter Booking -->
             <div class="col-lg-3 col-md-12">
-              <div class="preview-card-bento h-100 d-flex flex-column justify-content-between" id="showcase-card-skills">
+              <div class="preview-card-bento h-100 d-flex flex-column justify-content-between"
+                id="showcase-card-skills">
                 <div>
                   <div class="fw-bold text-white small mb-2 d-flex align-items-center gap-1.5">
                     <span>⚡</span> <span>Core Competencies</span>
@@ -969,7 +1216,8 @@
 
                   <div class="d-flex flex-column gap-2 mb-3" id="showcase-skills-list">
                     <div>
-                      <div class="d-flex justify-content-between small text-light opacity-80 mb-1" style="font-size: 0.78rem;">
+                      <div class="d-flex justify-content-between small text-light opacity-80 mb-1"
+                        style="font-size: 0.78rem;">
                         <span>System Architecture</span>
                         <strong class="text-info">Senior / Staff</strong>
                       </div>
@@ -978,7 +1226,8 @@
                       </div>
                     </div>
                     <div>
-                      <div class="d-flex justify-content-between small text-light opacity-80 mb-1" style="font-size: 0.78rem;">
+                      <div class="d-flex justify-content-between small text-light opacity-80 mb-1"
+                        style="font-size: 0.78rem;">
                         <span>Python &amp; Async Microservices</span>
                         <strong class="text-success">Expert</strong>
                       </div>
@@ -987,7 +1236,8 @@
                       </div>
                     </div>
                     <div>
-                      <div class="d-flex justify-content-between small text-light opacity-80 mb-1" style="font-size: 0.78rem;">
+                      <div class="d-flex justify-content-between small text-light opacity-80 mb-1"
+                        style="font-size: 0.78rem;">
                         <span>Vector Embeddings / RAG</span>
                         <strong class="text-warning">Advanced</strong>
                       </div>
@@ -998,7 +1248,8 @@
                   </div>
                 </div>
 
-                <div class="p-2.5 rounded-3 text-center" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(129, 140, 248, 0.3);">
+                <div class="p-2.5 rounded-3 text-center"
+                  style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(129, 140, 248, 0.3);">
                   <div class="small text-info fw-semibold mb-1">📅 Recruiter Fast-Track</div>
                   <a href="portfolio-builder.html" class="btn btn-sm btn-primary w-100 py-1.5 fw-bold rounded-2 small">
                     Book 15-Min Intro &rarr;
@@ -1013,18 +1264,23 @@
 
       <!-- Live Subdomain Claiming & Conversion Section -->
       <div class="position-relative text-center pt-2" style="z-index: 2;">
-        <h4 class="fw-bold text-white mb-2" style="letter-spacing: -0.02em;">Claim Your Unique Developer Handle Today</h4>
+        <h4 class="fw-bold text-white mb-2" style="letter-spacing: -0.02em;">Claim Your Unique Developer Handle Today
+        </h4>
         <p class="text-light opacity-75 small mb-4">
           Reserve your free personalized link on the fastest-growing talent recruitment platform before it's taken.
         </p>
 
         <div class="subdomain-claim-bar mb-3">
           <span class="text-secondary fw-semibold small d-none d-sm-inline">airecruiter.io/p/</span>
-          <input type="text" id="claim-handle-input" placeholder="your-handle" value="yuvaraj-sharma" oninput="handleClaimInput(this.value)">
-          <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill small me-1" id="handle-avail-badge">
+          <input type="text" id="claim-handle-input" placeholder="your-handle" value="yuvaraj-sharma"
+            oninput="handleClaimInput(this.value)">
+          <span
+            class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill small me-1"
+            id="handle-avail-badge">
             ✓ Available
           </span>
-          <button class="btn btn-gradient fw-bold px-3 py-2 rounded-3 text-nowrap shadow-sm" onclick="navigateToBuilderWithHandle()">
+          <button class="btn btn-gradient fw-bold px-3 py-2 rounded-3 text-nowrap shadow-sm"
+            onclick="navigateToBuilderWithHandle()">
             Build Free &rarr;
           </button>
         </div>
@@ -1039,21 +1295,31 @@
     </section>
 
     <!-- Campus Placement & Interview Masterclass Hub Showcase -->
-    <section class="py-5 my-4 px-3 px-md-4 rounded-5 position-relative overflow-hidden shadow-lg" id="campus-placement-hub" style="background: linear-gradient(135deg, #090d16 0%, #0d1b2a 50%, #1b263b 100%); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff;">
-      <div class="position-absolute top-0 end-0 p-5 rounded-circle" style="background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%); width: 450px; height: 450px; filter: blur(50px); pointer-events: none;"></div>
-      <div class="position-absolute bottom-0 start-0 p-5 rounded-circle" style="background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%); width: 380px; height: 380px; filter: blur(45px); pointer-events: none;"></div>
+    <section class="py-5 my-4 px-3 px-md-4 rounded-5 position-relative overflow-hidden shadow-lg"
+      id="campus-placement-hub"
+      style="background: linear-gradient(135deg, #090d16 0%, #0d1b2a 50%, #1b263b 100%); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff;">
+      <div class="position-absolute top-0 end-0 p-5 rounded-circle"
+        style="background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%); width: 450px; height: 450px; filter: blur(50px); pointer-events: none;">
+      </div>
+      <div class="position-absolute bottom-0 start-0 p-5 rounded-circle"
+        style="background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%); width: 380px; height: 380px; filter: blur(45px); pointer-events: none;">
+      </div>
 
       <div class="position-relative" style="z-index: 2;">
         <div class="text-center max-w-750 mx-auto mb-5">
-          <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3" style="background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.35);">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3"
+            style="background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(129, 140, 248, 0.35);">
             <span class="pulse-dot-indigo"></span>
-            <span class="fs-8 fw-bold text-info text-uppercase" style="letter-spacing: 0.08em;">All-In-One Campus Placement Preparation Platform</span>
+            <span class="fs-8 fw-bold text-info text-uppercase" style="letter-spacing: 0.08em;">All-In-One Campus
+              Placement Preparation Platform</span>
           </div>
           <h2 class="fw-bold text-white display-6 mb-3" style="letter-spacing: -0.02em;">
             Campus Placement &amp; Interview Masterclass
           </h2>
           <p class="text-light opacity-85 fs-6 mb-0" style="line-height: 1.7;">
-            Master campus recruitment exams with company-specific aptitude analysis, 13 complete prescribed study textbooks directly readable in-app, strict 30-seconds-per-question speed simulations, and automated technical interviews.
+            Master campus recruitment exams with company-specific aptitude analysis, 13 complete prescribed study
+            textbooks directly readable in-app, strict 30-seconds-per-question speed simulations, and automated
+            technical interviews.
           </p>
         </div>
 
@@ -1061,15 +1327,19 @@
         <div class="row g-4 mb-5">
           <!-- Pillar 1: 12 Company Intelligence & Aptitude Analysis -->
           <div class="col-lg-3 col-md-6">
-            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between"
+              style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
               <div>
-                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(99, 102, 241, 0.25);">🏢</div>
+                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(99, 102, 241, 0.25);">🏢
+                </div>
                 <h5 class="fw-bold text-white mb-2">12 Top Companies Analyzed</h5>
                 <p class="text-light opacity-75 small mb-3" style="line-height: 1.6;">
-                  Detailed exam patterns, sectional cutoffs, question weightages, 4-week prep strategies, and analyzed questions for TCS, Infosys, Cognizant, Amazon, Google, Microsoft, Accenture, Wipro, and more.
+                  Detailed exam patterns, sectional cutoffs, question weightages, 4-week prep strategies, and analyzed
+                  questions for TCS, Infosys, Cognizant, Amazon, Google, Microsoft, Accenture, Wipro, and more.
                 </p>
               </div>
-              <a href="study-materials.html#company-pane" class="text-info text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
+              <a href="study-materials.html#company-pane"
+                class="text-info text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
                 Explore Company Patterns &rarr;
               </a>
             </div>
@@ -1077,15 +1347,19 @@
 
           <!-- Pillar 2: 13 In-App Prescribed Textbooks -->
           <div class="col-lg-3 col-md-6">
-            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between"
+              style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
               <div>
-                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(16, 185, 129, 0.25);">📚</div>
+                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(16, 185, 129, 0.25);">📚
+                </div>
                 <h5 class="fw-bold text-white mb-2">13 In-App Textbooks</h5>
                 <p class="text-light opacity-75 small mb-3" style="line-height: 1.6;">
-                  Read entire textbooks inside the website without external searches: DSA, OS, CN, DBMS, System Design, SQL, Quant, Logical Reasoning, Verbal Ability, Java, Python, Modern JS, and Machine Learning.
+                  Read entire textbooks inside the website without external searches: DSA, OS, CN, DBMS, System Design,
+                  SQL, Quant, Logical Reasoning, Verbal Ability, Java, Python, Modern JS, and Machine Learning.
                 </p>
               </div>
-              <a href="study-materials.html#my-track-pane" class="text-success text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
+              <a href="study-materials.html#my-track-pane"
+                class="text-success text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
                 Read Prescribed Books &rarr;
               </a>
             </div>
@@ -1093,15 +1367,19 @@
 
           <!-- Pillar 3: Strict 30s/Question Aptitude Mocks -->
           <div class="col-lg-3 col-md-6">
-            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between"
+              style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
               <div>
-                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(245, 158, 11, 0.25);">⚡</div>
+                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(245, 158, 11, 0.25);">⚡
+                </div>
                 <h5 class="fw-bold text-white mb-2">Timed Company Mocks</h5>
                 <p class="text-light opacity-75 small mb-3" style="line-height: 1.6;">
-                  Experience true campus placement pressure with our strict 30-seconds-per-question speed protocol, sectional timers, instant scorecards, and step-by-step verified explanations.
+                  Experience true campus placement pressure with our strict 30-seconds-per-question speed protocol,
+                  sectional timers, instant scorecards, and step-by-step verified explanations.
                 </p>
               </div>
-              <a href="study-materials.html#company-pane" class="text-warning text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
+              <a href="study-materials.html#company-pane"
+                class="text-warning text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
                 Take Company Mock Exam &rarr;
               </a>
             </div>
@@ -1109,15 +1387,19 @@
 
           <!-- Pillar 4: Structured Placement Roadmaps & Coding -->
           <div class="col-lg-3 col-md-6">
-            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
+            <div class="p-4 rounded-4 h-100 d-flex flex-column justify-content-between"
+              style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);">
               <div>
-                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(236, 72, 153, 0.25);">🎯</div>
+                <div class="fs-2 mb-3 p-3 rounded-3 d-inline-block" style="background: rgba(236, 72, 153, 0.25);">🎯
+                </div>
                 <h5 class="fw-bold text-white mb-2">Placement Roadmaps &amp; Streaks</h5>
                 <p class="text-light opacity-75 small mb-3" style="line-height: 1.6;">
-                  Structured weekly schedules, daily preparation streaks, placement readiness calculation, and automated multi-language coding challenge arenas.
+                  Structured weekly schedules, daily preparation streaks, placement readiness calculation, and automated
+                  multi-language coding challenge arenas.
                 </p>
               </div>
-              <a href="candidate-dashboard.html" class="text-light text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
+              <a href="candidate-dashboard.html"
+                class="text-light text-decoration-none fw-semibold small d-inline-flex align-items-center gap-1">
                 View Readiness Dashboard &rarr;
               </a>
             </div>
@@ -1125,7 +1407,8 @@
         </div>
 
         <!-- Interactive Banner with Quick Links to 12 Top Recruiters -->
-        <div class="p-4 rounded-4 mb-2" style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);">
+        <div class="p-4 rounded-4 mb-2"
+          style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);">
           <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
             <div>
               <div class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
@@ -1133,16 +1416,19 @@
                 <span class="badge bg-primary rounded-pill small">12 Companies</span>
               </div>
               <div class="text-light opacity-75 small">
-                TCS • Infosys • Cognizant • Accenture • Wipro • Amazon • Deloitte • Capgemini • Goldman Sachs • Zoho • Google • Microsoft
+                TCS • Infosys • Cognizant • Accenture • Wipro • Amazon • Deloitte • Capgemini • Goldman Sachs • Zoho •
+                Google • Microsoft
               </div>
-              
+
             </div>
             <div class="d-flex gap-2 flex-wrap">
-              <a href="study-materials.html" class="btn btn-warning fw-bold px-4 py-2.5 rounded-pill shadow-sm text-dark d-inline-flex align-items-center gap-2 hover-lift">
+              <a href="study-materials.html"
+                class="btn btn-warning fw-bold px-4 py-2.5 rounded-pill shadow-sm text-dark d-inline-flex align-items-center gap-2 hover-lift">
                 <span>🚀 Launch Campus Placement Hub</span>
                 <span>&rarr;</span>
               </a>
-              <a href="aptitude-test.html" class="btn btn-outline-light fw-semibold px-3 py-2.5 rounded-pill hover-lift">
+              <a href="aptitude-test.html"
+                class="btn btn-outline-light fw-semibold px-3 py-2.5 rounded-pill hover-lift">
                 🧠 Aptitude Practice Lab
               </a>
             </div>
@@ -1157,69 +1443,83 @@
     <!-- ========================================================================= -->
     <section class="py-5 my-3 position-relative" id="placement-compass-section">
       <div class="container">
-        
+
         <!-- Section Header -->
         <div class="text-center mb-5">
-          <div class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-10 border border-primary border-opacity-25 text-primary px-3 py-1.5 rounded-pill small fw-bold mb-3 shadow-xs">
+          <div
+            class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-10 border border-primary border-opacity-25 text-primary px-3 py-1.5 rounded-pill small fw-bold mb-3 shadow-xs">
             <span>🧭 EDUCATION-TO-CAREER DECISION SUITE</span>
           </div>
           <h2 class="display-5 fw-extrabold text-dark mb-2" style="letter-spacing: -0.03em;">
             Placement Compass by Educational Qualification
           </h2>
           <p class="text-secondary mx-auto mb-4" style="max-width: 840px; font-size: 1.1rem; line-height: 1.6;">
-            Select your current education stage or 12th group below. Explore tailored degree pathways, verified starting &amp; senior salary packages, and direct job opportunities matched to your qualification.
+            Select your current education stage or 12th group below. Explore tailored degree pathways, verified starting
+            &amp; senior salary packages, and direct job opportunities matched to your qualification.
           </p>
           <div class="d-flex justify-content-center gap-2 flex-wrap">
-            <a href="placement-compass.html" class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center gap-2 hover-lift">
+            <a href="placement-compass.html"
+              class="btn btn-primary rounded-pill px-4 py-2.5 fw-bold shadow-sm d-inline-flex align-items-center gap-2 hover-lift">
               <span>🚀 Open Full 5-Pillar Placement Compass</span>
               <span>&rarr;</span>
             </a>
             <a href="jobs.html" class="btn btn-outline-secondary rounded-pill px-4 py-2.5 fw-semibold hover-lift">
               💼 Browse All Verified Jobs
             </a>
-            <a href="study-materials.html" class="btn btn-outline-warning text-dark fw-bold rounded-pill px-3 py-2.5 hover-lift">
+            <a href="study-materials.html"
+              class="btn btn-outline-warning text-dark fw-bold rounded-pill px-3 py-2.5 hover-lift">
               🧠 Placement Practice Lab
             </a>
           </div>
 
           <!-- 8 Pillar Navigation Tabs Shortcuts -->
           <div class="d-flex justify-content-center gap-2 flex-wrap mt-4 mb-2">
-            <a href="placement-compass.html#explorer" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#explorer"
+              class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
               <span>🧭</span> Career Streams Explorer (All 5 Pillars)
             </a>
-            <a href="placement-compass.html#twelfth_groups" class="btn btn-sm btn-outline-primary rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#twelfth_groups"
+              class="btn btn-sm btn-outline-primary rounded-pill fw-semibold shadow-xs hover-lift">
               <span>🎓</span> 12th-Grade Group Guidance (Course &amp; Careers)
             </a>
-            <a href="placement-compass.html#tenth_compass" class="btn btn-sm btn-outline-info rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#tenth_compass"
+              class="btn btn-sm btn-outline-info rounded-pill fw-semibold shadow-xs hover-lift">
               <span>📘</span> 10th Standard Future Compass (All 5 Routes)
             </a>
-            <a href="placement-compass.html#colleges" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#colleges"
+              class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
               <span>🏛️</span> Top College Comparator (10 Streams)
             </a>
-            <a href="placement-compass.html#courses" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#courses"
+              class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
               <span>🎓</span> Course vs Course Comparison
             </a>
-            <a href="placement-compass.html#matcher" class="btn btn-sm btn-outline-warning text-dark rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#matcher"
+              class="btn btn-sm btn-outline-warning text-dark rounded-pill fw-semibold shadow-xs hover-lift">
               <span>🎯</span> Career Matcher &amp; Course Finder
             </a>
-            <a href="placement-compass.html#exams" class="btn btn-sm btn-outline-success rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#exams"
+              class="btn btn-sm btn-outline-success rounded-pill fw-semibold shadow-xs hover-lift">
               <span>🎯</span> Positions &amp; Entrance Exams Navigator
             </a>
-            <a href="placement-compass.html#roadmap" class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
+            <a href="placement-compass.html#roadmap"
+              class="btn btn-sm btn-outline-secondary rounded-pill fw-semibold shadow-xs hover-lift">
               <span>🗺️</span> Admission &amp; Counselling Roadmap
             </a>
           </div>
         </div>
 
         <!-- PROMINENT SECTION SEARCH BAR (INSTANT DISCOVERY ACROSS ALL QUALIFICATIONS) -->
-        <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white border-top border-4 border-primary" id="compass-main-section-search-card">
+        <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white border-top border-4 border-primary"
+          id="compass-main-section-search-card">
           <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2">
             <div>
               <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1 rounded-pill small mb-1">
                 🔍 SEARCH PLACEMENT COMPASS SECTION
               </span>
               <h5 class="fw-bold text-dark mb-0">Search Anything in Placement Compass:</h5>
-              <p class="text-secondary small mb-0">Search any job role, degree course, entrance exam, qualification, skill, or employer directly below:</p>
+              <p class="text-secondary small mb-0">Search any job role, degree course, entrance exam, qualification,
+                skill, or employer directly below:</p>
             </div>
             <span class="badge bg-light text-secondary border small px-3 py-1.5" id="compass-top-search-badge">
               Instant Live Search Active
@@ -1228,8 +1528,12 @@
 
           <div class="input-group input-group-lg border rounded-pill overflow-hidden bg-white shadow-xs my-2">
             <span class="input-group-text bg-white border-0 ps-3.5 text-primary fs-5">🔍</span>
-            <input type="text" id="compass-top-search-input" class="form-control bg-white border-0 py-2.5 px-2 fs-6 text-dark" placeholder="Search whatever you need (e.g. Software, Doctor, MBBS, VAO, B.Tech, TNPSC, Police, CA, Polytechnic, Law)..." autocomplete="off">
-            <button class="btn bg-white border-0 text-secondary pe-3 d-none" type="button" id="compass-top-search-clear-btn" onclick="clearCompassSearch()" title="Clear search">
+            <input type="text" id="compass-top-search-input"
+              class="form-control bg-white border-0 py-2.5 px-2 fs-6 text-dark"
+              placeholder="Search whatever you need (e.g. Software, Doctor, MBBS, VAO, B.Tech, TNPSC, Police, CA, Polytechnic, Law)..."
+              autocomplete="off">
+            <button class="btn bg-white border-0 text-secondary pe-3 d-none" type="button"
+              id="compass-top-search-clear-btn" onclick="clearCompassSearch()" title="Clear search">
               ✕
             </button>
           </div>
@@ -1237,14 +1541,22 @@
           <!-- Quick Search Chips -->
           <div class="d-flex align-items-center gap-1.5 flex-wrap pt-2 border-top">
             <span class="small text-secondary fw-bold me-1" style="font-size: 0.78rem;">⚡ Quick Searches:</span>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('Software')">💻 Software SDE</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('Doctor')">🩺 MBBS / Doctor</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('VAO')">🏛️ TNPSC Group 4 &amp; VAO</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('Accountant')">📊 CA &amp; Finance</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('B.Tech')">⚙️ B.Tech / BE</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('Law')">⚖️ Law &amp; Judiciary</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('Police')">👮 Police Constable</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold" onclick="quickSearchCompass('Polytechnic')">🔧 Polytechnic Diploma</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('Software')">💻 Software SDE</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('Doctor')">🩺 MBBS / Doctor</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('VAO')">🏛️ TNPSC Group 4 &amp; VAO</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('Accountant')">📊 CA &amp; Finance</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('B.Tech')">⚙️ B.Tech / BE</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('Law')">⚖️ Law &amp; Judiciary</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('Police')">👮 Police Constable</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-1 px-3 small fw-semibold"
+              onclick="quickSearchCompass('Polytechnic')">🔧 Polytechnic Diploma</button>
           </div>
         </div>
 
@@ -1255,15 +1567,17 @@
               <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2.5 py-1 rounded-pill small mb-1">
                 STEP 1: SELECT YOUR CURRENT EDUCATION / STUDIED STREAM
               </span>
-              <h6 class="fw-bold text-dark mb-0">Choose your qualification to reveal tailored careers &amp; job opportunities:</h6>
+              <h6 class="fw-bold text-dark mb-0">Choose your qualification to reveal tailored careers &amp; job
+                opportunities:</h6>
             </div>
             <span class="badge bg-light text-secondary border small">7 Structured Educational Stages</span>
           </div>
-          
+
           <div class="row g-2.5" id="compass-qualification-selector-row">
             <!-- 10th Standard -->
             <div class="col-6 col-md-4 col-lg-3">
-              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all" data-qualification-pill="sslc_10th" title="Click to view careers after 10th Standard">
+              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all"
+                data-qualification-pill="sslc_10th" title="Click to view careers after 10th Standard">
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="fs-4">📘</span>
                   <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">10th Standard (SSLC)</div>
@@ -1274,7 +1588,8 @@
 
             <!-- 12th Computer Science -->
             <div class="col-6 col-md-4 col-lg-3">
-              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn active transition-all" data-qualification-pill="computer_science" title="Click to view careers for Computer Science & Maths">
+              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn active transition-all"
+                data-qualification-pill="computer_science" title="Click to view careers for Computer Science & Maths">
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="fs-4">💻</span>
                   <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">12th Science (PCM / CS)</div>
@@ -1285,10 +1600,12 @@
 
             <!-- 12th Biology -->
             <div class="col-6 col-md-4 col-lg-3">
-              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all" data-qualification-pill="biology" title="Click to view careers for Biology & Medical">
+              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all"
+                data-qualification-pill="biology" title="Click to view careers for Biology & Medical">
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="fs-4">🧬</span>
-                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">12th Science (PCB / Bio)</div>
+                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">12th Science (PCB / Bio)
+                  </div>
                 </div>
                 <div class="small text-muted text-truncate">MBBS, BDS, Veterinary &amp; Agri</div>
               </button>
@@ -1296,10 +1613,12 @@
 
             <!-- 12th Commerce -->
             <div class="col-6 col-md-4 col-lg-3">
-              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all" data-qualification-pill="commerce" title="Click to view careers for Commerce & Accounts">
+              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all"
+                data-qualification-pill="commerce" title="Click to view careers for Commerce & Accounts">
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="fs-4">📊</span>
-                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">12th Commerce &amp; Accounts</div>
+                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">12th Commerce &amp; Accounts
+                  </div>
                 </div>
                 <div class="small text-muted text-truncate">CA, CMA, CS, B.Com LL.B &amp; Finance</div>
               </button>
@@ -1307,10 +1626,12 @@
 
             <!-- 12th Arts -->
             <div class="col-6 col-md-4 col-lg-4">
-              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all" data-qualification-pill="arts" title="Click to view careers for Arts & Humanities">
+              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all"
+                data-qualification-pill="arts" title="Click to view careers for Arts & Humanities">
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="fs-4">📚</span>
-                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">12th Arts &amp; Humanities</div>
+                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">12th Arts &amp; Humanities
+                  </div>
                 </div>
                 <div class="small text-muted text-truncate">5-Yr Law (TNDALU), UPSC (IAS/IPS), Design</div>
               </button>
@@ -1318,10 +1639,12 @@
 
             <!-- Polytechnic / Diploma -->
             <div class="col-6 col-md-4 col-lg-4">
-              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all" data-qualification-pill="diploma" title="Click to view careers for Polytechnic & Diploma">
+              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all"
+                data-qualification-pill="diploma" title="Click to view careers for Polytechnic & Diploma">
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="fs-4">🔧</span>
-                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">Polytechnic / Diploma (DOTE)</div>
+                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">Polytechnic / Diploma (DOTE)
+                  </div>
                 </div>
                 <div class="small text-muted text-truncate">Lateral Entry B.E &amp; Technical JE Roles</div>
               </button>
@@ -1329,10 +1652,12 @@
 
             <!-- Undergraduate -->
             <div class="col-12 col-md-4 col-lg-4">
-              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all" data-qualification-pill="graduate" title="Click to view careers for College Graduates">
+              <button class="w-100 text-start p-3 rounded-4 qualification-pill-btn transition-all"
+                data-qualification-pill="graduate" title="Click to view careers for College Graduates">
                 <div class="d-flex align-items-center gap-2 mb-1">
                   <span class="fs-4">🎓</span>
-                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">College Graduate / Final Year</div>
+                  <div class="fw-bold text-dark text-truncate" style="font-size: 0.92rem;">College Graduate / Final Year
+                  </div>
                 </div>
                 <div class="small text-muted text-truncate">Full-Stack SDE, Data Lead &amp; Direct Drives</div>
               </button>
@@ -1341,20 +1666,25 @@
         </div>
 
         <!-- Step 2: Dynamic Qualification Dossier & Job Opportunities Section -->
-        <div id="compass-qualification-dossier" class="card border-0 shadow-lg rounded-4 overflow-hidden mb-5" style="background: linear-gradient(180deg, #0f172a 0%, #090d16 100%); border: 1px solid rgba(99, 102, 241, 0.25) !important;">
-          
+        <div id="compass-qualification-dossier" class="card border-0 shadow-lg rounded-4 overflow-hidden mb-5"
+          style="background: linear-gradient(180deg, #0f172a 0%, #090d16 100%); border: 1px solid rgba(99, 102, 241, 0.25) !important;">
+
           <!-- Hero Banner inside Dossier -->
-          <div class="p-4 p-lg-5 text-white position-relative border-bottom border-secondary border-opacity-25" style="background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.25) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.2) 0%, transparent 50%);">
+          <div class="p-4 p-lg-5 text-white position-relative border-bottom border-secondary border-opacity-25"
+            style="background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.25) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.2) 0%, transparent 50%);">
             <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-start gap-4">
               <div style="max-width: 820px;">
-                <div class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-20 text-info border border-info border-opacity-25 px-3 py-1 rounded-pill small fw-bold mb-2.5">
+                <div
+                  class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-20 text-info border border-info border-opacity-25 px-3 py-1 rounded-pill small fw-bold mb-2.5">
                   <span id="dossier-hero-badge">💻 Engineering, Cloud &amp; Defence</span>
                 </div>
                 <h3 class="display-6 fw-extrabold text-white mb-2" id="dossier-hero-title">
                   💻 12th Science (PCM / Computer Science)
                 </h3>
-                <p class="text-light opacity-80 mb-3" id="dossier-hero-desc" style="font-size: 1.05rem; line-height: 1.6;">
-                  Designed for analytical and problem-solving students aiming for premier engineering degrees, software architecture, advanced computing, semiconductor VLSI, and armed forces technical cadet schemes.
+                <p class="text-light opacity-80 mb-3" id="dossier-hero-desc"
+                  style="font-size: 1.05rem; line-height: 1.6;">
+                  Designed for analytical and problem-solving students aiming for premier engineering degrees, software
+                  architecture, advanced computing, semiconductor VLSI, and armed forces technical cadet schemes.
                 </p>
 
                 <!-- Subcourses Pills (Click to filter jobs) -->
@@ -1366,23 +1696,33 @@
                 </div>
 
                 <!-- Fast Facts Metrics -->
-                <div class="d-flex flex-wrap gap-3 small text-light opacity-90 pt-2 border-top border-secondary border-opacity-25">
-                  <div><strong>🎓 Minimum Eligibility:</strong> <span class="text-secondary ms-1" id="dossier-hero-eligibility">12th Standard Pass with PCM</span></div>
-                  <div><strong>⏳ Program Duration:</strong> <span class="text-secondary ms-1" id="dossier-hero-duration">4 Years (B.E/B.Tech)</span></div>
-                  <div><strong>💰 Salary Benchmark:</strong> <span class="text-success fw-bold ms-1" id="dossier-hero-salary">₹5.5 - ₹28 LPA (Starting)</span></div>
+                <div
+                  class="d-flex flex-wrap gap-3 small text-light opacity-90 pt-2 border-top border-secondary border-opacity-25">
+                  <div><strong>🎓 Minimum Eligibility:</strong> <span class="text-secondary ms-1"
+                      id="dossier-hero-eligibility">12th Standard Pass with PCM</span></div>
+                  <div><strong>⏳ Program Duration:</strong> <span class="text-secondary ms-1"
+                      id="dossier-hero-duration">4 Years (B.E/B.Tech)</span></div>
+                  <div><strong>💰 Salary Benchmark:</strong> <span class="text-success fw-bold ms-1"
+                      id="dossier-hero-salary">₹5.5 - ₹28 LPA (Starting)</span></div>
                 </div>
               </div>
 
               <!-- Action Card on the Right -->
-              <div class="p-3.5 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 text-lg-end d-flex flex-column gap-2" style="min-width: 290px;">
+              <div
+                class="p-3.5 rounded-4 bg-white bg-opacity-5 border border-white border-opacity-10 text-lg-end d-flex flex-column gap-2"
+                style="min-width: 290px;">
                 <div class="text-uppercase small fw-bold text-warning text-start">⚡ Single-Window Portals</div>
-                <a id="dossier-hero-portal-btn" href="https://www.tneaonline.org" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-sm rounded-pill fw-bold px-3 py-2 text-start text-dark shadow-sm">
+                <a id="dossier-hero-portal-btn" href="https://www.tneaonline.org" target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-warning btn-sm rounded-pill fw-bold px-3 py-2 text-start text-dark shadow-sm">
                   <span>🏛️</span> Official Portal: TNEA (Anna University) &rarr;
                 </a>
-                <a href="placement-compass.html" class="btn btn-outline-light btn-sm rounded-pill fw-semibold px-3 py-2 text-start">
+                <a href="placement-compass.html"
+                  class="btn btn-outline-light btn-sm rounded-pill fw-semibold px-3 py-2 text-start">
                   <span>🗺️</span> View Full 5-Phase Admission Roadmap &rarr;
                 </a>
-                <a href="study-materials.html" class="btn btn-outline-info btn-sm rounded-pill fw-semibold px-3 py-2 text-start">
+                <a href="study-materials.html"
+                  class="btn btn-outline-info btn-sm rounded-pill fw-semibold px-3 py-2 text-start">
                   <span>🚀</span> Launch Campus Placement Hub &rarr;
                 </a>
               </div>
@@ -1395,13 +1735,17 @@
               <div>
                 <ul class="nav nav-pills gap-2" id="compass-dossier-tabs" role="tablist">
                   <li class="nav-item">
-                    <button class="nav-link active rounded-pill fw-bold px-4 py-2" id="tab-jobs-btn" data-bs-toggle="pill" data-bs-target="#compass-tab-jobs" type="button">
-                      💼 Related Job Opportunities &amp; Careers <span class="badge bg-white bg-opacity-20 ms-1 px-2 py-0.5" id="tab-jobs-count-pill"></span>
+                    <button class="nav-link active rounded-pill fw-bold px-4 py-2" id="tab-jobs-btn"
+                      data-bs-toggle="pill" data-bs-target="#compass-tab-jobs" type="button">
+                      💼 Related Job Opportunities &amp; Careers <span
+                        class="badge bg-white bg-opacity-20 ms-1 px-2 py-0.5" id="tab-jobs-count-pill"></span>
                     </button>
                   </li>
                   <li class="nav-item">
-                    <button class="nav-link rounded-pill fw-bold px-4 py-2" id="tab-courses-btn" data-bs-toggle="pill" data-bs-target="#compass-tab-courses" type="button">
-                      🎓 Eligible Degree &amp; Course Pathways <span class="badge bg-white bg-opacity-20 ms-1 px-2 py-0.5" id="tab-courses-count-pill"></span>
+                    <button class="nav-link rounded-pill fw-bold px-4 py-2" id="tab-courses-btn" data-bs-toggle="pill"
+                      data-bs-target="#compass-tab-courses" type="button">
+                      🎓 Eligible Degree &amp; Course Pathways <span
+                        class="badge bg-white bg-opacity-20 ms-1 px-2 py-0.5" id="tab-courses-count-pill"></span>
                     </button>
                   </li>
                 </ul>
@@ -1410,63 +1754,89 @@
               <!-- Filter Controls -->
               <div class="d-flex align-items-center gap-2 flex-wrap">
                 <div class="btn-group btn-group-sm" role="group">
-                  <button type="button" class="btn btn-primary active rounded-start-pill" data-job-filter-btn="all">All Roles</button>
-                  <button type="button" class="btn btn-outline-secondary" data-job-filter-btn="public">Govt / State</button>
-                  <button type="button" class="btn btn-outline-secondary" data-job-filter-btn="tech">Tech / Software</button>
-                  <button type="button" class="btn btn-outline-secondary rounded-end-pill" data-job-filter-btn="high_package">₹6+ LPA</button>
+                  <button type="button" class="btn btn-primary active rounded-start-pill" data-job-filter-btn="all">All
+                    Roles</button>
+                  <button type="button" class="btn btn-outline-secondary" data-job-filter-btn="public">Govt /
+                    State</button>
+                  <button type="button" class="btn btn-outline-secondary" data-job-filter-btn="tech">Tech /
+                    Software</button>
+                  <button type="button" class="btn btn-outline-secondary rounded-end-pill"
+                    data-job-filter-btn="high_package">₹6+ LPA</button>
                 </div>
               </div>
             </div>
 
             <!-- Prominent Search Bar for Placement Compass Section -->
-            <div class="p-3 rounded-4 mb-4" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="p-3 rounded-4 mb-4"
+              style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);">
               <div class="row g-2 align-items-center">
                 <div class="col-12 col-md-8 col-lg-9">
-                  <div class="input-group input-group-lg border rounded-pill overflow-hidden bg-dark shadow-xs" style="border-color: rgba(99, 102, 241, 0.4) !important;">
+                  <div class="input-group input-group-lg border rounded-pill overflow-hidden bg-dark shadow-xs"
+                    style="border-color: rgba(99, 102, 241, 0.4) !important;">
                     <span class="input-group-text bg-dark border-0 ps-3.5 text-primary fs-5">🔍</span>
-                    <input type="text" id="compass-job-search-input" class="form-control bg-dark border-0 py-2.5 px-2 fs-6 text-white placeholder-secondary" placeholder="Search roles, degrees, exams, skills, or top employers (e.g. SDE, NEET, TNEA, VAO, B.Tech, CA)..." autocomplete="off">
-                    <button class="btn bg-dark border-0 text-secondary pe-3 d-none" type="button" id="compass-search-clear-btn" onclick="clearCompassSearch()" title="Clear search">
+                    <input type="text" id="compass-job-search-input"
+                      class="form-control bg-dark border-0 py-2.5 px-2 fs-6 text-white placeholder-secondary"
+                      placeholder="Search roles, degrees, exams, skills, or top employers (e.g. SDE, NEET, TNEA, VAO, B.Tech, CA)..."
+                      autocomplete="off">
+                    <button class="btn bg-dark border-0 text-secondary pe-3 d-none" type="button"
+                      id="compass-search-clear-btn" onclick="clearCompassSearch()" title="Clear search">
                       ✕
                     </button>
                   </div>
                 </div>
                 <div class="col-12 col-md-4 col-lg-3 d-flex justify-content-md-end align-items-center gap-2">
-                  <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 rounded-pill px-3 py-2 fw-bold small w-100 text-center" id="compass-search-results-badge">
+                  <span
+                    class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25 rounded-pill px-3 py-2 fw-bold small w-100 text-center"
+                    id="compass-search-results-badge">
                     Live Search Active
                   </span>
                 </div>
               </div>
 
               <!-- Quick Search Suggested Term Chips -->
-              <div class="d-flex align-items-center gap-1.5 flex-wrap mt-2.5 pt-2 border-top border-secondary border-opacity-25" id="compass-quick-search-chips">
+              <div
+                class="d-flex align-items-center gap-1.5 flex-wrap mt-2.5 pt-2 border-top border-secondary border-opacity-25"
+                id="compass-quick-search-chips">
                 <span class="small text-secondary fw-bold me-1" style="font-size: 0.78rem;">⚡ Quick Searches:</span>
-                <button type="button" class="compass-search-chip" data-search-term="Software" onclick="quickSearchCompass('Software')">💻 Software SDE</button>
-                <button type="button" class="compass-search-chip" data-search-term="Doctor" onclick="quickSearchCompass('Doctor')">🩺 MBBS / Doctor</button>
-                <button type="button" class="compass-search-chip" data-search-term="VAO" onclick="quickSearchCompass('VAO')">🏛️ TNPSC Group 4 &amp; VAO</button>
-                <button type="button" class="compass-search-chip" data-search-term="Accountant" onclick="quickSearchCompass('Accountant')">📊 CA &amp; Finance</button>
-                <button type="button" class="compass-search-chip" data-search-term="B.Tech" onclick="quickSearchCompass('B.Tech')">⚙️ B.Tech / BE Engineering</button>
-                <button type="button" class="compass-search-chip" data-search-term="Law" onclick="quickSearchCompass('Law')">⚖️ Law &amp; Judiciary</button>
-                <button type="button" class="compass-search-chip" data-search-term="Police" onclick="quickSearchCompass('Police')">👮 Police Constable</button>
-                <button type="button" class="compass-search-chip" data-search-term="Polytechnic" onclick="quickSearchCompass('Polytechnic')">🔧 Polytechnic Diploma</button>
+                <button type="button" class="compass-search-chip" data-search-term="Software"
+                  onclick="quickSearchCompass('Software')">💻 Software SDE</button>
+                <button type="button" class="compass-search-chip" data-search-term="Doctor"
+                  onclick="quickSearchCompass('Doctor')">🩺 MBBS / Doctor</button>
+                <button type="button" class="compass-search-chip" data-search-term="VAO"
+                  onclick="quickSearchCompass('VAO')">🏛️ TNPSC Group 4 &amp; VAO</button>
+                <button type="button" class="compass-search-chip" data-search-term="Accountant"
+                  onclick="quickSearchCompass('Accountant')">📊 CA &amp; Finance</button>
+                <button type="button" class="compass-search-chip" data-search-term="B.Tech"
+                  onclick="quickSearchCompass('B.Tech')">⚙️ B.Tech / BE Engineering</button>
+                <button type="button" class="compass-search-chip" data-search-term="Law"
+                  onclick="quickSearchCompass('Law')">⚖️ Law &amp; Judiciary</button>
+                <button type="button" class="compass-search-chip" data-search-term="Police"
+                  onclick="quickSearchCompass('Police')">👮 Police Constable</button>
+                <button type="button" class="compass-search-chip" data-search-term="Polytechnic"
+                  onclick="quickSearchCompass('Polytechnic')">🔧 Polytechnic Diploma</button>
               </div>
 
               <!-- Cross-Qualification Auto-Match Alert Banner -->
-              <div id="compass-cross-qual-banner" class="alert alert-info bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-3 p-2.5 mt-2.5 mb-0 text-light small d-none">
+              <div id="compass-cross-qual-banner"
+                class="alert alert-info bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-3 p-2.5 mt-2.5 mb-0 text-light small d-none">
               </div>
             </div>
 
             <!-- Tab Content -->
             <div class="tab-content" id="compass-dossier-tab-content">
-              
+
               <!-- TAB 1: JOB OPPORTUNITIES -->
               <div class="tab-pane fade show active" id="compass-tab-jobs" role="tabpanel">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                  <span class="badge bg-success bg-opacity-20 text-success border border-success border-opacity-25 px-3 py-1 rounded-pill small fw-bold" id="compass-jobs-count-badge">
+                  <span
+                    class="badge bg-success bg-opacity-20 text-success border border-success border-opacity-25 px-3 py-1 rounded-pill small fw-bold"
+                    id="compass-jobs-count-badge">
                     Verified Career Opportunities
                   </span>
-                  <small class="text-secondary">Sorted by relevance and verified salary benchmarks in Tamil Nadu &amp; National hubs</small>
+                  <small class="text-secondary">Sorted by relevance and verified salary benchmarks in Tamil Nadu &amp;
+                    National hubs</small>
                 </div>
-                
+
                 <div class="row g-4" id="compass-jobs-grid">
                   <!-- Rendered dynamically by placement-compass-section.js -->
                 </div>
@@ -1482,15 +1852,18 @@
             </div>
 
             <!-- Bottom Navigation Bar to full Placement Compass Suite -->
-            <div class="mt-5 pt-4 border-top border-secondary border-opacity-25 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <div
+              class="mt-5 pt-4 border-top border-secondary border-opacity-25 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
               <div class="text-light opacity-90 small">
-                <span>🌟 <strong>Need deep dive comparisons?</strong> Explore top colleges, course vs course matrices, career matchers, and 1-click Google Calendar exam sync.</span>
+                <span>🌟 <strong>Need deep dive comparisons?</strong> Explore top colleges, course vs course matrices,
+                  career matchers, and 1-click Google Calendar exam sync.</span>
               </div>
               <div class="d-flex gap-2 flex-wrap">
                 <a href="placement-compass.html" class="btn btn-primary rounded-pill fw-bold px-4 shadow-sm hover-lift">
                   🧭 Explore Full Placement Compass Suite &rarr;
                 </a>
-                <a href="study-materials.html" class="btn btn-outline-warning text-dark fw-bold rounded-pill px-3 hover-lift">
+                <a href="study-materials.html"
+                  class="btn btn-outline-warning text-dark fw-bold rounded-pill px-3 hover-lift">
                   🚀 Launch Campus Hub
                 </a>
               </div>
@@ -1506,7 +1879,8 @@
     <div class="text-center mb-5 pt-4" id="capabilities">
       <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill mb-2">Core Engines</span>
       <h2 class="fw-bold fs-2" style="letter-spacing: -0.02em;">Comprehensive Assessment Capabilities</h2>
-      <p class="text-muted-custom fs-5">One unified intelligent platform, powered by NLP, vector embeddings, and LLMs.</p>
+      <p class="text-muted-custom fs-5">One unified intelligent platform, powered by NLP, vector embeddings, and LLMs.
+      </p>
     </div>
 
     <div class="row g-4 mb-5">
@@ -1514,11 +1888,13 @@
       <div class="col-md-4">
         <div class="feature-card-pro h-100">
           <div class="feature-icon-wrapper bg-primary-subtle text-primary">📄</div>
-          <h5 class="fw-bold text-dark">Multi-Profession ATS Parsing</h5>
+          <h5 class="fw-bold">Multi-Profession ATS Parsing</h5>
           <p class="text-muted-custom mb-3" style="line-height: 1.6;">
-            Extract skills, experience, education, and career progressions across 50+ technical, medical, design, and financial industries.
+            Extract skills, experience, education, and career progressions across 50+ technical, medical, design, and
+            financial industries.
           </p>
-          <a href="upload-resume.html" class="text-primary fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
+          <a href="upload-resume.html"
+            class="text-primary fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
             Test ATS Parser <span>&rarr;</span>
           </a>
         </div>
@@ -1528,11 +1904,13 @@
       <div class="col-md-4">
         <div class="feature-card-pro h-100">
           <div class="feature-icon-wrapper bg-success-subtle text-success">🎯</div>
-          <h5 class="fw-bold text-dark">Smart Semantic Matching</h5>
+          <h5 class="fw-bold">Smart Semantic Matching</h5>
           <p class="text-muted-custom mb-3" style="line-height: 1.6;">
-            Contextual TF-IDF &amp; dense vector embeddings calculate candidate-job compatibility far beyond rudimentary keyword searches.
+            Contextual TF-IDF &amp; dense vector embeddings calculate candidate-job compatibility far beyond rudimentary
+            keyword searches.
           </p>
-          <a href="smart-search.html" class="text-success fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
+          <a href="smart-search.html"
+            class="text-success fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
             Explore Semantic Search <span>&rarr;</span>
           </a>
         </div>
@@ -1542,11 +1920,13 @@
       <div class="col-md-4">
         <div class="feature-card-pro h-100">
           <div class="feature-icon-wrapper bg-warning-subtle text-warning">📊</div>
-          <h5 class="fw-bold text-dark">Explainable Candidate Ranking</h5>
+          <h5 class="fw-bold">Explainable Candidate Ranking</h5>
           <p class="text-muted-custom mb-3" style="line-height: 1.6;">
-            Every match includes transparent scoring weights, skill overlap percentages, and clear rationale to avoid algorithmic black boxes.
+            Every match includes transparent scoring weights, skill overlap percentages, and clear rationale to avoid
+            algorithmic black boxes.
           </p>
-          <a href="recruiter-dashboard.html" class="text-warning fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
+          <a href="recruiter-dashboard.html"
+            class="text-warning fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
             View Ranking Analytics <span>&rarr;</span>
           </a>
         </div>
@@ -1556,11 +1936,13 @@
       <div class="col-md-4">
         <div class="feature-card-pro h-100">
           <div class="feature-icon-wrapper bg-info-subtle text-info">🔄</div>
-          <h5 class="fw-bold text-dark">Silver-Medalist Rediscovery</h5>
+          <h5 class="fw-bold">Silver-Medalist Rediscovery</h5>
           <p class="text-muted-custom mb-3" style="line-height: 1.6;">
-            Automatically match high-scoring past applicants to newly published roles without waiting for new application cycles.
+            Automatically match high-scoring past applicants to newly published roles without waiting for new
+            application cycles.
           </p>
-          <a href="talent-rediscovery.html" class="text-info fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
+          <a href="talent-rediscovery.html"
+            class="text-info fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
             Browse Silver Medalists <span>&rarr;</span>
           </a>
         </div>
@@ -1570,11 +1952,13 @@
       <div class="col-md-4">
         <div class="feature-card-pro h-100">
           <div class="feature-icon-wrapper bg-danger-subtle text-danger">💻</div>
-          <h5 class="fw-bold text-dark">Proctored Coding Sandbox</h5>
+          <h5 class="fw-bold">Proctored Coding Sandbox</h5>
           <p class="text-muted-custom mb-3" style="line-height: 1.6;">
-            Multi-language code execution engine with automated test case evaluation, tab-switch logging, and cheating prevention.
+            Multi-language code execution engine with automated test case evaluation, tab-switch logging, and cheating
+            prevention.
           </p>
-          <a href="coding-question-management.html" class="text-danger fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
+          <a href="coding-question-management.html"
+            class="text-danger fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1">
             Manage Coding Challenges <span>&rarr;</span>
           </a>
         </div>
@@ -1583,12 +1967,16 @@
       <!-- 6. Voice Scorecards & Real-Time Messaging -->
       <div class="col-md-4">
         <div class="feature-card-pro h-100">
-          <div class="feature-icon-wrapper bg-purple-subtle text-purple" style="background-color: rgba(139, 92, 246, 0.12); color: #7c3aed;">🎙️</div>
-          <h5 class="fw-bold text-dark">Audio &amp; Voice Scorecards</h5>
+          <div class="feature-icon-wrapper bg-purple-subtle text-purple"
+            style="background-color: rgba(139, 92, 246, 0.12); color: #7c3aed;">🎙️</div>
+          <h5 class="fw-bold">Audio &amp; Voice Scorecards</h5>
           <p class="text-muted-custom mb-3" style="line-height: 1.6;">
-            Conduct live audio interviews, record voice notes, and automatically score candidate answers using structured rubrics.
+            Conduct live audio interviews, record voice notes, and automatically score candidate answers using
+            structured rubrics.
           </p>
-          <a href="interview-scorecard.html" class="fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #7c3aed;">
+          <a href="interview-scorecard.html"
+            class="fw-semibold text-decoration-none small d-inline-flex align-items-center gap-1"
+            style="color: #7c3aed;">
             Check Interview Scorecards <span>&rarr;</span>
           </a>
         </div>
@@ -1609,7 +1997,8 @@
             <div class="step-indicator-bubble mx-auto mb-3">1</div>
             <h5 class="fw-bold mb-2">Upload &amp; Neural Parse</h5>
             <p class="text-secondary small mb-0" style="line-height: 1.6;">
-              Candidates submit resumes in PDF or Word. The neural engine extracts skills, computes ATS scores, and highlights missing competencies.
+              Candidates submit resumes in PDF or Word. The neural engine extracts skills, computes ATS scores, and
+              highlights missing competencies.
             </p>
           </div>
         </div>
@@ -1618,7 +2007,8 @@
             <div class="step-indicator-bubble mx-auto mb-3">2</div>
             <h5 class="fw-bold mb-2">Rank &amp; Proctored Testing</h5>
             <p class="text-secondary small mb-0" style="line-height: 1.6;">
-              Semantic algorithms rank applicants against job criteria. Candidates take proctored coding assessments with anti-cheat tracking.
+              Semantic algorithms rank applicants against job criteria. Candidates take proctored coding assessments
+              with anti-cheat tracking.
             </p>
           </div>
         </div>
@@ -1627,7 +2017,8 @@
             <div class="step-indicator-bubble mx-auto mb-3">3</div>
             <h5 class="fw-bold mb-2">Interview &amp; Decision Support</h5>
             <p class="text-secondary small mb-0" style="line-height: 1.6;">
-              Live interviews produce automated evaluation rubrics and scorecards. Hiring managers make informed, bias-free decisions 10x faster.
+              Live interviews produce automated evaluation rubrics and scorecards. Hiring managers make informed,
+              bias-free decisions 10x faster.
             </p>
           </div>
         </div>
@@ -1637,7 +2028,9 @@
     <!-- High-Impact Call To Action Banner -->
     <div class="cta-banner-gradient p-5 text-white text-center my-5 shadow-lg">
       <div class="position-relative" style="z-index: 2;">
-        <span class="badge bg-white bg-opacity-10 border border-white border-opacity-20 text-white px-3 py-1.5 rounded-pill mb-3">🚀 Start Today</span>
+        <span
+          class="badge bg-white bg-opacity-10 border border-white border-opacity-20 text-white px-3 py-1.5 rounded-pill mb-3">🚀
+          Start Today</span>
         <h2 class="display-5 fw-extrabold mb-3">Ready to Transform Your Hiring Pipeline?</h2>
         <p class="lead mb-4 mx-auto text-light opacity-90" style="max-width: 650px;">
           Join forward-thinking recruiters and ambitious candidates on the leading interactive recruitment ecosystem.
@@ -1646,7 +2039,8 @@
           <a href="candidate-portal.html" class="btn btn-candidate btn-shine btn-lg fw-bold px-4 py-3 rounded-3 shadow">
             👨‍💻 Join as Candidate
           </a>
-          <a href="recruiter-portal.html" class="btn btn-recruiter btn-shine text-white btn-lg fw-bold px-4 py-3 rounded-3 shadow">
+          <a href="recruiter-portal.html"
+            class="btn btn-recruiter btn-shine text-white btn-lg fw-bold px-4 py-3 rounded-3 shadow">
             💼 Join as Recruiter
           </a>
           <a href="upload-resume.html" class="btn btn-outline-light btn-lg fw-semibold px-4 py-3 rounded-3">
@@ -1659,68 +2053,86 @@
   </main>
 
   <!-- Modern Multi-Column Footer -->
-  <footer class="text-muted-custom py-5 border-top bg-body-tertiary">
+  <!-- Modern Multi-Column Midnight Obsidian Footer -->
+  <footer class="py-5 border-top ar-footer-obsidian" style="background: linear-gradient(180deg, #0b1120 0%, #050811 100%); border-color: rgba(129, 140, 248, 0.2) !important; color: #94a3b8;">
     <div class="container">
       <div class="row g-4 mb-4">
         <!-- Brand Column -->
         <div class="col-lg-4 col-md-6">
           <div class="d-flex align-items-center gap-2 mb-3">
-            <span class="p-2 rounded-3 bg-primary text-white shadow-sm fs-5 d-inline-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">💼</span>
-            <span class="fw-bold text-dark fs-5">Recruiter Platform</span>
+            <span
+              class="p-2 rounded-3 text-white shadow-sm fs-5 d-inline-flex align-items-center justify-content-center"
+              style="width: 36px; height: 36px; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);">💼</span>
+            <span class="fw-bold text-white fs-5">Recruiter Platform</span>
           </div>
-          <p class="small text-secondary mb-3" style="line-height: 1.6;">
-            Next-generation autonomous talent matching, proctored code assessments, and structured voice interview scorecards for modern recruitment.
+          <p class="small mb-3" style="line-height: 1.65; color: #94a3b8;">
+            Next-generation autonomous talent matching, proctored code assessments, and structured voice interview
+            scorecards for modern recruitment.
           </p>
-          <div class="d-flex gap-2">
-            <span class="badge bg-secondary-subtle text-secondary small">FastAPI</span>
-            <span class="badge bg-secondary-subtle text-secondary small">NLP Engine</span>
-            <span class="badge bg-secondary-subtle text-secondary small">Proctored Code</span>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="badge rounded-pill px-2.5 py-1 small" style="background: rgba(99, 102, 241, 0.16); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.28);">FastAPI</span>
+            <span class="badge rounded-pill px-2.5 py-1 small" style="background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.28);">NLP Engine</span>
+            <span class="badge rounded-pill px-2.5 py-1 small" style="background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.28);">Proctored Code</span>
           </div>
         </div>
 
         <!-- Candidate Links -->
         <div class="col-lg-2 col-md-3 col-6">
-          <h6 class="fw-bold text-dark mb-3">Job Seekers</h6>
+          <h6 class="fw-bold text-white mb-3">Job Seekers</h6>
           <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-            <li><a href="candidate-portal.html" class="text-secondary text-decoration-none hover-primary">Candidate Portal</a></li>
-            <li><a href="study-materials.html" class="text-secondary text-decoration-none hover-primary">🎓 Campus Placement Hub</a></li>
-            <li><a href="study-materials.html#company-pane" class="text-secondary text-decoration-none hover-primary">🏢 Company Aptitude &amp; Patterns</a></li>
-            <li><a href="study-materials.html#my-track-pane" class="text-secondary text-decoration-none hover-primary">📚 Prescribed Study Textbooks</a></li>
-            <li><a href="portfolio-builder.html" class="text-secondary text-decoration-none hover-primary">✨ Portfolio Builder</a></li>
-            <li><a href="upload-resume.html" class="text-secondary text-decoration-none hover-primary">Upload Resume</a></li>
-            <li><a href="jobs.html" class="text-secondary text-decoration-none hover-primary">Browse Jobs</a></li>
-            <li><a href="candidate-dashboard.html" class="text-secondary text-decoration-none hover-primary">My Dashboard</a></li>
-            <li><a href="messages.html" class="text-secondary text-decoration-none hover-primary">Messages</a></li>
+            <li><a href="candidate-portal.html" class="text-decoration-none" style="color: #94a3b8;">Candidate
+                Portal</a></li>
+            <li><a href="study-materials.html" class="text-decoration-none" style="color: #94a3b8;">🎓 Campus
+                Placement Hub</a></li>
+            <li><a href="study-materials.html#company-pane" class="text-decoration-none" style="color: #94a3b8;">🏢
+                Company Aptitude &amp; Patterns</a></li>
+            <li><a href="study-materials.html#my-track-pane"
+                class="text-decoration-none" style="color: #94a3b8;">📚 Prescribed Study Textbooks</a></li>
+            <li><a href="portfolio-builder.html" class="text-decoration-none" style="color: #94a3b8;">✨ Portfolio
+                Builder</a></li>
+            <li><a href="upload-resume.html" class="text-decoration-none" style="color: #94a3b8;">Upload Resume</a>
+            </li>
+            <li><a href="jobs.html" class="text-decoration-none" style="color: #94a3b8;">Browse Jobs</a></li>
+            <li><a href="candidate-dashboard.html" class="text-decoration-none" style="color: #94a3b8;">My
+                Dashboard</a></li>
+            <li><a href="messages.html" class="text-decoration-none" style="color: #94a3b8;">Messages</a></li>
           </ul>
         </div>
 
         <!-- Recruiter Links -->
         <div class="col-lg-3 col-md-3 col-6">
-          <h6 class="fw-bold text-dark mb-3">Recruiters &amp; HR</h6>
+          <h6 class="fw-bold text-white mb-3">Recruiters &amp; HR</h6>
           <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
-            <li><a href="recruiter-portal.html" class="text-secondary text-decoration-none hover-primary">Recruiter Portal</a></li>
-            <li><a href="post-job.html" class="text-secondary text-decoration-none hover-primary">Post a Job</a></li>
-            <li><a href="smart-search.html" class="text-secondary text-decoration-none hover-primary">Smart Candidate Search</a></li>
-            <li><a href="talent-rediscovery.html" class="text-secondary text-decoration-none hover-primary">Talent Rediscovery</a></li>
-            <li><a href="coding-question-management.html" class="text-secondary text-decoration-none hover-primary">Coding Challenges</a></li>
+            <li><a href="recruiter-portal.html" class="text-decoration-none" style="color: #94a3b8;">Recruiter
+                Portal</a></li>
+            <li><a href="post-job.html" class="text-decoration-none" style="color: #94a3b8;">Post a Job</a></li>
+            <li><a href="smart-search.html" class="text-decoration-none" style="color: #94a3b8;">Smart Candidate
+                Search</a></li>
+            <li><a href="talent-rediscovery.html" class="text-decoration-none" style="color: #94a3b8;">Talent
+                Rediscovery</a></li>
+            <li><a href="coding-question-management.html"
+                class="text-decoration-none" style="color: #94a3b8;">Coding Challenges</a></li>
           </ul>
         </div>
 
         <!-- Platform Links -->
         <div class="col-lg-3 col-md-6">
-          <h6 class="fw-bold text-dark mb-3">Platform &amp; Legal</h6>
+          <h6 class="fw-bold text-white mb-3">Platform &amp; Legal</h6>
           <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
-            <li><a href="login.html" class="text-secondary text-decoration-none hover-primary">Account Sign In</a></li>
-            <li><a href="register.html" class="text-secondary text-decoration-none hover-primary">Register Account</a></li>
-            <li><a href="email-settings.html" class="text-secondary text-decoration-none hover-primary">Email Notifications</a></li>
+            <li><a href="login.html" class="text-decoration-none" style="color: #94a3b8;">Account Sign In</a></li>
+            <li><a href="register.html" class="text-decoration-none" style="color: #94a3b8;">Register Account</a>
+            </li>
+            <li><a href="email-settings.html" class="text-decoration-none" style="color: #94a3b8;">Email
+                Notifications</a></li>
           </ul>
-          <div class="p-2 rounded bg-body border text-muted small" style="font-size: 0.75rem; line-height: 1.5;">
-            ⚖️ <strong>Ethics &amp; Transparency:</strong> Automated scores and evaluation recommendations serve as decision support tools. Final hiring decisions require human review.
+          <div class="p-3 rounded-3 small" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.75rem; line-height: 1.55;">
+            ⚖️ <strong class="text-white">Ethics &amp; Transparency:</strong> Automated scores and evaluation recommendations serve as
+            decision support tools. Final hiring decisions require human review.
           </div>
         </div>
       </div>
 
-      <div class="border-top pt-3 d-flex flex-wrap justify-content-between align-items-center small text-secondary">
+      <div class="border-top pt-3 d-flex flex-wrap justify-content-between align-items-center small" style="border-color: rgba(255, 255, 255, 0.08) !important; color: #64748b;">
         <div>&copy; 2026 Recruiter Platform. All rights reserved.</div>
         <div class="d-flex gap-3 mt-2 mt-md-0">
           <span>Enterprise Grade</span>
@@ -1749,7 +2161,7 @@
         const user = Session.getUser();
         const role = user?.role || "candidate";
         const dashboardUrl = typeof dashboardUrlForRole === "function" ? dashboardUrlForRole(role) : (role === "recruiter" ? "recruiter-dashboard.html" : "candidate-dashboard.html");
-        
+
         const navControls = document.getElementById("nav-user-controls");
         if (navControls) {
           const themeBtn = document.getElementById("theme-toggle-btn");
@@ -1872,7 +2284,7 @@
       document.getElementById("demo-progress-bar").style.width = data.progress;
       document.getElementById("demo-ai-summary").innerHTML = `<em>${data.summary}</em>`;
       document.getElementById("demo-coding-score").textContent = data.codingScore;
-      
+
       const badge = document.getElementById("demo-integrity-badge");
       badge.textContent = data.integrity;
       badge.className = `badge ${data.integrityClass}`;
@@ -2071,7 +2483,7 @@
 
       const projTags = document.getElementById("showcase-project-tags");
       if (projTags) {
-        projTags.innerHTML = theme.projectTags.map(t => 
+        projTags.innerHTML = theme.projectTags.map(t =>
           `<span class="badge bg-secondary bg-opacity-25 text-light px-2.5 py-1 rounded-pill small">${t}</span>`
         ).join("");
       }
@@ -2197,13 +2609,16 @@
   <div class="modal fade" id="pathwayDetailModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
       <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header border-bottom p-4" style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #fff;">
+        <div class="modal-header border-bottom p-4"
+          style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #fff;">
           <div class="d-flex align-items-center gap-3">
             <span class="fs-1 p-2 bg-white bg-opacity-15 rounded-3" id="modal-path-icon">🎓</span>
             <div>
               <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge bg-warning text-dark px-2.5 py-0.5 rounded-pill small fw-bold" id="modal-path-category">Category</span>
-                <span class="badge bg-white bg-opacity-20 text-white rounded-pill small" id="modal-path-duration">Duration</span>
+                <span class="badge bg-warning text-dark px-2.5 py-0.5 rounded-pill small fw-bold"
+                  id="modal-path-category">Category</span>
+                <span class="badge bg-white bg-opacity-20 text-white rounded-pill small"
+                  id="modal-path-duration">Duration</span>
               </div>
               <h4 class="modal-title fw-bold mb-0 text-white" id="modal-path-title">Course Title</h4>
             </div>
@@ -2214,8 +2629,10 @@
           <!-- Loaded dynamically -->
         </div>
         <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between bg-light">
-          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold" data-bs-dismiss="modal">Close Guide</button>
-          <a href="placement-compass.html#school-tab-courses" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" id="modal-btn-compare-add">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold"
+            data-bs-dismiss="modal">Close Guide</button>
+          <a href="placement-compass.html#school-tab-courses"
+            class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" id="modal-btn-compare-add">
             ⚖️ Add to Career Comparison &rarr;
           </a>
         </div>

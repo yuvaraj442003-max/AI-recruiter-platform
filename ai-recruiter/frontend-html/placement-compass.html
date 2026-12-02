@@ -1,23 +1,24 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Placement Compass — Tamil Nadu School &amp; College Career Guidance Platform | Recruiter Platform</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=5.2" />
+  <link rel="stylesheet" href="css/style.css?v=7.0" />
   <style>
     :root {
-      --compass-primary: #4f46e5;
-      --compass-primary-dark: #3730a3;
+      --compass-primary: #059669;
+      --compass-primary-dark: #065f46;
       --compass-border: #e2e8f0;
       --compass-school-accent: #0284c7;
     }
 
     body {
       background-color: #f8fafc;
-      color: #0f172a;
+      color: #062126;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
@@ -48,21 +49,21 @@
     }
 
     .hub-switch-btn:hover {
-      color: #0f172a;
+      color: #062126;
       background: #f1f5f9;
     }
 
     .hub-switch-btn.active {
-      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      background: linear-gradient(135deg, #059669 0%, #065f46 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
     }
 
     .hero-banner-school {
       background: radial-gradient(circle at 14% 20%, rgba(79, 70, 229, 0.45) 0%, transparent 48%),
-                  radial-gradient(circle at 86% 75%, rgba(14, 165, 233, 0.38) 0%, transparent 48%),
-                  radial-gradient(circle at 50% 120%, rgba(16, 185, 129, 0.18) 0%, transparent 52%),
-                  linear-gradient(135deg, #050b1e 0%, #0a1738 45%, #0e2254 100%) !important;
+        radial-gradient(circle at 86% 75%, rgba(14, 165, 233, 0.38) 0%, transparent 48%),
+        radial-gradient(circle at 50% 120%, rgba(16, 185, 129, 0.18) 0%, transparent 52%),
+        linear-gradient(135deg, #050b1e 0%, #0a1738 45%, #0e2254 100%) !important;
       border: 1px solid rgba(56, 189, 248, 0.32) !important;
       color: #ffffff;
       border-radius: 28px;
@@ -97,9 +98,9 @@
 
     .hero-banner-college {
       background: radial-gradient(circle at 12% 25%, rgba(99, 102, 241, 0.45) 0%, transparent 45%),
-                  radial-gradient(circle at 88% 75%, rgba(6, 182, 212, 0.35) 0%, transparent 45%),
-                  radial-gradient(circle at 50% 120%, rgba(139, 92, 246, 0.35) 0%, transparent 50%),
-                  linear-gradient(135deg, #0b0f19 0%, #0f172a 55%, #1e1b4b 100%) !important;
+        radial-gradient(circle at 88% 75%, rgba(6, 182, 212, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 50% 120%, rgba(139, 92, 246, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #0b0f19 0%, #0f172a 55%, #1e1b4b 100%) !important;
       border: 1px solid rgba(129, 140, 248, 0.32) !important;
       color: #ffffff;
       border-radius: 28px;
@@ -203,8 +204,13 @@
       box-shadow: 0 12px 28px -6px rgba(2, 132, 199, 0.16);
     }
 
-    .path-card.border-vocational_iti { border-top: 4px solid #06b6d4; }
-    .path-card.border-defence_govt { border-top: 4px solid #ef4444; }
+    .path-card.border-vocational_iti {
+      border-top: 4px solid #06b6d4;
+    }
+
+    .path-card.border-defence_govt {
+      border-top: 4px solid #ef4444;
+    }
 
     .quick-advisor-card {
       background: linear-gradient(165deg, rgba(10, 24, 58, 0.82) 0%, rgba(5, 14, 38, 0.88) 100%) !important;
@@ -222,6 +228,7 @@
       box-shadow: 0 4px 14px rgba(2, 132, 199, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .btn-quick-matcher:hover {
       background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%) !important;
       box-shadow: 0 6px 20px rgba(6, 182, 212, 0.55), 0 0 14px rgba(56, 189, 248, 0.4) !important;
@@ -236,6 +243,7 @@
       box-shadow: 0 4px 14px rgba(29, 78, 216, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .btn-quick-glass:hover {
       background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%) !important;
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.55), 0 0 14px rgba(96, 165, 250, 0.4) !important;
@@ -250,6 +258,7 @@
       box-shadow: 0 4px 16px rgba(79, 70, 229, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .btn-quick-primary:hover {
       background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 50%, #0891b2 100%) !important;
       box-shadow: 0 8px 24px rgba(79, 70, 229, 0.65), 0 0 16px rgba(6, 182, 212, 0.45) !important;
@@ -273,6 +282,7 @@
       box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .btn-college-predict:hover {
       background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%) !important;
       box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55), 0 0 14px rgba(129, 140, 248, 0.4) !important;
@@ -287,6 +297,7 @@
       box-shadow: 0 4px 14px rgba(29, 78, 216, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .btn-college-compare:hover {
       background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%) !important;
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.55), 0 0 14px rgba(56, 189, 248, 0.4) !important;
@@ -301,6 +312,7 @@
       box-shadow: 0 4px 16px rgba(2, 132, 199, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
       transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .btn-college-school-link:hover {
       background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%) !important;
       box-shadow: 0 8px 24px rgba(6, 182, 212, 0.6), 0 0 16px rgba(56, 189, 248, 0.45) !important;
@@ -336,16 +348,46 @@
       color: #ffffff;
       box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
     }
-    .path-card.border-medical { border-top: 4px solid #10b981; }
-    .path-card.border-arts_science { border-top: 4px solid #8b5cf6; }
-    .path-card.border-diploma_polytechnic { border-top: 4px solid #f59e0b; }
-    .path-card.border-law { border-top: 4px solid #6366f1; }
-    .path-card.border-agriculture { border-top: 4px solid #84cc16; }
-    .path-card.border-architecture { border-top: 4px solid #06b6d4; }
-    .path-card.border-design { border-top: 4px solid #ec4899; }
-    .path-card.border-management { border-top: 4px solid #f97316; }
-    .path-card.border-defence { border-top: 4px solid #15803d; }
-    .path-card.border-govt_jobs { border-top: 4px solid #b91c1c; }
+
+    .path-card.border-medical {
+      border-top: 4px solid #10b981;
+    }
+
+    .path-card.border-arts_science {
+      border-top: 4px solid #14b8a6;
+    }
+
+    .path-card.border-diploma_polytechnic {
+      border-top: 4px solid #f59e0b;
+    }
+
+    .path-card.border-law {
+      border-top: 4px solid #10b981;
+    }
+
+    .path-card.border-agriculture {
+      border-top: 4px solid #84cc16;
+    }
+
+    .path-card.border-architecture {
+      border-top: 4px solid #06b6d4;
+    }
+
+    .path-card.border-design {
+      border-top: 4px solid #ec4899;
+    }
+
+    .path-card.border-management {
+      border-top: 4px solid #f97316;
+    }
+
+    .path-card.border-defence {
+      border-top: 4px solid #15803d;
+    }
+
+    .path-card.border-govt_jobs {
+      border-top: 4px solid #b91c1c;
+    }
 
     .interest-tag-btn {
       border: 1.5px solid #cbd5e1;
@@ -368,18 +410,20 @@
       background: #f0f9ff;
     }
 
-            .exam-search-box-wrapper {
+    .exam-search-box-wrapper {
       background: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 9999px;
       padding: 6px 16px;
       transition: all 0.2s ease;
     }
+
     .exam-search-box-wrapper:focus-within {
       border-color: #0284c7;
       background: #ffffff;
       box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15);
     }
+
     .exam-search-chip {
       border: 1px solid #cbd5e1;
       background: #ffffff;
@@ -394,19 +438,21 @@
       align-items: center;
       gap: 4px;
     }
+
     .exam-search-chip:hover {
       border-color: #0284c7;
       background: #f0f9ff;
       color: #0284c7;
       transform: translateY(-1px);
     }
+
     .exam-search-chip.active {
       background: #0284c7;
       border-color: #0284c7;
       color: #ffffff;
     }
 
-.status-filter-btn {
+    .status-filter-btn {
       border: 1.5px solid #e2e8f0;
       border-radius: 9999px;
       padding: 5px 12px;
@@ -420,18 +466,21 @@
       gap: 5px;
       transition: all 0.2s ease;
     }
+
     .status-filter-btn:hover {
       border-color: #0284c7;
       background: #f0f9ff;
       color: #0284c7;
       transform: translateY(-1px);
     }
+
     .status-filter-btn.active {
       background: #0284c7;
       border-color: #0284c7;
       color: #ffffff;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
     }
+
     .status-kpi-card {
       border: 1px solid #e2e8f0;
       border-radius: 14px;
@@ -440,13 +489,14 @@
       transition: all 0.2s ease;
       cursor: pointer;
     }
+
     .status-kpi-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
       border-color: #0284c7;
     }
 
-.interest-tag-btn.selected {
+    .interest-tag-btn.selected {
       background: #0284c7;
       color: #ffffff;
       border-color: #0284c7;
@@ -468,12 +518,14 @@
       gap: 4px;
       user-select: none;
     }
+
     .path-search-chip:hover {
       background: #e2e8f0;
       border-color: #0284c7;
       color: #0284c7;
       transform: translateY(-1px);
     }
+
     .path-search-chip.active {
       background: #0284c7 !important;
       border-color: #0284c7 !important;
@@ -521,14 +573,17 @@
     .career-compare-table-wrapper::-webkit-scrollbar {
       height: 9px;
     }
+
     .career-compare-table-wrapper::-webkit-scrollbar-track {
       background: #f1f5f9;
       border-radius: 8px;
     }
+
     .career-compare-table-wrapper::-webkit-scrollbar-thumb {
       background: #0284c7;
       border-radius: 8px;
     }
+
     .career-compare-table-wrapper::-webkit-scrollbar-thumb:hover {
       background: #0369a1;
     }
@@ -568,6 +623,7 @@
       border-right: 2px solid #e2e8f0;
       box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
     }
+
     .career-compare-table thead th.benchmark-col {
       z-index: 6;
       background: #f1f5f9 !important;
@@ -588,12 +644,14 @@
         width: 100% !important;
         min-width: 100% !important;
       }
+
       .career-compare-table th.benchmark-col,
       .career-compare-table td.benchmark-col {
         width: 210px !important;
         min-width: 190px !important;
         max-width: 230px !important;
       }
+
       .career-compare-table th.college-data-col,
       .career-compare-table td.college-data-col,
       .career-compare-table th.course-data-col,
@@ -636,6 +694,7 @@
       width: 100% !important;
       min-width: 100% !important;
     }
+
     .academic-group-btn {
       border: 2px solid #e2e8f0;
       border-radius: 16px;
@@ -669,23 +728,28 @@
     }
   </style>
 </head>
+
 <body data-required-role="candidate">
 
   <div class="d-flex">
     <!-- Candidate Navigation Sidebar -->
-    <nav class="d-none d-md-flex flex-column bg-white border-end vh-100 sticky-top p-3 candidate-sidebar" style="width: 270px; min-width: 270px;">
-      <a href="candidate-portal.html" class="navbar-brand text-decoration-none d-flex align-items-center gap-2 mb-4 px-2">
+    <nav class="d-none d-md-flex flex-column bg-white border-end vh-100 sticky-top p-3 candidate-sidebar"
+      style="width: 270px; min-width: 270px;">
+      <a href="candidate-portal.html"
+        class="navbar-brand text-decoration-none d-flex align-items-center gap-2 mb-4 px-2">
         <span class="fs-4">👨‍💻</span>
         <span class="fw-bold text-dark fs-5">Candidate Portal</span>
       </a>
       <ul class="nav nav-pills flex-column gap-2">
         <li class="nav-item">
-          <a href="candidate-portal.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="candidate-portal.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>🏠</span> Portal Home
           </a>
         </li>
         <li class="nav-item">
-          <a href="candidate-dashboard.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="candidate-dashboard.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>📊</span> Dashboard
           </a>
         </li>
@@ -695,7 +759,8 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="my-applications.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="my-applications.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>📑</span> My Applications
           </a>
         </li>
@@ -705,17 +770,20 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="portfolio-builder.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="portfolio-builder.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>✨</span> Portfolio
           </a>
         </li>
         <li class="nav-item">
           <a href="placement-compass.html" class="nav-link active text-nowrap d-flex align-items-center gap-2">
-            <span>🧭</span> Placement Compass <span class="badge bg-warning text-dark rounded-pill ms-auto" style="font-size: 0.65rem;">NEW</span>
+            <span>🧭</span> Placement Compass <span class="badge bg-warning text-dark rounded-pill ms-auto"
+              style="font-size: 0.65rem;">NEW</span>
           </a>
         </li>
         <li class="nav-item">
-          <a href="coding-assessment.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="coding-assessment.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>💻</span> Coding Lab (DSA)
           </a>
         </li>
@@ -730,12 +798,14 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="course-learning.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="course-learning.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>📚</span> Course Learning Studio
           </a>
         </li>
         <li class="nav-item">
-          <a href="study-materials.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="study-materials.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>🎓</span> Campus Hub &amp; Textbooks
           </a>
         </li>
@@ -753,7 +823,8 @@
     <!-- Main View Content -->
     <main class="flex-grow-1" style="min-width: 0;">
       <!-- Sticky Header -->
-      <header class="border-bottom p-3 d-flex justify-content-between align-items-center sticky-top glass-nav" style="z-index: 10;">
+      <header class="border-bottom p-3 d-flex justify-content-between align-items-center sticky-top glass-nav"
+        style="z-index: 10;">
         <div class="d-flex align-items-center gap-3">
           <div class="d-flex align-items-center gap-2">
             <span class="fs-4">🧭</span>
@@ -765,10 +836,12 @@
         </div>
         <div class="d-flex align-items-center gap-3">
           <div class="d-inline-flex align-items-center bg-white p-1 rounded-pill border shadow-xs" role="group">
-            <button id="btn-mode-school" type="button" class="btn btn-sm rounded-pill px-3 fw-bold active" onclick="setCompassMode('school', true)">
+            <button id="btn-mode-school" type="button" class="btn btn-sm rounded-pill px-3 fw-bold active"
+              onclick="setCompassMode('school', true)">
               🏫 School Career Guide (10th &amp; 12th)
             </button>
-            <button id="btn-mode-college" type="button" class="btn btn-sm rounded-pill px-3 fw-bold text-secondary" onclick="setCompassMode('college', true)">
+            <button id="btn-mode-college" type="button" class="btn btn-sm rounded-pill px-3 fw-bold text-secondary"
+              onclick="setCompassMode('college', true)">
               🎓 Campus Placement &amp; Predictor
             </button>
           </div>
@@ -783,37 +856,58 @@
         <!-- MODE 1: SCHOOL CAREER GUIDANCE (AFTER 10TH & 12TH)                        -->
         <!-- ========================================================================= -->
         <div id="compass-hub-school">
-          
+
           <!-- Hero Banner -->
           <div class="hero-banner-school mb-4">
             <div class="row align-items-center">
               <div class="col-lg-8">
-                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(56, 189, 248, 0.35); backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-3"
+                  style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(56, 189, 248, 0.35); backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);">
                   <span style="color: #38bdf8;">⚡</span>
-                  <span class="fw-semibold" style="color: #f1f5f9; font-size: 0.82rem; letter-spacing: 0.2px;">Tamil Nadu School to College Career Navigation (10th &amp; 12th)</span>
-                  <span class="badge rounded-pill px-2 py-0.5 ms-1" style="background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); color: #ffffff; font-size: 0.68rem; font-weight: 700;">Official Guide</span>
+                  <span class="fw-semibold" style="color: #f1f5f9; font-size: 0.82rem; letter-spacing: 0.2px;">Tamil
+                    Nadu School to College Career Navigation (10th &amp; 12th)</span>
+                  <span class="badge rounded-pill px-2 py-0.5 ms-1"
+                    style="background: linear-gradient(135deg, #059669 0%, #06b6d4 100%); color: #ffffff; font-size: 0.68rem; font-weight: 700;">Official
+                    Guide</span>
                 </div>
-                <h2 class="fw-bold mb-2.5" style="font-size: 2.15rem; letter-spacing: -0.03em; line-height: 1.25; color: #ffffff;">
-                  Discover What to Study After <span style="background: linear-gradient(135deg, #ffffff 0%, #93c5fd 35%, #38bdf8 70%, #2dd4bf 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">10th &amp; 12th</span> in Tamil Nadu
+                <h2 class="fw-bold mb-2.5"
+                  style="font-size: 2.15rem; letter-spacing: -0.03em; line-height: 1.25; color: #ffffff;">
+                  Discover What to Study After <span
+                    style="background: linear-gradient(135deg, #ffffff 0%, #6ee7b7 35%, #38bdf8 70%, #2dd4bf 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">10th
+                    &amp; 12th</span> in Tamil Nadu
                 </h2>
                 <p class="mb-0" style="font-size: 1.02rem; line-height: 1.65; max-width: 780px; color: #cbd5e1;">
-                  Explore your exact next educational step across <strong style="color: #ffffff;">Higher Secondary Streams (11th Groups)</strong>, <strong style="color: #ffffff;">Polytechnic Diplomas (DOTE TN)</strong>, <strong style="color: #ffffff;">ITI Trades (DET)</strong>, <strong style="color: #38bdf8;">Engineering (TNEA)</strong>, <strong style="color: #2dd4bf;">Medical (NEET-UG)</strong>, Allied Health Sciences, Law (TNDALU), Agriculture (TNAU &amp; TANUVAS), Arts &amp; Science (TNGASA), Architecture &amp; Direct Govt Services.
+                  Explore your exact next educational step across <strong style="color: #ffffff;">Higher Secondary
+                    Streams (11th Groups)</strong>, <strong style="color: #ffffff;">Polytechnic Diplomas (DOTE
+                    TN)</strong>, <strong style="color: #ffffff;">ITI Trades (DET)</strong>, <strong
+                    style="color: #38bdf8;">Engineering (TNEA)</strong>, <strong style="color: #2dd4bf;">Medical
+                    (NEET-UG)</strong>, Allied Health Sciences, Law (TNDALU), Agriculture (TNAU &amp; TANUVAS), Arts
+                  &amp; Science (TNGASA), Architecture &amp; Direct Govt Services.
                 </p>
               </div>
               <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <div class="quick-advisor-card d-inline-flex flex-column gap-2 p-3.5 rounded-4 text-start w-100" style="max-width: 360px;">
+                <div class="quick-advisor-card d-inline-flex flex-column gap-2 p-3.5 rounded-4 text-start w-100"
+                  style="max-width: 360px;">
                   <div class="d-flex align-items-center justify-content-between mb-1">
-                    <span class="small fw-bold text-uppercase" style="letter-spacing: 0.8px; color: #38bdf8; font-size: 0.76rem;">⚡ QUICK ACTIONS</span>
-                    <span class="badge rounded-pill px-2 py-0.5" style="background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.65rem;">Direct Access</span>
+                    <span class="small fw-bold text-uppercase"
+                      style="letter-spacing: 0.8px; color: #38bdf8; font-size: 0.76rem;">⚡ QUICK ACTIONS</span>
+                    <span class="badge rounded-pill px-2 py-0.5"
+                      style="background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.65rem;">Direct
+                      Access</span>
                   </div>
                   <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-quick-matcher btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="switchSchoolTab('matcher')">
+                    <button
+                      class="btn btn-quick-matcher btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1"
+                      onclick="switchSchoolTab('matcher')">
                       🎯 Course Matcher
                     </button>
-                    <button class="btn btn-quick-glass btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="switchSchoolTab('exams')">
+                    <button class="btn btn-quick-glass btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1"
+                      onclick="switchSchoolTab('exams')">
                       🎯 Entrance Exams &amp; Positions
                     </button>
-                    <button class="btn btn-quick-primary btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="setCompassMode('college', true)">
+                    <button
+                      class="btn btn-quick-primary btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1"
+                      onclick="setCompassMode('college', true)">
                       🎓 Campus Placement &amp; Predictor &rarr;
                     </button>
                   </div>
@@ -823,22 +917,29 @@
           </div>
 
           <!-- UNIVERSAL PLACEMENT COMPASS SEARCH BAR -->
-          <div class="card border-0 shadow-sm p-3.5 mb-4 rounded-4 bg-white border-top border-4 border-primary" id="universal-placement-compass-search-container">
+          <div class="card border-0 shadow-sm p-3.5 mb-4 rounded-4 bg-white border-top border-4 border-primary"
+            id="universal-placement-compass-search-container">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2 px-1">
               <div>
                 <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-2.5 py-1 rounded-pill small mb-1">
                   🔍 UNIVERSAL PLACEMENT COMPASS SEARCH
                 </span>
                 <h5 class="fw-bold text-dark mb-0">Search Anything Across the Entire Placement Compass:</h5>
-                <p class="text-secondary small mb-0">Find eligible degree courses, entrance exams (2026), 28 career positions, 29+ top TN colleges, or salary packages instantly.</p>
+                <p class="text-secondary small mb-0">Find eligible degree courses, entrance exams (2026), 28 career
+                  positions, 29+ top TN colleges, or salary packages instantly.</p>
               </div>
-              <span class="badge bg-light text-secondary border small px-3 py-1.5" id="global-compass-search-badge">All 8 Pillars Searchable</span>
+              <span class="badge bg-light text-secondary border small px-3 py-1.5" id="global-compass-search-badge">All
+                8 Pillars Searchable</span>
             </div>
-            
+
             <div class="input-group input-group-lg border rounded-pill overflow-hidden bg-white shadow-xs mt-2 mb-2">
               <span class="input-group-text bg-white border-0 ps-3.5 text-primary fs-5">🔍</span>
-              <input type="text" id="global-compass-search-input" class="form-control bg-white border-0 py-2.5 px-2 fs-6" placeholder="Type to search (e.g. JEE, NEET, Software, Doctor, VAO, B.Tech, Law, PSG Tech, Anna Univ, Cutoff)..." oninput="handleGlobalCompassSearch(this.value)" autocomplete="off">
-              <button class="btn bg-white border-0 text-muted pe-3 d-none" type="button" id="clear-global-search-btn" onclick="clearGlobalCompassSearch()" title="Clear search">✕</button>
+              <input type="text" id="global-compass-search-input"
+                class="form-control bg-white border-0 py-2.5 px-2 fs-6"
+                placeholder="Type to search (e.g. JEE, NEET, Software, Doctor, VAO, B.Tech, Law, PSG Tech, Anna Univ, Cutoff)..."
+                oninput="handleGlobalCompassSearch(this.value)" autocomplete="off">
+              <button class="btn bg-white border-0 text-muted pe-3 d-none" type="button" id="clear-global-search-btn"
+                onclick="clearGlobalCompassSearch()" title="Clear search">✕</button>
             </div>
 
             <!-- Instant Categorized Search Results Container -->
@@ -849,14 +950,22 @@
             <!-- Quick Global Search Suggestion Pills -->
             <div class="d-flex align-items-center gap-1.5 flex-wrap pt-2 border-top">
               <span class="small text-secondary fw-bold me-1" style="font-size: 0.78rem;">⚡ Quick Searches:</span>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('JEE Main')">💻 JEE Main</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('NEET')">🧬 NEET-UG Medical</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('TNEA')">🏛️ TNEA Anna University</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('Doctor')">🩺 Doctor / MBBS</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('Software')">💻 Software Engineer</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('VAO')">🏛️ TNPSC VAO</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('CLAT')">⚖️ CLAT Law</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small" onclick="quickGlobalCompassSearch('Polytechnic')">🔧 Polytechnic Diploma</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('JEE Main')">💻 JEE Main</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('NEET')">🧬 NEET-UG Medical</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('TNEA')">🏛️ TNEA Anna University</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('Doctor')">🩺 Doctor / MBBS</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('Software')">💻 Software Engineer</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('VAO')">🏛️ TNPSC VAO</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('CLAT')">⚖️ CLAT Law</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 small"
+                onclick="quickGlobalCompassSearch('Polytechnic')">🔧 Polytechnic Diploma</button>
             </div>
           </div>
 
@@ -864,9 +973,11 @@
           <div class="card border-0 shadow-sm p-3 mb-4 rounded-4 bg-white border-start border-4 border-primary">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
               <div>
-                <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1 rounded-pill small mb-1">STEP 1: SELECT YOUR CURRENT QUALIFICATION</span>
+                <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1 rounded-pill small mb-1">STEP
+                  1: SELECT YOUR CURRENT QUALIFICATION</span>
                 <h5 class="fw-bold mb-0 text-dark">What Did You Complete? (10th or 12th)</h5>
-                <small class="text-muted">Showing only courses, colleges and exams relevant to your immediate next educational step.</small>
+                <small class="text-muted">Showing only courses, colleges and exams relevant to your immediate next
+                  educational step.</small>
               </div>
               <div class="d-flex gap-2 flex-wrap" id="school-stage-selector">
                 <button class="stage-select-btn active" data-stage="all" onclick="filterByStage('all', this)">
@@ -885,7 +996,9 @@
           <!-- Quick Metrics Bar (Clickable Navigation Shortcuts) -->
           <div class="row g-3 mb-4">
             <div class="col-6 col-md-3">
-              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs" role="button" style="cursor: pointer;" onclick="switchSchoolTab('colleges')" title="Click to open Top College Comparator">
+              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs"
+                role="button" style="cursor: pointer;" onclick="switchSchoolTab('colleges')"
+                title="Click to open Top College Comparator">
                 <div class="fs-2 text-primary">🏛️</div>
                 <div>
                   <div class="text-muted small fw-bold">29+ TN COLLEGES</div>
@@ -895,7 +1008,9 @@
               </div>
             </div>
             <div class="col-6 col-md-3">
-              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs" role="button" style="cursor: pointer;" onclick="switchSchoolTab('exams')" title="Click to open Positions & Entrance Exams">
+              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs"
+                role="button" style="cursor: pointer;" onclick="switchSchoolTab('exams')"
+                title="Click to open Positions & Entrance Exams">
                 <div class="fs-2 text-success">📝</div>
                 <div>
                   <div class="text-muted small fw-bold">TN ADMISSION PORTALS</div>
@@ -905,7 +1020,9 @@
               </div>
             </div>
             <div class="col-6 col-md-3">
-              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs" role="button" style="cursor: pointer;" onclick="switchSchoolTab('roadmap')" title="Click to open Admission & Counselling Roadmap">
+              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs"
+                role="button" style="cursor: pointer;" onclick="switchSchoolTab('roadmap')"
+                title="Click to open Admission & Counselling Roadmap">
                 <div class="fs-2 text-warning">🎓</div>
                 <div>
                   <div class="text-muted small fw-bold">GOVT OF TN SCHEMES</div>
@@ -915,7 +1032,9 @@
               </div>
             </div>
             <div class="col-6 col-md-3">
-              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs" role="button" style="cursor: pointer;" onclick="switchSchoolTab('explorer')" title="Click to open Career Streams Explorer">
+              <div class="bg-white p-3 rounded-4 border d-flex align-items-center gap-3 hover-lift shadow-xs"
+                role="button" style="cursor: pointer;" onclick="switchSchoolTab('explorer')"
+                title="Click to open Career Streams Explorer">
                 <div class="fs-2 text-info">💼</div>
                 <div>
                   <div class="text-muted small fw-bold">CAREER SALARIES</div>
@@ -965,18 +1084,22 @@
                   <div class="d-flex align-items-center gap-3 mb-2">
                     <span class="fs-2">📘</span>
                     <div>
-                      <span class="badge bg-info bg-opacity-10 text-info fw-bold rounded-pill px-2.5 py-1 small">AFTER 10th STANDARD</span>
+                      <span class="badge bg-info bg-opacity-10 text-info fw-bold rounded-pill px-2.5 py-1 small">AFTER
+                        10th STANDARD</span>
                       <h6 class="fw-bold mb-0 text-dark">Completed 10th Standard (SSLC)?</h6>
                     </div>
                   </div>
                   <p class="text-secondary small mb-3">
-                    Confused between choosing 11th Higher Secondary groups, 3-Year Polytechnic Diplomas, 2-Year ITI Trades, Paramedical Diplomas, or Direct Govt Jobs?
+                    Confused between choosing 11th Higher Secondary groups, 3-Year Polytechnic Diplomas, 2-Year ITI
+                    Trades, Paramedical Diplomas, or Direct Govt Jobs?
                   </p>
                   <div class="mt-auto d-flex gap-2 flex-wrap">
-                    <button class="btn btn-outline-info btn-sm rounded-pill fw-bold" onclick="switchSchoolTab('tenth_compass')">
+                    <button class="btn btn-outline-info btn-sm rounded-pill fw-bold"
+                      onclick="switchSchoolTab('tenth_compass')">
                       📘 Explore All 5 Routes After 10th &rarr;
                     </button>
-                    <button class="btn btn-light text-secondary btn-sm rounded-pill fw-semibold" onclick="filterPathsByGrade('after_10th', null)">
+                    <button class="btn btn-light text-secondary btn-sm rounded-pill fw-semibold"
+                      onclick="filterPathsByGrade('after_10th', null)">
                       Filter 10th Courses
                     </button>
                   </div>
@@ -988,18 +1111,23 @@
                   <div class="d-flex align-items-center gap-3 mb-2">
                     <span class="fs-2">🎓</span>
                     <div>
-                      <span class="badge bg-primary bg-opacity-10 text-primary fw-bold rounded-pill px-2.5 py-1 small">AFTER 12th STANDARD</span>
+                      <span
+                        class="badge bg-primary bg-opacity-10 text-primary fw-bold rounded-pill px-2.5 py-1 small">AFTER
+                        12th STANDARD</span>
                       <h6 class="fw-bold mb-0 text-dark">Studied 12th Standard (HSC)?</h6>
                     </div>
                   </div>
                   <p class="text-secondary small mb-3">
-                    Get tailored course recommendations, salary packages, cutoffs, and admissions based specifically on your group (Computer Science, Biology, Commerce, Arts, or Vocational).
+                    Get tailored course recommendations, salary packages, cutoffs, and admissions based specifically on
+                    your group (Computer Science, Biology, Commerce, Arts, or Vocational).
                   </p>
                   <div class="mt-auto d-flex gap-2 flex-wrap">
-                    <button class="btn btn-primary btn-sm rounded-pill fw-bold shadow-sm" onclick="switchSchoolTab('twelfth_groups')">
+                    <button class="btn btn-primary btn-sm rounded-pill fw-bold shadow-sm"
+                      onclick="switchSchoolTab('twelfth_groups')">
                       🎯 View 12th Group-Wise Guidance &rarr;
                     </button>
-                    <button class="btn btn-light text-secondary btn-sm rounded-pill fw-semibold" onclick="scrollToCutoffCalculator()">
+                    <button class="btn btn-light text-secondary btn-sm rounded-pill fw-semibold"
+                      onclick="scrollToCutoffCalculator()">
                       🧮 Calculate TN Cutoff
                     </button>
                   </div>
@@ -1016,8 +1144,12 @@
                     <div class="col-12 col-lg-8">
                       <div class="input-group input-group-lg border rounded-pill overflow-hidden bg-white shadow-xs">
                         <span class="input-group-text bg-white border-0 ps-3.5 text-primary fs-5">🔍</span>
-                        <input type="text" id="school-path-search-input" class="form-control bg-white border-0 py-2.5 px-2 fs-6" placeholder="Search any degree pathway or career stream (e.g. Computer Science, MBBS, Law, Robotics, Agriculture, Polytechnic)..." oninput="handleSchoolPathSearch(this.value)" autocomplete="off">
-                        <button class="btn bg-white border-0 text-muted pe-3 d-none" type="button" id="clear-path-search-btn" onclick="clearSchoolPathSearch()" title="Clear search">✕</button>
+                        <input type="text" id="school-path-search-input"
+                          class="form-control bg-white border-0 py-2.5 px-2 fs-6"
+                          placeholder="Search any degree pathway or career stream (e.g. Computer Science, MBBS, Law, Robotics, Agriculture, Polytechnic)..."
+                          oninput="handleSchoolPathSearch(this.value)" autocomplete="off">
+                        <button class="btn bg-white border-0 text-muted pe-3 d-none" type="button"
+                          id="clear-path-search-btn" onclick="clearSchoolPathSearch()" title="Clear search">✕</button>
                       </div>
                     </div>
                     <div class="col-12 col-lg-4 d-flex justify-content-lg-end align-items-center gap-2">
@@ -1029,41 +1161,67 @@
                   <!-- Quick Path Search Chips -->
                   <div class="d-flex align-items-center gap-1.5 flex-wrap mt-2.5 pt-2 border-top">
                     <span class="small text-secondary fw-bold me-1" style="font-size: 0.78rem;">⚡ Quick Searches:</span>
-                    <button type="button" class="path-search-chip" data-search-term="Engineering" onclick="quickSearchSchoolPath('Engineering')">⚙️ Engineering (B.E/B.Tech)</button>
-                    <button type="button" class="path-search-chip" data-search-term="Medical" onclick="quickSearchSchoolPath('Medical')">🩺 MBBS &amp; Medical</button>
-                    <button type="button" class="path-search-chip" data-search-term="Polytechnic" onclick="quickSearchSchoolPath('Polytechnic')">🔧 Polytechnic Diploma</button>
-                    <button type="button" class="path-search-chip" data-search-term="Law" onclick="quickSearchSchoolPath('Law')">⚖️ 5-Year Law</button>
-                    <button type="button" class="path-search-chip" data-search-term="Agriculture" onclick="quickSearchSchoolPath('Agriculture')">🌾 Agriculture &amp; Vet</button>
-                    <button type="button" class="path-search-chip" data-search-term="Commerce" onclick="quickSearchSchoolPath('Commerce')">📊 B.Com &amp; CA</button>
-                    <button type="button" class="path-search-chip" data-search-term="10th" onclick="quickSearchSchoolPath('10th')">📘 10th Standard</button>
+                    <button type="button" class="path-search-chip" data-search-term="Engineering"
+                      onclick="quickSearchSchoolPath('Engineering')">⚙️ Engineering (B.E/B.Tech)</button>
+                    <button type="button" class="path-search-chip" data-search-term="Medical"
+                      onclick="quickSearchSchoolPath('Medical')">🩺 MBBS &amp; Medical</button>
+                    <button type="button" class="path-search-chip" data-search-term="Polytechnic"
+                      onclick="quickSearchSchoolPath('Polytechnic')">🔧 Polytechnic Diploma</button>
+                    <button type="button" class="path-search-chip" data-search-term="Law"
+                      onclick="quickSearchSchoolPath('Law')">⚖️ 5-Year Law</button>
+                    <button type="button" class="path-search-chip" data-search-term="Agriculture"
+                      onclick="quickSearchSchoolPath('Agriculture')">🌾 Agriculture &amp; Vet</button>
+                    <button type="button" class="path-search-chip" data-search-term="Commerce"
+                      onclick="quickSearchSchoolPath('Commerce')">📊 B.Com &amp; CA</button>
+                    <button type="button" class="path-search-chip" data-search-term="10th"
+                      onclick="quickSearchSchoolPath('10th')">📘 10th Standard</button>
                   </div>
                 </div>
 
                 <!-- Grade Filter -->
                 <div class="d-flex align-items-center gap-2 flex-wrap">
                   <span class="small fw-bold text-secondary text-uppercase me-1">Grade Filter:</span>
-                  <button class="category-filter-chip active" data-filter-type="grade" data-val="all" onclick="filterPathsByGrade('all', this)">All Opportunities</button>
-                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_10th" onclick="filterPathsByGrade('after_10th', this)">After 10th Standard</button>
-                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_pcm" onclick="filterPathsByGrade('after_12th_pcm', this)">12th Science (PCM / Maths)</button>
-                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_pcb" onclick="filterPathsByGrade('after_12th_pcb', this)">12th Science (PCB / Biology)</button>
-                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_commerce" onclick="filterPathsByGrade('after_12th_commerce', this)">12th Commerce</button>
-                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_arts" onclick="filterPathsByGrade('after_12th_arts', this)">12th Arts / Humanities</button>
+                  <button class="category-filter-chip active" data-filter-type="grade" data-val="all"
+                    onclick="filterPathsByGrade('all', this)">All Opportunities</button>
+                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_10th"
+                    onclick="filterPathsByGrade('after_10th', this)">After 10th Standard</button>
+                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_pcm"
+                    onclick="filterPathsByGrade('after_12th_pcm', this)">12th Science (PCM / Maths)</button>
+                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_pcb"
+                    onclick="filterPathsByGrade('after_12th_pcb', this)">12th Science (PCB / Biology)</button>
+                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_commerce"
+                    onclick="filterPathsByGrade('after_12th_commerce', this)">12th Commerce</button>
+                  <button class="category-filter-chip" data-filter-type="grade" data-val="after_12th_arts"
+                    onclick="filterPathsByGrade('after_12th_arts', this)">12th Arts / Humanities</button>
                 </div>
 
                 <!-- Category Filter -->
                 <div class="d-flex align-items-center gap-2 flex-wrap pt-2 border-top">
                   <span class="small fw-bold text-secondary text-uppercase me-1">Stream Category:</span>
-                  <button class="category-filter-chip active" data-filter-type="cat" data-val="all" onclick="filterPathsByCategory('all', this)">All Categories</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="engineering" onclick="filterPathsByCategory('engineering', this)">⚙️ Engineering</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="medical" onclick="filterPathsByCategory('medical', this)">🩺 Medical &amp; Paramedical</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="arts_science" onclick="filterPathsByCategory('arts_science', this)">📚 Arts, Science &amp; 11th Groups</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="diploma_polytechnic" onclick="filterPathsByCategory('diploma_polytechnic', this)">🔧 Polytechnic / Diploma (DOTE)</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="vocational_iti" onclick="filterPathsByCategory('vocational_iti', this)">🛠️ ITI Technical Trades</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="law" onclick="filterPathsByCategory('law', this)">⚖️ Law (5-Year)</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="agriculture" onclick="filterPathsByCategory('agriculture', this)">🌾 Agriculture &amp; Veterinary</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="architecture" onclick="filterPathsByCategory('architecture', this)">📐 Architecture</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="design" onclick="filterPathsByCategory('design', this)">🎨 Design</button>
-                  <button class="category-filter-chip" data-filter-type="cat" data-val="defence_govt" onclick="filterPathsByCategory('defence_govt', this)">🎖️ Defence (NDA) &amp; Direct Govt Jobs</button>
+                  <button class="category-filter-chip active" data-filter-type="cat" data-val="all"
+                    onclick="filterPathsByCategory('all', this)">All Categories</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="engineering"
+                    onclick="filterPathsByCategory('engineering', this)">⚙️ Engineering</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="medical"
+                    onclick="filterPathsByCategory('medical', this)">🩺 Medical &amp; Paramedical</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="arts_science"
+                    onclick="filterPathsByCategory('arts_science', this)">📚 Arts, Science &amp; 11th Groups</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="diploma_polytechnic"
+                    onclick="filterPathsByCategory('diploma_polytechnic', this)">🔧 Polytechnic / Diploma
+                    (DOTE)</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="vocational_iti"
+                    onclick="filterPathsByCategory('vocational_iti', this)">🛠️ ITI Technical Trades</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="law"
+                    onclick="filterPathsByCategory('law', this)">⚖️ Law (5-Year)</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="agriculture"
+                    onclick="filterPathsByCategory('agriculture', this)">🌾 Agriculture &amp; Veterinary</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="architecture"
+                    onclick="filterPathsByCategory('architecture', this)">📐 Architecture</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="design"
+                    onclick="filterPathsByCategory('design', this)">🎨 Design</button>
+                  <button class="category-filter-chip" data-filter-type="cat" data-val="defence_govt"
+                    onclick="filterPathsByCategory('defence_govt', this)">🎖️ Defence (NDA) &amp; Direct Govt
+                    Jobs</button>
                 </div>
               </div>
             </div>
@@ -1082,19 +1240,24 @@
             <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white border-top border-4 border-primary">
               <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
                 <div>
-                  <div class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill small fw-bold mb-2">
+                  <div
+                    class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill small fw-bold mb-2">
                     <span>🎯 Tamil Nadu 12th-Grade Group Decision Engine</span>
                   </div>
                   <h4 class="fw-bold mb-1 text-dark">🎓 12th-Grade Group-Wise Course &amp; Career Guidance</h4>
                   <p class="text-secondary small mb-0" style="max-width: 820px;">
-                    Select the exact academic group you have studied in 12th standard (HSC). Discover your eligible undergraduate degrees, admission cutoffs, expected career positions, salary packages, premier Tamil Nadu colleges, and strategic next steps.
+                    Select the exact academic group you have studied in 12th standard (HSC). Discover your eligible
+                    undergraduate degrees, admission cutoffs, expected career positions, salary packages, premier Tamil
+                    Nadu colleges, and strategic next steps.
                   </p>
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <button class="btn btn-outline-success btn-sm rounded-pill fw-bold shadow-sm" onclick="scrollToCutoffCalculator()">
+                  <button class="btn btn-outline-success btn-sm rounded-pill fw-bold shadow-sm"
+                    onclick="scrollToCutoffCalculator()">
                     🧮 TN Cutoff Calculator
                   </button>
-                  <button class="btn btn-outline-secondary btn-sm rounded-pill fw-bold" onclick="switchSchoolTab('courses')">
+                  <button class="btn btn-outline-secondary btn-sm rounded-pill fw-bold"
+                    onclick="switchSchoolTab('courses')">
                     ⚖️ Compare Courses Side-by-Side
                   </button>
                 </div>
@@ -1103,49 +1266,61 @@
 
             <!-- Group Selection Buttons -->
             <div class="card border-0 shadow-sm p-3 mb-4 rounded-4 bg-white">
-              <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Select Your 12th-Grade Studied Group:</label>
+              <label class="form-label small fw-bold text-secondary text-uppercase mb-2">Select Your 12th-Grade Studied
+                Group:</label>
               <div class="d-flex gap-2 flex-wrap" id="twelfth-group-buttons-container">
-                <button class="academic-group-btn" data-twelfth-group="biology" onclick="selectTwelfthGuidanceGroup('biology', this)">
+                <button class="academic-group-btn" data-twelfth-group="biology"
+                  onclick="selectTwelfthGuidanceGroup('biology', this)">
                   <span class="fs-4">🧬</span>
                   <div>
                     <div class="fw-bold">Group 1: Bio-Maths Group</div>
-                    <div class="small text-muted">Physics, Chemistry, Biology &amp; Maths (MBBS, TNEA Biotech, Agri, Vet)</div>
+                    <div class="small text-muted">Physics, Chemistry, Biology &amp; Maths (MBBS, TNEA Biotech, Agri,
+                      Vet)</div>
                   </div>
                 </button>
 
-                <button class="academic-group-btn active" data-twelfth-group="computer_science" onclick="selectTwelfthGuidanceGroup('computer_science', this)">
+                <button class="academic-group-btn active" data-twelfth-group="computer_science"
+                  onclick="selectTwelfthGuidanceGroup('computer_science', this)">
                   <span class="fs-4">💻</span>
                   <div>
                     <div class="fw-bold">Group 2: CS &amp; Maths Group</div>
-                    <div class="small text-muted">Physics, Chemistry, Maths &amp; CS (Engineering, Tech, Arch, Navy)</div>
+                    <div class="small text-muted">Physics, Chemistry, Maths &amp; CS (Engineering, Tech, Arch, Navy)
+                    </div>
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-twelfth-group="pure_science" onclick="selectTwelfthGuidanceGroup('pure_science', this)">
+                <button class="academic-group-btn" data-twelfth-group="pure_science"
+                  onclick="selectTwelfthGuidanceGroup('pure_science', this)">
                   <span class="fs-4">🔬</span>
                   <div>
                     <div class="fw-bold">Group 3: Pure Science Group</div>
-                    <div class="small text-muted">Physics, Chemistry, Botany &amp; Zoology (MBBS, Vet, Agri, Pharmacy, Paramedical)</div>
+                    <div class="small text-muted">Physics, Chemistry, Botany &amp; Zoology (MBBS, Vet, Agri, Pharmacy,
+                      Paramedical)</div>
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-twelfth-group="commerce" onclick="selectTwelfthGuidanceGroup('commerce', this)">
+                <button class="academic-group-btn" data-twelfth-group="commerce"
+                  onclick="selectTwelfthGuidanceGroup('commerce', this)">
                   <span class="fs-4">📊</span>
                   <div>
                     <div class="fw-bold">Group 4: Commerce &amp; Accounts</div>
-                    <div class="small text-muted">Commerce, Accountancy, Economics &amp; Business Maths (CA, CMA, CS, B.Com, Fintech)</div>
+                    <div class="small text-muted">Commerce, Accountancy, Economics &amp; Business Maths (CA, CMA, CS,
+                      B.Com, Fintech)</div>
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-twelfth-group="arts" onclick="selectTwelfthGuidanceGroup('arts', this)">
+                <button class="academic-group-btn" data-twelfth-group="arts"
+                  onclick="selectTwelfthGuidanceGroup('arts', this)">
                   <span class="fs-4">📚</span>
                   <div>
                     <div class="fw-bold">Group 5: Arts &amp; Humanities</div>
-                    <div class="small text-muted">History, Political Science, Economics, Geography (5-Yr Law, UPSC Civil Services)</div>
+                    <div class="small text-muted">History, Political Science, Economics, Geography (5-Yr Law, UPSC Civil
+                      Services)</div>
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-twelfth-group="vocational" onclick="selectTwelfthGuidanceGroup('vocational', this)">
+                <button class="academic-group-btn" data-twelfth-group="vocational"
+                  onclick="selectTwelfthGuidanceGroup('vocational', this)">
                   <span class="fs-4">⚙️</span>
                   <div>
                     <div class="fw-bold">Group 6: Vocational Stream</div>
@@ -1161,16 +1336,21 @@
             </div>
 
             <!-- Interactive TN Cutoff Calculator Card -->
-            <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white border-start border-4 border-success" id="tn-cutoff-calculator-card">
-              <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3 pb-2 border-bottom">
+            <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white border-start border-4 border-success"
+              id="tn-cutoff-calculator-card">
+              <div
+                class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3 pb-2 border-bottom">
                 <div class="d-flex align-items-center gap-2">
                   <span class="fs-3">🧮</span>
                   <div>
-                    <h5 class="fw-bold mb-0 text-dark">Tamil Nadu 12th Cutoff Calculator &amp; Course Eligibility Checker</h5>
-                    <small class="text-muted">Calculate your exact TNEA, TNAU, or TNGASA cutoff out of 200 / 400 and see matching colleges in Tamil Nadu.</small>
+                    <h5 class="fw-bold mb-0 text-dark">Tamil Nadu 12th Cutoff Calculator &amp; Course Eligibility
+                      Checker</h5>
+                    <small class="text-muted">Calculate your exact TNEA, TNAU, or TNGASA cutoff out of 200 / 400 and see
+                      matching colleges in Tamil Nadu.</small>
                   </div>
                 </div>
-                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill fw-bold">
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill fw-bold">
                   Official TN Formula
                 </span>
               </div>
@@ -1178,7 +1358,8 @@
               <div class="row g-3">
                 <div class="col-md-3">
                   <label class="form-label small fw-bold text-secondary">Target Stream</label>
-                  <select id="cutoff-stream-select" class="form-select fw-semibold" onchange="updateCutoffCalculatorInputs()">
+                  <select id="cutoff-stream-select" class="form-select fw-semibold"
+                    onchange="updateCutoffCalculatorInputs()">
                     <option value="engineering" selected>⚙️ Engineering (TNEA out of 200)</option>
                     <option value="agriculture_veterinary">🌾 Agri &amp; Vet (TNAU/TANUVAS out of 200)</option>
                     <option value="commerce_arts">📊 Commerce &amp; Arts (TNGASA out of 400)</option>
@@ -1205,16 +1386,20 @@
             <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white border-top border-4 border-info">
               <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
                 <div>
-                  <div class="d-inline-flex align-items-center gap-2 bg-info bg-opacity-10 text-info px-3 py-1 rounded-pill small fw-bold mb-2">
+                  <div
+                    class="d-inline-flex align-items-center gap-2 bg-info bg-opacity-10 text-info px-3 py-1 rounded-pill small fw-bold mb-2">
                     <span>📘 Tamil Nadu 10th-Pass Career Guidance Compass</span>
                   </div>
                   <h4 class="fw-bold mb-1 text-dark">📘 What Can You Study After 10th Standard in Tamil Nadu?</h4>
                   <p class="text-secondary small mb-0" style="max-width: 840px;">
-                    Completed your 10th Standard (SSLC)? Discover all 5 distinct higher education and career paths available for you in Tamil Nadu: compare Higher Secondary (11th &amp; 12th Groups), 3-Year Polytechnic Diplomas, 2-Year ITI Trades, Paramedical Certificates, and Direct Government Jobs.
+                    Completed your 10th Standard (SSLC)? Discover all 5 distinct higher education and career paths
+                    available for you in Tamil Nadu: compare Higher Secondary (11th &amp; 12th Groups), 3-Year
+                    Polytechnic Diplomas, 2-Year ITI Trades, Paramedical Certificates, and Direct Government Jobs.
                   </p>
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-bold shadow-sm" onclick="quickFilterExplorerTo10th()">
+                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-bold shadow-sm"
+                    onclick="quickFilterExplorerTo10th()">
                     🔍 View 10th Course Cards
                   </button>
                   <button class="btn btn-outline-info btn-sm rounded-pill fw-bold" onclick="switchSchoolTab('matcher')">
@@ -1233,8 +1418,10 @@
             <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white">
               <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                 <div>
-                  <h5 class="fw-bold mb-0 text-dark">⚖️ Side-by-Side Comparison: Which Path Should You Pick After 10th?</h5>
-                  <small class="text-muted">Compare duration, financial commitment, job readiness, and university progression scopes.</small>
+                  <h5 class="fw-bold mb-0 text-dark">⚖️ Side-by-Side Comparison: Which Path Should You Pick After 10th?
+                  </h5>
+                  <small class="text-muted">Compare duration, financial commitment, job readiness, and university
+                    progression scopes.</small>
                 </div>
               </div>
               <div class="table-responsive">
@@ -1269,7 +1456,8 @@
                     <tr>
                       <td class="fw-bold bg-light">Direct Job Readiness</td>
                       <td><span class="badge bg-secondary-subtle text-secondary">Low (Degree required)</span></td>
-                      <td><span class="badge bg-success-subtle text-success">High (Junior Engineer at age 19)</span></td>
+                      <td><span class="badge bg-success-subtle text-success">High (Junior Engineer at age 19)</span>
+                      </td>
                       <td><span class="badge bg-success-subtle text-success">Very High (Industry Apprentice)</span></td>
                       <td><span class="badge bg-primary text-white">Permanent Govt Job</span></td>
                       <td><span class="badge bg-success-subtle text-success">High (Hospital/Lab Technician)</span></td>
@@ -1311,7 +1499,8 @@
             <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white">
               <h5 class="fw-bold mb-2">🎯 Smart Course Recommender: Find Your Best-Fit Pathway</h5>
               <p class="text-muted small mb-4">
-                Tell us your current school grade, marks, and interests. Our system will analyze admission cutoffs, skill alignments, and career payoffs to suggest the top courses for you.
+                Tell us your current school grade, marks, and interests. Our system will analyze admission cutoffs,
+                skill alignments, and career payoffs to suggest the top courses for you.
               </p>
 
               <form id="careerMatcherForm" onsubmit="handleCareerMatcherSubmit(event)">
@@ -1334,7 +1523,8 @@
                     <label class="form-label small fw-bold text-secondary">Board Marks / Expected Percentage (%)</label>
                     <div class="input-group">
                       <span class="input-group-text bg-light fw-bold">🎯</span>
-                      <input type="number" id="matcher-percentage" class="form-control fw-bold" min="35" max="100" step="1" value="85" required>
+                      <input type="number" id="matcher-percentage" class="form-control fw-bold" min="35" max="100"
+                        step="1" value="85" required>
                     </div>
                   </div>
 
@@ -1355,17 +1545,28 @@
                     Select Your Passions &amp; Interests (Choose 2 or more):
                   </label>
                   <div class="d-flex flex-wrap gap-2" id="matcher-interests-container">
-                    <span class="interest-tag-btn selected" data-interest="coding" onclick="toggleInterest(this)">💻 Computers &amp; Coding</span>
-                    <span class="interest-tag-btn selected" data-interest="healthcare" onclick="toggleInterest(this)">🩺 Doctors &amp; Patient Care</span>
-                    <span class="interest-tag-btn" data-interest="robotics" onclick="toggleInterest(this)">⚙️ Automation &amp; Gadgets</span>
-                    <span class="interest-tag-btn" data-interest="finance" onclick="toggleInterest(this)">📈 Stock Market &amp; Accounting</span>
-                    <span class="interest-tag-btn" data-interest="law" onclick="toggleInterest(this)">⚖️ Debating &amp; Legal Justice</span>
-                    <span class="interest-tag-btn" data-interest="design" onclick="toggleInterest(this)">🎨 Drawing, UI &amp; Fashion</span>
-                    <span class="interest-tag-btn" data-interest="defence" onclick="toggleInterest(this)">🎖️ Uniform &amp; Armed Forces</span>
-                    <span class="interest-tag-btn" data-interest="agriculture" onclick="toggleInterest(this)">🌾 Farming &amp; Environment</span>
-                    <span class="interest-tag-btn" data-interest="machines" onclick="toggleInterest(this)">🔧 Hands-on Machines &amp; Engines</span>
-                    <span class="interest-tag-btn" data-interest="management" onclick="toggleInterest(this)">👔 Business Leadership &amp; Startups</span>
-                    <span class="interest-tag-btn" data-interest="public service" onclick="toggleInterest(this)">🏛️ Civil Services (IAS/IPS)</span>
+                    <span class="interest-tag-btn selected" data-interest="coding" onclick="toggleInterest(this)">💻
+                      Computers &amp; Coding</span>
+                    <span class="interest-tag-btn selected" data-interest="healthcare" onclick="toggleInterest(this)">🩺
+                      Doctors &amp; Patient Care</span>
+                    <span class="interest-tag-btn" data-interest="robotics" onclick="toggleInterest(this)">⚙️ Automation
+                      &amp; Gadgets</span>
+                    <span class="interest-tag-btn" data-interest="finance" onclick="toggleInterest(this)">📈 Stock
+                      Market &amp; Accounting</span>
+                    <span class="interest-tag-btn" data-interest="law" onclick="toggleInterest(this)">⚖️ Debating &amp;
+                      Legal Justice</span>
+                    <span class="interest-tag-btn" data-interest="design" onclick="toggleInterest(this)">🎨 Drawing, UI
+                      &amp; Fashion</span>
+                    <span class="interest-tag-btn" data-interest="defence" onclick="toggleInterest(this)">🎖️ Uniform
+                      &amp; Armed Forces</span>
+                    <span class="interest-tag-btn" data-interest="agriculture" onclick="toggleInterest(this)">🌾 Farming
+                      &amp; Environment</span>
+                    <span class="interest-tag-btn" data-interest="machines" onclick="toggleInterest(this)">🔧 Hands-on
+                      Machines &amp; Engines</span>
+                    <span class="interest-tag-btn" data-interest="management" onclick="toggleInterest(this)">👔 Business
+                      Leadership &amp; Startups</span>
+                    <span class="interest-tag-btn" data-interest="public service" onclick="toggleInterest(this)">🏛️
+                      Civil Services (IAS/IPS)</span>
                   </div>
                 </div>
 
@@ -1400,23 +1601,30 @@
                 <div>
                   <h5 class="fw-bold mb-1">🏛️ Top College Comparator Across 10 Career Streams (Tamil Nadu)</h5>
                   <p class="text-muted small mb-0">
-                    Compare top Tamil Nadu colleges on NIRF rankings, courses, annual fees, highest &amp; average placements, facilities, entrance exam schedules, and single-window admission counseling (TNEA, TN Medical, DOTE, TNDALU, TNAU).
+                    Compare top Tamil Nadu colleges on NIRF rankings, courses, annual fees, highest &amp; average
+                    placements, facilities, entrance exam schedules, and single-window admission counseling (TNEA, TN
+                    Medical, DOTE, TNDALU, TNAU).
                   </p>
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="presetCollegeCompare('engineering')">
+                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-semibold"
+                    onclick="presetCollegeCompare('engineering')">
                     ⚙️ Engg (IITM vs Anna Univ CEG vs NITT)
                   </button>
-                  <button class="btn btn-outline-success btn-sm rounded-pill fw-semibold" onclick="presetCollegeCompare('medical')">
+                  <button class="btn btn-outline-success btn-sm rounded-pill fw-semibold"
+                    onclick="presetCollegeCompare('medical')">
                     🩺 Medical (MMC vs Stanley vs CMC)
                   </button>
-                  <button class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold" onclick="presetCollegeCompare('polytechnic')">
+                  <button class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold"
+                    onclick="presetCollegeCompare('polytechnic')">
                     🔧 Polytechnic (CPT vs PSG Poly vs Murugappa)
                   </button>
-                  <button class="btn btn-outline-info btn-sm rounded-pill fw-semibold" onclick="presetCollegeCompare('law')">
+                  <button class="btn btn-outline-info btn-sm rounded-pill fw-semibold"
+                    onclick="presetCollegeCompare('law')">
                     ⚖️ Law (SOEL TNDALU vs TNNLU Trichy)
                   </button>
-                  <button class="btn btn-outline-warning btn-sm rounded-pill fw-semibold" onclick="presetCollegeCompare('iti')">
+                  <button class="btn btn-outline-warning btn-sm rounded-pill fw-semibold"
+                    onclick="presetCollegeCompare('iti')">
                     🛠️ ITI Trades (Guindy vs Coimbatore)
                   </button>
                 </div>
@@ -1425,17 +1633,29 @@
               <!-- Stream Filter Chips for Colleges -->
               <div class="d-flex align-items-center gap-2 flex-wrap py-2 mb-3 border-top border-bottom">
                 <span class="small fw-bold text-secondary text-uppercase me-1">College Stream:</span>
-                <button class="category-filter-chip active" data-college-filter="all" onclick="filterCollegesByCategory('all', this)">All Categories</button>
-                <button class="category-filter-chip" data-college-filter="engineering" onclick="filterCollegesByCategory('engineering', this)">⚙️ Engineering</button>
-                <button class="category-filter-chip" data-college-filter="medical" onclick="filterCollegesByCategory('medical', this)">🩺 Medical &amp; Paramedical</button>
-                <button class="category-filter-chip" data-college-filter="arts_science" onclick="filterCollegesByCategory('arts_science', this)">📚 Arts &amp; Science</button>
-                <button class="category-filter-chip" data-college-filter="polytechnic_diploma" onclick="filterCollegesByCategory('polytechnic_diploma', this)">🔧 Polytechnic &amp; Diploma</button>
-                <button class="category-filter-chip" data-college-filter="vocational_iti" onclick="filterCollegesByCategory('vocational_iti', this)">🛠️ ITI Technical Trades</button>
-                <button class="category-filter-chip" data-college-filter="law" onclick="filterCollegesByCategory('law', this)">⚖️ Law (5-Year)</button>
-                <button class="category-filter-chip" data-college-filter="agriculture" onclick="filterCollegesByCategory('agriculture', this)">🌾 Agriculture &amp; Veterinary</button>
-                <button class="category-filter-chip" data-college-filter="architecture" onclick="filterCollegesByCategory('architecture', this)">📐 Architecture</button>
-                <button class="category-filter-chip" data-college-filter="design" onclick="filterCollegesByCategory('design', this)">🎨 Design</button>
-                <button class="category-filter-chip" data-college-filter="defence_govt" onclick="filterCollegesByCategory('defence_govt', this)">🎖️ Defence &amp; Direct Govt Recruitment</button>
+                <button class="category-filter-chip active" data-college-filter="all"
+                  onclick="filterCollegesByCategory('all', this)">All Categories</button>
+                <button class="category-filter-chip" data-college-filter="engineering"
+                  onclick="filterCollegesByCategory('engineering', this)">⚙️ Engineering</button>
+                <button class="category-filter-chip" data-college-filter="medical"
+                  onclick="filterCollegesByCategory('medical', this)">🩺 Medical &amp; Paramedical</button>
+                <button class="category-filter-chip" data-college-filter="arts_science"
+                  onclick="filterCollegesByCategory('arts_science', this)">📚 Arts &amp; Science</button>
+                <button class="category-filter-chip" data-college-filter="polytechnic_diploma"
+                  onclick="filterCollegesByCategory('polytechnic_diploma', this)">🔧 Polytechnic &amp; Diploma</button>
+                <button class="category-filter-chip" data-college-filter="vocational_iti"
+                  onclick="filterCollegesByCategory('vocational_iti', this)">🛠️ ITI Technical Trades</button>
+                <button class="category-filter-chip" data-college-filter="law"
+                  onclick="filterCollegesByCategory('law', this)">⚖️ Law (5-Year)</button>
+                <button class="category-filter-chip" data-college-filter="agriculture"
+                  onclick="filterCollegesByCategory('agriculture', this)">🌾 Agriculture &amp; Veterinary</button>
+                <button class="category-filter-chip" data-college-filter="architecture"
+                  onclick="filterCollegesByCategory('architecture', this)">📐 Architecture</button>
+                <button class="category-filter-chip" data-college-filter="design"
+                  onclick="filterCollegesByCategory('design', this)">🎨 Design</button>
+                <button class="category-filter-chip" data-college-filter="defence_govt"
+                  onclick="filterCollegesByCategory('defence_govt', this)">🎖️ Defence &amp; Direct Govt
+                  Recruitment</button>
               </div>
 
               <!-- College Selectors -->
@@ -1460,7 +1680,8 @@
                   </select>
                 </div>
                 <div class="col-md-3">
-                  <button class="btn btn-primary w-100 py-2 fw-bold rounded-pill shadow-sm" onclick="runCollegeComparison()">
+                  <button class="btn btn-primary w-100 py-2 fw-bold rounded-pill shadow-sm"
+                    onclick="runCollegeComparison()">
                     🔄 Update College Comparison
                   </button>
                 </div>
@@ -1474,15 +1695,20 @@
                   <span class="fs-4">🏛️</span>
                   <div>
                     <h5 class="fw-bold mb-0 text-dark">Side-by-Side College Benchmark Comparison</h5>
-                    <small class="text-muted">Direct comparison of courses, fees, placements, admission procedures, and cutoffs.</small>
+                    <small class="text-muted">Direct comparison of courses, fees, placements, admission procedures, and
+                      cutoffs.</small>
                   </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                   <div class="btn-group btn-group-sm me-1 d-none d-sm-inline-flex" role="group">
-                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1" onclick="scrollCompareTable('college', 'prev')" title="Previous College">◀ Prev</button>
-                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1" onclick="scrollCompareTable('college', 'next')" title="Next College">Next ▶</button>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1"
+                      onclick="scrollCompareTable('college', 'prev')" title="Previous College">◀ Prev</button>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1"
+                      onclick="scrollCompareTable('college', 'next')" title="Next College">Next ▶</button>
                   </div>
-                  <button id="colleges-fs-btn" class="btn btn-primary btn-sm rounded-pill px-3 py-1.5 fw-bold shadow-sm d-flex align-items-center gap-1.5 hover-lift" onclick="toggleFullPageCompare('college')">
+                  <button id="colleges-fs-btn"
+                    class="btn btn-primary btn-sm rounded-pill px-3 py-1.5 fw-bold shadow-sm d-flex align-items-center gap-1.5 hover-lift"
+                    onclick="toggleFullPageCompare('college')">
                     <span id="colleges-fs-icon">⛶</span> <span id="colleges-fs-label">Full Page View</span>
                   </button>
                 </div>
@@ -1512,25 +1738,32 @@
               <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
                 <div>
                   <h5 class="fw-bold mb-1">🎓 Course vs Course Comparison Matrix (Tamil Nadu Career Paths)</h5>
-                  <p class="text-muted small mb-0">Compare degrees and diplomas side-by-side to understand curriculum differences, entrance exams, starting salaries, and long-term career growth in Tamil Nadu.</p>
+                  <p class="text-muted small mb-0">Compare degrees and diplomas side-by-side to understand curriculum
+                    differences, entrance exams, starting salaries, and long-term career growth in Tamil Nadu.</p>
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <button class="btn btn-primary btn-sm rounded-pill fw-semibold shadow-xs" onclick="presetCourseCompare('be_cs_vs_bsc_cs')">
+                  <button class="btn btn-primary btn-sm rounded-pill fw-semibold shadow-xs"
+                    onclick="presetCourseCompare('be_cs_vs_bsc_cs')">
                     💻 B.E. CS vs B.Sc CS
                   </button>
-                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="presetCourseCompare('bca_vs_bsc_cs')">
+                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-semibold"
+                    onclick="presetCourseCompare('bca_vs_bsc_cs')">
                     🖥️ BCA vs B.Sc CS
                   </button>
-                  <button class="btn btn-outline-info btn-sm rounded-pill fw-semibold" onclick="presetCourseCompare('bcom_vs_bba')">
+                  <button class="btn btn-outline-info btn-sm rounded-pill fw-semibold"
+                    onclick="presetCourseCompare('bcom_vs_bba')">
                     📊 B.Com vs BBA
                   </button>
-                  <button class="btn btn-outline-success btn-sm rounded-pill fw-semibold" onclick="presetCourseCompare('mbbs_vs_allied')">
+                  <button class="btn btn-outline-success btn-sm rounded-pill fw-semibold"
+                    onclick="presetCourseCompare('mbbs_vs_allied')">
                     🩺 MBBS vs Allied Health
                   </button>
-                  <button class="btn btn-outline-warning btn-sm rounded-pill fw-semibold" onclick="presetCourseCompare('poly_vs_11th_12th')">
+                  <button class="btn btn-outline-warning btn-sm rounded-pill fw-semibold"
+                    onclick="presetCourseCompare('poly_vs_11th_12th')">
                     🔧 Polytechnic vs 11th &amp; 12th
                   </button>
-                  <button class="btn btn-outline-dark btn-sm rounded-pill fw-semibold" onclick="presetCourseCompare('iti_vs_poly')">
+                  <button class="btn btn-outline-dark btn-sm rounded-pill fw-semibold"
+                    onclick="presetCourseCompare('iti_vs_poly')">
                     🛠️ ITI vs Polytechnic Diploma
                   </button>
                 </div>
@@ -1557,7 +1790,8 @@
                   </select>
                 </div>
                 <div class="col-md-3">
-                  <button class="btn btn-primary w-100 py-2 fw-bold rounded-pill shadow-sm" onclick="runCourseComparison()">
+                  <button class="btn btn-primary w-100 py-2 fw-bold rounded-pill shadow-sm"
+                    onclick="runCourseComparison()">
                     🔄 Update Course Comparison
                   </button>
                 </div>
@@ -1571,15 +1805,20 @@
                   <span class="fs-4">🎓</span>
                   <div>
                     <h5 class="fw-bold mb-0 text-dark">Side-by-Side Course Pathways Comparison</h5>
-                    <small class="text-muted">Compare degrees, duration, entrance exams, starting packages, and future scopes.</small>
+                    <small class="text-muted">Compare degrees, duration, entrance exams, starting packages, and future
+                      scopes.</small>
                   </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
                   <div class="btn-group btn-group-sm me-1 d-none d-sm-inline-flex" role="group">
-                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1" onclick="scrollCompareTable('course', 'prev')" title="Previous Pathway">◀ Prev</button>
-                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1" onclick="scrollCompareTable('course', 'next')" title="Next Pathway">Next ▶</button>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1"
+                      onclick="scrollCompareTable('course', 'prev')" title="Previous Pathway">◀ Prev</button>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1"
+                      onclick="scrollCompareTable('course', 'next')" title="Next Pathway">Next ▶</button>
                   </div>
-                  <button id="courses-fs-btn" class="btn btn-primary btn-sm rounded-pill px-3 py-1.5 fw-bold shadow-sm d-flex align-items-center gap-1.5 hover-lift" onclick="toggleFullPageCompare('course')">
+                  <button id="courses-fs-btn"
+                    class="btn btn-primary btn-sm rounded-pill px-3 py-1.5 fw-bold shadow-sm d-flex align-items-center gap-1.5 hover-lift"
+                    onclick="toggleFullPageCompare('course')">
                     <span id="courses-fs-icon">⛶</span> <span id="courses-fs-label">Full Page View</span>
                   </button>
                 </div>
@@ -1598,21 +1837,29 @@
             <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white">
               <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
                 <div>
-                  <div class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill small fw-bold mb-2">
+                  <div
+                    class="d-inline-flex align-items-center gap-2 bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill small fw-bold mb-2">
                     <span>🎯 Group-Wise Entrance Exam &amp; Career Positions Navigator</span>
                   </div>
                   <h4 class="fw-bold mb-1 text-dark">🎯 Entrance Exams &amp; Positions by Student Group</h4>
                   <p class="text-secondary small mb-0">
-                    Displaying only the entrance examinations strictly relevant to your selected academic group (e.g. <strong>Computer Science &rarr; JEE / TNEA / BITSAT</strong>; <strong>Biology &rarr; NEET-UG / Nursing / TANUVAS / TNAU</strong>; <strong>Commerce &rarr; CA / CMA</strong>; <strong>Arts &rarr; Law / CLAT</strong>).
+                    Displaying only the entrance examinations strictly relevant to your selected academic group (e.g.
+                    <strong>Computer Science &rarr; JEE / TNEA / BITSAT</strong>; <strong>Biology &rarr; NEET-UG /
+                      Nursing / TANUVAS / TNAU</strong>; <strong>Commerce &rarr; CA / CMA</strong>; <strong>Arts &rarr;
+                      Law / CLAT</strong>).
                   </p>
                 </div>
-                
+
                 <!-- View Mode Switcher -->
                 <div class="d-flex gap-2 p-1 bg-light rounded-pill border">
-                  <button id="view-mode-calendars-btn" class="btn btn-sm btn-primary rounded-pill px-3.5 py-1.5 fw-bold shadow-sm" onclick="switchExamSectionView('calendars')">
+                  <button id="view-mode-calendars-btn"
+                    class="btn btn-sm btn-primary rounded-pill px-3.5 py-1.5 fw-bold shadow-sm"
+                    onclick="switchExamSectionView('calendars')">
                     📅 Group Entrance Exams
                   </button>
-                  <button id="view-mode-positions-btn" class="btn btn-sm btn-light rounded-pill px-3.5 py-1.5 fw-semibold text-secondary" onclick="switchExamSectionView('positions')">
+                  <button id="view-mode-positions-btn"
+                    class="btn btn-sm btn-light rounded-pill px-3.5 py-1.5 fw-semibold text-secondary"
+                    onclick="switchExamSectionView('positions')">
                     💼 Career Positions (28)
                   </button>
                 </div>
@@ -1628,14 +1875,17 @@
                   </span>
                   <h5 class="fw-bold mb-0 text-dark">Select Your 12th-Grade Academic Group</h5>
                   <p class="text-secondary small mb-0">
-                    Displaying all entrance examinations, important exam dates, and target career positions organized strictly for your 12th-grade group.
+                    Displaying all entrance examinations, important exam dates, and target career positions organized
+                    strictly for your 12th-grade group.
                   </p>
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold text-nowrap shadow-sm" id="btn-12th-only-toggle" onclick="filterExamsByGradeStage('after_12th', this)">
+                  <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold text-nowrap shadow-sm"
+                    id="btn-12th-only-toggle" onclick="filterExamsByGradeStage('after_12th', this)">
                     🎓 12th Grade Exams (21)
                   </button>
-                  <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold text-nowrap" onclick="filterExamsByAcademicGroup('all', this)">
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold text-nowrap"
+                    onclick="filterExamsByAcademicGroup('all', this)">
                     🌐 All Groups
                   </button>
                 </div>
@@ -1643,7 +1893,8 @@
 
               <!-- Group Selection Pills / Cards -->
               <div class="d-flex gap-2 flex-wrap" id="exam-academic-group-selector">
-                <button class="academic-group-btn" data-group="computer_science" onclick="filterExamsByAcademicGroup('computer_science', this)">
+                <button class="academic-group-btn" data-group="computer_science"
+                  onclick="filterExamsByAcademicGroup('computer_science', this)">
                   <span class="fs-4">💻</span>
                   <div>
                     <div class="fw-bold">Computer Science &amp; Maths Group</div>
@@ -1651,7 +1902,8 @@
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-group="biology" onclick="filterExamsByAcademicGroup('biology', this)">
+                <button class="academic-group-btn" data-group="biology"
+                  onclick="filterExamsByAcademicGroup('biology', this)">
                   <span class="fs-4">🧬</span>
                   <div>
                     <div class="fw-bold">Biology / Pure Science Group</div>
@@ -1659,7 +1911,8 @@
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-group="commerce" onclick="filterExamsByAcademicGroup('commerce', this)">
+                <button class="academic-group-btn" data-group="commerce"
+                  onclick="filterExamsByAcademicGroup('commerce', this)">
                   <span class="fs-4">📊</span>
                   <div>
                     <div class="fw-bold">Commerce &amp; Accountancy Group</div>
@@ -1671,11 +1924,13 @@
                   <span class="fs-4">📚</span>
                   <div>
                     <div class="fw-bold">Arts &amp; Humanities Group</div>
-                    <div class="small text-muted">TNDALU 5-Yr Law, CLAT (TNNLU), TNGASA Arts, NIFT Design, NDA Army</div>
+                    <div class="small text-muted">TNDALU 5-Yr Law, CLAT (TNNLU), TNGASA Arts, NIFT Design, NDA Army
+                    </div>
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-group="vocational" onclick="filterExamsByAcademicGroup('vocational', this)">
+                <button class="academic-group-btn" data-group="vocational"
+                  onclick="filterExamsByAcademicGroup('vocational', this)">
                   <span class="fs-4">⚙️</span>
                   <div>
                     <div class="fw-bold">Vocational / Technical HSC Stream</div>
@@ -1683,7 +1938,8 @@
                   </div>
                 </button>
 
-                <button class="academic-group-btn active" data-group="all" onclick="filterExamsByAcademicGroup('all', this)">
+                <button class="academic-group-btn active" data-group="all"
+                  onclick="filterExamsByAcademicGroup('all', this)">
                   <span class="fs-4">🌐</span>
                   <div>
                     <div class="fw-bold">All 12th Groups (21 Exams)</div>
@@ -1691,7 +1947,8 @@
                   </div>
                 </button>
 
-                <button class="academic-group-btn" data-group="sslc_10th" onclick="filterExamsByAcademicGroup('sslc_10th', this)">
+                <button class="academic-group-btn" data-group="sslc_10th"
+                  onclick="filterExamsByAcademicGroup('sslc_10th', this)">
                   <span class="fs-4">📘</span>
                   <div>
                     <div class="fw-bold">10th Standard (General SSLC)</div>
@@ -1701,16 +1958,20 @@
               </div>
 
               <!-- Active Group Alert Banner -->
-              <div id="active-group-alert-banner" class="alert alert-primary bg-primary bg-opacity-10 border-0 rounded-4 mt-3 mb-0 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 p-3">
+              <div id="active-group-alert-banner"
+                class="alert alert-primary bg-primary bg-opacity-10 border-0 rounded-4 mt-3 mb-0 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 p-3">
                 <div class="d-flex align-items-center gap-3">
                   <span class="fs-3" id="active-group-icon">🌐</span>
                   <div>
-                    <div class="fw-bold text-dark fs-6" id="active-group-title">Showing All Higher Education Entrance Exams</div>
-                    <div class="small text-secondary" id="active-group-desc">Select an academic group above (e.g. Computer Science or Biology) to display only your relevant entrance exams.</div>
+                    <div class="fw-bold text-dark fs-6" id="active-group-title">Showing All Higher Education Entrance
+                      Exams</div>
+                    <div class="small text-secondary" id="active-group-desc">Select an academic group above (e.g.
+                      Computer Science or Biology) to display only your relevant entrance exams.</div>
                   </div>
                 </div>
                 <div class="d-flex gap-2 align-items-center">
-                  <span class="badge bg-primary rounded-pill px-3 py-2 small fw-bold" id="active-group-count-badge">25 Exams Available</span>
+                  <span class="badge bg-primary rounded-pill px-3 py-2 small fw-bold" id="active-group-count-badge">25
+                    Exams Available</span>
                 </div>
               </div>
             </div>
@@ -1720,17 +1981,22 @@
               <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white">
                 <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
                   <div>
-                    <h5 class="fw-bold mb-1 text-dark" id="exams-section-heading">📅 Relevant Entrance Exams &amp; Single-Window Admission Portals</h5>
-                    <p class="text-secondary small mb-0" id="exams-section-subheading">Track live application opening dates, closing deadlines, and official examination dates for 2026.</p>
+                    <h5 class="fw-bold mb-1 text-dark" id="exams-section-heading">📅 Relevant Entrance Exams &amp;
+                      Single-Window Admission Portals</h5>
+                    <p class="text-secondary small mb-0" id="exams-section-subheading">Track live application opening
+                      dates, closing deadlines, and official examination dates for 2026.</p>
                   </div>
                   <div class="d-flex gap-2 flex-wrap" id="exam-stage-filter-btns">
-                    <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold shadow-sm" data-exam-stage="all" onclick="filterExamsByStage('all', this)">
+                    <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold shadow-sm" data-exam-stage="all"
+                      onclick="filterExamsByStage('all', this)">
                       All Levels
                     </button>
-                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" data-exam-stage="after_12th" onclick="filterExamsByStage('after_12th', this)">
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold"
+                      data-exam-stage="after_12th" onclick="filterExamsByStage('after_12th', this)">
                       🎓 After 12th (HSC)
                     </button>
-                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" data-exam-stage="after_10th" onclick="filterExamsByStage('after_10th', this)">
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold"
+                      data-exam-stage="after_10th" onclick="filterExamsByStage('after_10th', this)">
                       📘 After 10th (SSLC)
                     </button>
                   </div>
@@ -1740,23 +2006,31 @@
                 <div class="p-3 bg-light rounded-4 border mb-3 mt-3">
                   <div class="row g-2 align-items-center">
                     <div class="col-12 col-lg-8">
-                      <div class="input-group input-group-lg border rounded-pill overflow-hidden bg-white shadow-xs" id="exam-search-box-group">
+                      <div class="input-group input-group-lg border rounded-pill overflow-hidden bg-white shadow-xs"
+                        id="exam-search-box-group">
                         <span class="input-group-text bg-white border-0 ps-3.5 text-primary fs-5">🔍</span>
-                        <input type="text" id="exam-search-input" class="form-control bg-white border-0 py-2.5 px-2 fs-6" placeholder="Search entrance exams (e.g. JEE, NEET, TNEA, Law, Police, CA, 10th Pass, NTA)..." oninput="handleExamSearch(this.value)" autocomplete="off">
-                        <button class="btn bg-white border-0 text-muted pe-3 d-none" type="button" id="clear-exam-search-btn" onclick="clearExamSearch()" title="Clear search">
+                        <input type="text" id="exam-search-input"
+                          class="form-control bg-white border-0 py-2.5 px-2 fs-6"
+                          placeholder="Search entrance exams (e.g. JEE, NEET, TNEA, Law, Police, CA, 10th Pass, NTA)..."
+                          oninput="handleExamSearch(this.value)" autocomplete="off">
+                        <button class="btn bg-white border-0 text-muted pe-3 d-none" type="button"
+                          id="clear-exam-search-btn" onclick="clearExamSearch()" title="Clear search">
                           ✕
                         </button>
                       </div>
                     </div>
                     <div class="col-12 col-lg-4 d-flex justify-content-lg-end align-items-center gap-2">
-                      <span class="badge bg-primary rounded-pill px-3 py-2 fw-bold small" id="exam-search-results-count">
+                      <span class="badge bg-primary rounded-pill px-3 py-2 fw-bold small"
+                        id="exam-search-results-count">
                         Showing 25 Exams
                       </span>
                       <div class="btn-group btn-group-sm" role="group">
-                        <button type="button" class="btn btn-outline-secondary active fw-bold" id="exam-view-cards-btn" onclick="switchExamViewMode('cards', this)" title="Card Grid View">
+                        <button type="button" class="btn btn-outline-secondary active fw-bold" id="exam-view-cards-btn"
+                          onclick="switchExamViewMode('cards', this)" title="Card Grid View">
                           🎴 Cards
                         </button>
-                        <button type="button" class="btn btn-outline-secondary fw-bold" id="exam-view-table-btn" onclick="switchExamViewMode('table', this)" title="Timeline Table View">
+                        <button type="button" class="btn btn-outline-secondary fw-bold" id="exam-view-table-btn"
+                          onclick="switchExamViewMode('table', this)" title="Timeline Table View">
                           📊 Table
                         </button>
                       </div>
@@ -1766,32 +2040,46 @@
                   <!-- Popular Quick-Search Suggestions Chips -->
                   <div class="d-flex align-items-center gap-1.5 flex-wrap mt-2.5 pt-2 border-top">
                     <span class="small text-secondary fw-bold me-1" style="font-size: 0.78rem;">⚡ Quick Searches:</span>
-                    <button type="button" class="exam-search-chip" data-search-term="jee" onclick="quickSearchExam('JEE')">💻 JEE Main / Adv</button>
-                    <button type="button" class="exam-search-chip" data-search-term="neet" onclick="quickSearchExam('NEET')">🧬 NEET-UG Medical</button>
-                    <button type="button" class="exam-search-chip" data-search-term="tnea" onclick="quickSearchExam('TNEA')">🏛️ TNEA Engineering</button>
-                    <button type="button" class="exam-search-chip" data-search-term="clat" onclick="quickSearchExam('CLAT')">⚖️ CLAT Law (TNNLU)</button>
-                    <button type="button" class="exam-search-chip" data-search-term="tnpsc" onclick="quickSearchExam('TNPSC')">🎖️ TNPSC Group 4 &amp; VAO</button>
-                    <button type="button" class="exam-search-chip" data-search-term="police" onclick="quickSearchExam('Police')">👮 TNUSRB Police</button>
-                    <button type="button" class="exam-search-chip" data-search-term="ca foundation" onclick="quickSearchExam('CA Foundation')">📊 CA Foundation</button>
-                    <button type="button" class="exam-search-chip" data-search-term="bitsat" onclick="quickSearchExam('BITSAT')">⚡ BITSAT</button>
-                    <button type="button" class="exam-search-chip" data-search-term="nata" onclick="quickSearchExam('NATA')">📐 NATA Architecture</button>
-                    <button type="button" class="exam-search-chip" data-search-term="10th" onclick="quickSearchExam('10th')">📘 10th Pass Exams</button>
+                    <button type="button" class="exam-search-chip" data-search-term="jee"
+                      onclick="quickSearchExam('JEE')">💻 JEE Main / Adv</button>
+                    <button type="button" class="exam-search-chip" data-search-term="neet"
+                      onclick="quickSearchExam('NEET')">🧬 NEET-UG Medical</button>
+                    <button type="button" class="exam-search-chip" data-search-term="tnea"
+                      onclick="quickSearchExam('TNEA')">🏛️ TNEA Engineering</button>
+                    <button type="button" class="exam-search-chip" data-search-term="clat"
+                      onclick="quickSearchExam('CLAT')">⚖️ CLAT Law (TNNLU)</button>
+                    <button type="button" class="exam-search-chip" data-search-term="tnpsc"
+                      onclick="quickSearchExam('TNPSC')">🎖️ TNPSC Group 4 &amp; VAO</button>
+                    <button type="button" class="exam-search-chip" data-search-term="police"
+                      onclick="quickSearchExam('Police')">👮 TNUSRB Police</button>
+                    <button type="button" class="exam-search-chip" data-search-term="ca foundation"
+                      onclick="quickSearchExam('CA Foundation')">📊 CA Foundation</button>
+                    <button type="button" class="exam-search-chip" data-search-term="bitsat"
+                      onclick="quickSearchExam('BITSAT')">⚡ BITSAT</button>
+                    <button type="button" class="exam-search-chip" data-search-term="nata"
+                      onclick="quickSearchExam('NATA')">📐 NATA Architecture</button>
+                    <button type="button" class="exam-search-chip" data-search-term="10th"
+                      onclick="quickSearchExam('10th')">📘 10th Pass Exams</button>
                   </div>
                 </div>
 
                 <!-- 4 Live Application Summary KPI Tiles -->
                 <div class="row g-2.5 mb-3" id="exam-status-kpi-summary">
                   <div class="col-6 col-md-3">
-                    <div class="status-kpi-card d-flex align-items-center gap-2.5" onclick="filterExamsByStatus('open', document.querySelector('[data-exam-status=open]'))">
+                    <div class="status-kpi-card d-flex align-items-center gap-2.5"
+                      onclick="filterExamsByStatus('open', document.querySelector('[data-exam-status=open]'))">
                       <span class="fs-4">🟢</span>
                       <div>
                         <div class="fs-5 fw-bold text-success lh-1" id="kpi-open-count">5</div>
-                        <div class="small fw-semibold text-secondary" style="font-size: 0.76rem;">Applications Open</div>
+                        <div class="small fw-semibold text-secondary" style="font-size: 0.76rem;">Applications Open
+                        </div>
                       </div>
                     </div>
                   </div>
                   <div class="col-6 col-md-3">
-                    <div class="status-kpi-card d-flex align-items-center gap-2.5 border-danger-subtle bg-danger bg-opacity-10" onclick="filterExamsByStatus('approaching', document.querySelector('[data-exam-status=approaching]'))">
+                    <div
+                      class="status-kpi-card d-flex align-items-center gap-2.5 border-danger-subtle bg-danger bg-opacity-10"
+                      onclick="filterExamsByStatus('approaching', document.querySelector('[data-exam-status=approaching]'))">
                       <span class="fs-4">⚠️</span>
                       <div>
                         <div class="fs-5 fw-bold text-danger lh-1" id="kpi-approaching-count">4</div>
@@ -1800,7 +2088,8 @@
                     </div>
                   </div>
                   <div class="col-6 col-md-3">
-                    <div class="status-kpi-card d-flex align-items-center gap-2.5" onclick="filterExamsByStatus('upcoming', document.querySelector('[data-exam-status=upcoming]'))">
+                    <div class="status-kpi-card d-flex align-items-center gap-2.5"
+                      onclick="filterExamsByStatus('upcoming', document.querySelector('[data-exam-status=upcoming]'))">
                       <span class="fs-4">🔵</span>
                       <div>
                         <div class="fs-5 fw-bold text-primary lh-1" id="kpi-upcoming-count">16</div>
@@ -1809,7 +2098,8 @@
                     </div>
                   </div>
                   <div class="col-6 col-md-3">
-                    <div class="status-kpi-card d-flex align-items-center gap-2.5" onclick="filterExamsByStatus('merit', document.querySelector('[data-exam-status=merit]'))">
+                    <div class="status-kpi-card d-flex align-items-center gap-2.5"
+                      onclick="filterExamsByStatus('merit', document.querySelector('[data-exam-status=merit]'))">
                       <span class="fs-4">📋</span>
                       <div>
                         <div class="fs-5 fw-bold text-info-emphasis lh-1" id="kpi-merit-count">10</div>
@@ -1820,21 +2110,27 @@
                 </div>
 
                 <!-- Status Filter Pills -->
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2.5 pt-3 border-top">
+                <div
+                  class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2.5 pt-3 border-top">
                   <div class="d-flex gap-1.5 flex-wrap" id="exam-status-filter-btns">
-                    <button class="status-filter-btn active" data-exam-status="all" onclick="filterExamsByStatus('all', this)">
+                    <button class="status-filter-btn active" data-exam-status="all"
+                      onclick="filterExamsByStatus('all', this)">
                       All Status (<span id="status-count-all">25</span>)
                     </button>
-                    <button class="status-filter-btn" data-exam-status="open" onclick="filterExamsByStatus('open', this)">
+                    <button class="status-filter-btn" data-exam-status="open"
+                      onclick="filterExamsByStatus('open', this)">
                       <span>🟢</span> Open Now (<span id="status-count-open">5</span>)
                     </button>
-                    <button class="status-filter-btn" data-exam-status="approaching" onclick="filterExamsByStatus('approaching', this)">
+                    <button class="status-filter-btn" data-exam-status="approaching"
+                      onclick="filterExamsByStatus('approaching', this)">
                       <span>⚠️</span> Closing Soon (<span id="status-count-approaching">4</span>)
                     </button>
-                    <button class="status-filter-btn" data-exam-status="upcoming" onclick="filterExamsByStatus('upcoming', this)">
+                    <button class="status-filter-btn" data-exam-status="upcoming"
+                      onclick="filterExamsByStatus('upcoming', this)">
                       <span>🔵</span> Upcoming (<span id="status-count-upcoming">16</span>)
                     </button>
-                    <button class="status-filter-btn" data-exam-status="merit" onclick="filterExamsByStatus('merit', this)">
+                    <button class="status-filter-btn" data-exam-status="merit"
+                      onclick="filterExamsByStatus('merit', this)">
                       <span>📋</span> Cutoff Merit (<span id="status-count-merit">10</span>)
                     </button>
                   </div>
@@ -1877,23 +2173,30 @@
                   <div class="col-lg-5">
                     <div class="input-group">
                       <span class="input-group-text bg-white border-end-0 rounded-start-pill text-muted">🔍</span>
-                      <input type="text" id="position-search-input" class="form-control border-start-0 rounded-end-pill py-2" placeholder="Search role (e.g. Doctor, VAO, Software, Constable, Pilot, Judge) or exam..." oninput="handlePositionSearch(this.value)">
+                      <input type="text" id="position-search-input"
+                        class="form-control border-start-0 rounded-end-pill py-2"
+                        placeholder="Search role (e.g. Doctor, VAO, Software, Constable, Pilot, Judge) or exam..."
+                        oninput="handlePositionSearch(this.value)">
                     </div>
                   </div>
 
                   <!-- Qualification Stage Pills -->
                   <div class="col-lg-4">
                     <div class="d-flex gap-1.5 flex-wrap" id="position-stage-pills">
-                      <button class="btn btn-sm btn-primary rounded-pill px-2.5 fw-bold" data-pos-stage="all" onclick="filterPositionsByStage('all', this)">
+                      <button class="btn btn-sm btn-primary rounded-pill px-2.5 fw-bold" data-pos-stage="all"
+                        onclick="filterPositionsByStage('all', this)">
                         All Stages
                       </button>
-                      <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 fw-bold" data-pos-stage="after_10th" onclick="filterPositionsByStage('after_10th', this)">
+                      <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 fw-bold"
+                        data-pos-stage="after_10th" onclick="filterPositionsByStage('after_10th', this)">
                         📘 After 10th
                       </button>
-                      <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 fw-bold" data-pos-stage="after_12th" onclick="filterPositionsByStage('after_12th', this)">
+                      <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 fw-bold"
+                        data-pos-stage="after_12th" onclick="filterPositionsByStage('after_12th', this)">
                         🎓 After 12th
                       </button>
-                      <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 fw-bold" data-pos-stage="diploma_graduate" onclick="filterPositionsByStage('diploma_graduate', this)">
+                      <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 fw-bold"
+                        data-pos-stage="diploma_graduate" onclick="filterPositionsByStage('diploma_graduate', this)">
                         🏛️ Degree / Grad
                       </button>
                     </div>
@@ -1901,7 +2204,8 @@
 
                   <!-- Sector Dropdown -->
                   <div class="col-lg-3">
-                    <select id="position-sector-select" class="form-select rounded-pill py-2 border small fw-semibold" onchange="filterPositionsBySector(this.value)">
+                    <select id="position-sector-select" class="form-select rounded-pill py-2 border small fw-semibold"
+                      onchange="filterPositionsBySector(this.value)">
                       <option value="all">🌐 All Career Sectors (8)</option>
                       <option value="Engineering & Technology">💻 Engineering &amp; Technology</option>
                       <option value="Medical & Healthcare">🏥 Medical &amp; Healthcare</option>
@@ -1922,7 +2226,8 @@
                   Showing Career Positions &amp; Their Relevant Entrance Exams
                 </span>
                 <span class="small text-muted">
-                  💡 Click <strong>"Full Exam Guide"</strong> on any position for syllabus breakdown &amp; cutoff formulas
+                  💡 Click <strong>"Full Exam Guide"</strong> on any position for syllabus breakdown &amp; cutoff
+                  formulas
                 </span>
               </div>
 
@@ -1939,7 +2244,8 @@
           <div id="school-tab-roadmap" class="school-tab-content d-none">
             <div class="card border-0 shadow-sm p-4 mb-4 rounded-4 bg-white">
               <h5 class="fw-bold mb-1">🗺️ The 5-Phase Roadmap: From School to College to Career</h5>
-              <p class="text-muted small mb-0">Follow this clear roadmap to avoid common traps and secure admissions with zero stress.</p>
+              <p class="text-muted small mb-0">Follow this clear roadmap to avoid common traps and secure admissions
+                with zero stress.</p>
             </div>
 
             <div class="d-flex flex-column gap-3">
@@ -1947,11 +2253,15 @@
                 <div class="d-flex align-items-start gap-3">
                   <div class="roadmap-badge-number">1</div>
                   <div>
-                    <h6 class="fw-bold text-dark mb-1">Phase 1: Stream Alignment &amp; Board Mastery (Class 10 &amp; 12)</h6>
+                    <h6 class="fw-bold text-dark mb-1">Phase 1: Stream Alignment &amp; Board Mastery (Class 10 &amp; 12)
+                    </h6>
                     <p class="text-secondary small mb-2">
-                      Master foundational NCERT concepts. Maintain consistent mock scores in Physics, Chemistry, Maths/Biology or Accountancy. For 10th students, choose Science, Commerce, or Polytechnic based on whether you prefer theory or hands-on technical skills.
+                      Master foundational NCERT concepts. Maintain consistent mock scores in Physics, Chemistry,
+                      Maths/Biology or Accountancy. For 10th students, choose Science, Commerce, or Polytechnic based on
+                      whether you prefer theory or hands-on technical skills.
                     </p>
-                    <span class="badge bg-primary-subtle text-primary border rounded-pill">Target: &gt;80% in Boards</span>
+                    <span class="badge bg-primary-subtle text-primary border rounded-pill">Target: &gt;80% in
+                      Boards</span>
                   </div>
                 </div>
               </div>
@@ -1960,11 +2270,15 @@
                 <div class="d-flex align-items-start gap-3">
                   <div class="roadmap-badge-number">2</div>
                   <div>
-                    <h6 class="fw-bold text-dark mb-1">Phase 2: Entrance Exam Registration &amp; Mock Tests (Oct – March)</h6>
+                    <h6 class="fw-bold text-dark mb-1">Phase 2: Entrance Exam Registration &amp; Mock Tests (Oct –
+                      March)</h6>
                     <p class="text-secondary small mb-2">
-                      Apply for JEE Main (Nov), NEET-UG (Feb), CUET-UG (Feb), CLAT (July), and NATA. Keep your 10th marksheet, Aadhaar, and Community Certificate scanned and ready. Solve at least 15 timed previous-year question papers (PYQs).
+                      Apply for JEE Main (Nov), NEET-UG (Feb), CUET-UG (Feb), CLAT (July), and NATA. Keep your 10th
+                      marksheet, Aadhaar, and Community Certificate scanned and ready. Solve at least 15 timed
+                      previous-year question papers (PYQs).
                     </p>
-                    <span class="badge bg-warning-subtle text-dark border rounded-pill">Action: Track Deadlines in Calendar</span>
+                    <span class="badge bg-warning-subtle text-dark border rounded-pill">Action: Track Deadlines in
+                      Calendar</span>
                   </div>
                 </div>
               </div>
@@ -1975,9 +2289,12 @@
                   <div>
                     <h6 class="fw-bold text-dark mb-1">Phase 3: Results &amp; Cutoff Calculation (April – May)</h6>
                     <p class="text-secondary small mb-2">
-                      Calculate your state cutoff marks (e.g., TNEA Cutoff out of 200 = Maths + Physics/2 + Chemistry/2). Check rank lists and benchmark your percentile against previous years' opening and closing ranks.
+                      Calculate your state cutoff marks (e.g., TNEA Cutoff out of 200 = Maths + Physics/2 +
+                      Chemistry/2). Check rank lists and benchmark your percentile against previous years' opening and
+                      closing ranks.
                     </p>
-                    <span class="badge bg-info-subtle text-dark border rounded-pill">Benchmarking: Safe, Target &amp; Dream Colleges</span>
+                    <span class="badge bg-info-subtle text-dark border rounded-pill">Benchmarking: Safe, Target &amp;
+                      Dream Colleges</span>
                   </div>
                 </div>
               </div>
@@ -1986,11 +2303,15 @@
                 <div class="d-flex align-items-start gap-3">
                   <div class="roadmap-badge-number">4</div>
                   <div>
-                    <h6 class="fw-bold text-dark mb-1">Phase 4: Centralized Online Counseling &amp; Choice Filling (May – July)</h6>
+                    <h6 class="fw-bold text-dark mb-1">Phase 4: Centralized Online Counseling &amp; Choice Filling (May
+                      – July)</h6>
                     <p class="text-secondary small mb-2">
-                      Participate in JoSAA (IITs/NITs), TNEA (Anna University), MCC (Medical AIQ), or DOTE (Polytechnic). Fill choices smartly in priority order: start with Dream colleges, then Target, and keep 10+ Safe options to guarantee a seat.
+                      Participate in JoSAA (IITs/NITs), TNEA (Anna University), MCC (Medical AIQ), or DOTE
+                      (Polytechnic). Fill choices smartly in priority order: start with Dream colleges, then Target, and
+                      keep 10+ Safe options to guarantee a seat.
                     </p>
-                    <span class="badge bg-success-subtle text-success border rounded-pill">Key Step: Smart Choice Locking</span>
+                    <span class="badge bg-success-subtle text-success border rounded-pill">Key Step: Smart Choice
+                      Locking</span>
                   </div>
                 </div>
               </div>
@@ -1999,11 +2320,15 @@
                 <div class="d-flex align-items-start gap-3">
                   <div class="roadmap-badge-number">5</div>
                   <div>
-                    <h6 class="fw-bold text-dark mb-1">Phase 5: College Reporting, Scholarship Claim &amp; Career Launch (Aug)</h6>
+                    <h6 class="fw-bold text-dark mb-1">Phase 5: College Reporting, Scholarship Claim &amp; Career Launch
+                      (Aug)</h6>
                     <p class="text-secondary small mb-2">
-                      Report to your allotted college with original certificates. Immediately apply for National Scholarship Portal (NSP), First Generation Graduate Concession, or 7.5% Govt School Free Quota to avoid financial burden.
+                      Report to your allotted college with original certificates. Immediately apply for National
+                      Scholarship Portal (NSP), First Generation Graduate Concession, or 7.5% Govt School Free Quota to
+                      avoid financial burden.
                     </p>
-                    <span class="badge bg-secondary-subtle text-dark border rounded-pill">Final Goal: Graduation &amp; High-Paying Placement</span>
+                    <span class="badge bg-secondary-subtle text-dark border rounded-pill">Final Goal: Graduation &amp;
+                      High-Paying Placement</span>
                   </div>
                 </div>
               </div>
@@ -2020,28 +2345,41 @@
           <div class="hero-banner-college mb-4">
             <div class="row align-items-center">
               <div class="col-lg-8">
-                <div class="d-inline-flex align-items-center gap-2 bg-white bg-opacity-10 px-3 py-1 rounded-pill small fw-semibold text-warning mb-2">
+                <div
+                  class="d-inline-flex align-items-center gap-2 bg-white bg-opacity-10 px-3 py-1 rounded-pill small fw-semibold text-warning mb-2">
                   <span>💼 Campus Placement &amp; Offer Predictor</span>
                 </div>
                 <h2 class="fw-bold mb-2">Know Which Companies Will Hire You Before You Apply</h2>
                 <p class="mb-0 text-white-50" style="font-size: 1.05rem; max-width: 720px;">
-                  Evaluate your CGPA &amp; aptitude benchmarks against real employer cutoffs. Compare 3 companies side-by-side (Base vs ESOPs vs Culture), sync drive dates with 1-click Google Calendar reminders, and verify your onboarding BGV documents.
+                  Evaluate your CGPA &amp; aptitude benchmarks against real employer cutoffs. Compare 3 companies
+                  side-by-side (Base vs ESOPs vs Culture), sync drive dates with 1-click Google Calendar reminders, and
+                  verify your onboarding BGV documents.
                 </p>
               </div>
               <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <div class="quick-advisor-college-card d-inline-flex flex-column gap-2 p-3.5 rounded-4 text-start w-100" style="max-width: 360px;">
+                <div class="quick-advisor-college-card d-inline-flex flex-column gap-2 p-3.5 rounded-4 text-start w-100"
+                  style="max-width: 360px;">
                   <div class="d-flex align-items-center justify-content-between mb-1">
-                    <span class="small fw-bold text-uppercase" style="letter-spacing: 0.8px; color: #818cf8; font-size: 0.76rem;">⚡ QUICK ACTIONS</span>
-                    <span class="badge rounded-pill px-2 py-0.5" style="background: rgba(129, 140, 248, 0.15); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.3); font-size: 0.65rem;">Direct Access</span>
+                    <span class="small fw-bold text-uppercase"
+                      style="letter-spacing: 0.8px; color: #34d399; font-size: 0.76rem;">⚡ QUICK ACTIONS</span>
+                    <span class="badge rounded-pill px-2 py-0.5"
+                      style="background: rgba(52, 211, 153, 0.15); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.3); font-size: 0.65rem;">Direct
+                      Access</span>
                   </div>
                   <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-college-predict btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="switchCollegeTab('predictor')">
+                    <button
+                      class="btn btn-college-predict btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1"
+                      onclick="switchCollegeTab('predictor')">
                       🎯 Predict Matches
                     </button>
-                    <button class="btn btn-college-compare btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="switchCollegeTab('comparator')">
+                    <button
+                      class="btn btn-college-compare btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1"
+                      onclick="switchCollegeTab('comparator')">
                       ⚖️ 3-Way Compare
                     </button>
-                    <button class="btn btn-college-school-link btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1" onclick="setCompassMode('school', true)">
+                    <button
+                      class="btn btn-college-school-link btn-sm fw-bold px-3 py-1.5 rounded-pill text-nowrap flex-grow-1"
+                      onclick="setCompassMode('school', true)">
                       🏫 School Career Guide (10th/12th) &rarr;
                     </button>
                   </div>
@@ -2083,14 +2421,16 @@
                   <label class="form-label small fw-bold text-secondary mb-1">Your CGPA (out of 10.0)</label>
                   <div class="input-group">
                     <span class="input-group-text bg-light fw-bold">🎓</span>
-                    <input type="number" id="pred-cgpa" class="form-control fw-bold" min="5.0" max="10.0" step="0.1" value="8.4">
+                    <input type="number" id="pred-cgpa" class="form-control fw-bold" min="5.0" max="10.0" step="0.1"
+                      value="8.4">
                   </div>
                 </div>
                 <div class="col-md-3">
                   <label class="form-label small fw-bold text-secondary mb-1">Current Aptitude Benchmark (%)</label>
                   <div class="input-group">
                     <span class="input-group-text bg-light fw-bold">🧠</span>
-                    <input type="number" id="pred-aptitude" class="form-control fw-bold" min="0" max="100" step="1" value="82">
+                    <input type="number" id="pred-aptitude" class="form-control fw-bold" min="0" max="100" step="1"
+                      value="82">
                   </div>
                 </div>
                 <div class="col-md-3">
@@ -2102,13 +2442,15 @@
                   </select>
                 </div>
                 <div class="col-md-3">
-                  <button class="btn btn-primary w-100 py-2.5 fw-bold rounded-pill shadow-sm" onclick="runPredictionEvaluation()">
+                  <button class="btn btn-primary w-100 py-2.5 fw-bold rounded-pill shadow-sm"
+                    onclick="runPredictionEvaluation()">
                     ⚡ Re-Evaluate Matches
                   </button>
                 </div>
               </div>
-              
-              <div class="alert alert-info mt-3 mb-0 py-2 px-3 small rounded-3 d-flex align-items-center gap-2" id="prediction-guidance-box">
+
+              <div class="alert alert-info mt-3 mb-0 py-2 px-3 small rounded-3 d-flex align-items-center gap-2"
+                id="prediction-guidance-box">
                 <i class="bi bi-info-circle-fill"></i>
                 <span id="prediction-guidance-text">
                   Analyzing company cutoffs, historical shortlisting ratios, and technical requirements...
@@ -2122,12 +2464,14 @@
               <div class="col-lg-4">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-success-subtle text-success border rounded-pill px-3 py-1 fw-bold fs-6">🟢 SAFE MATCHES</span>
+                    <span class="badge bg-success-subtle text-success border rounded-pill px-3 py-1 fw-bold fs-6">🟢
+                      SAFE MATCHES</span>
                     <span class="text-muted small fw-semibold" id="safe-tier-count">(0)</span>
                   </div>
                   <small class="text-muted">Probability: &gt; 90%</small>
                 </div>
-                <p class="text-muted small mb-3">Guaranteed interview call or low cutoff requirements. Essential baseline offers for peace of mind.</p>
+                <p class="text-muted small mb-3">Guaranteed interview call or low cutoff requirements. Essential
+                  baseline offers for peace of mind.</p>
                 <div id="safe-matches-list" class="d-flex flex-column gap-3"></div>
               </div>
 
@@ -2135,12 +2479,14 @@
               <div class="col-lg-4">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-info-subtle text-info border rounded-pill px-3 py-1 fw-bold fs-6">🔵 TARGET INNOVATORS</span>
+                    <span class="badge bg-info-subtle text-info border rounded-pill px-3 py-1 fw-bold fs-6">🔵 TARGET
+                      INNOVATORS</span>
                     <span class="text-muted small fw-semibold" id="target-tier-count">(0)</span>
                   </div>
                   <small class="text-muted">Probability: 70 - 89%</small>
                 </div>
-                <p class="text-muted small mb-3">Strong product and tech firms with high learning curves and competitive packages.</p>
+                <p class="text-muted small mb-3">Strong product and tech firms with high learning curves and competitive
+                  packages.</p>
                 <div id="target-matches-list" class="d-flex flex-column gap-3"></div>
               </div>
 
@@ -2148,12 +2494,14 @@
               <div class="col-lg-4">
                 <div class="d-flex align-items-center justify-content-between mb-3">
                   <div class="d-flex align-items-center gap-2">
-                    <span class="badge bg-purple-subtle text-purple border rounded-pill px-3 py-1 fw-bold fs-6" style="background: rgba(139, 92, 246, 0.12); color: #7c3aed;">🟣 DREAM PRODUCT GIANTS</span>
+                    <span class="badge bg-purple-subtle text-purple border rounded-pill px-3 py-1 fw-bold fs-6"
+                      style="background: rgba(20, 184, 166, 0.12); color: #0d9488;">🟣 DREAM PRODUCT GIANTS</span>
                     <span class="text-muted small fw-semibold" id="dream-tier-count">(0)</span>
                   </div>
                   <small class="text-muted">Probability: 40 - 69%</small>
                 </div>
-                <p class="text-muted small mb-3">Tier-1 FAANG &amp; High-Frequency tech giants with rigorous DSA problem-solving standards.</p>
+                <p class="text-muted small mb-3">Tier-1 FAANG &amp; High-Frequency tech giants with rigorous DSA
+                  problem-solving standards.</p>
                 <div id="dream-matches-list" class="d-flex flex-column gap-3"></div>
               </div>
             </div>
@@ -2165,13 +2513,16 @@
               <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
                 <div>
                   <h5 class="fw-bold mb-1">⚖️ 3-Way Company Comparative Decision Matrix</h5>
-                  <p class="text-muted small mb-0">Select 2 or 3 companies to view direct side-by-side compensation, culture, and interview breakdowns.</p>
+                  <p class="text-muted small mb-0">Select 2 or 3 companies to view direct side-by-side compensation,
+                    culture, and interview breakdowns.</p>
                 </div>
                 <div class="d-flex gap-2">
-                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="presetComparison('dream')">
+                  <button class="btn btn-outline-primary btn-sm rounded-pill fw-semibold"
+                    onclick="presetComparison('dream')">
                     Compare Top Dream (Google vs Amazon)
                   </button>
-                  <button class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold" onclick="presetComparison('target')">
+                  <button class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold"
+                    onclick="presetComparison('target')">
                     Target vs Safe (Zoho vs TCS)
                   </button>
                 </div>
@@ -2209,12 +2560,16 @@
               <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
                   <h5 class="fw-bold mb-1">📅 Upcoming Placement Drives &amp; OA Deadlines</h5>
-                  <p class="text-muted small mb-0">Never miss an assessment window. Sync drives directly to your Google Calendar with 1 click.</p>
+                  <p class="text-muted small mb-0">Never miss an assessment window. Sync drives directly to your Google
+                    Calendar with 1 click.</p>
                 </div>
                 <div class="d-flex gap-2">
-                  <button class="btn btn-sm btn-outline-secondary rounded-pill active" onclick="filterDrives('all', this)">All Drives</button>
-                  <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="filterDrives('Campus Drive', this)">Campus Only</button>
-                  <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="filterDrives('National OA', this)">National OAs</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill active"
+                    onclick="filterDrives('all', this)">All Drives</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill"
+                    onclick="filterDrives('Campus Drive', this)">Campus Only</button>
+                  <button class="btn btn-sm btn-outline-secondary rounded-pill"
+                    onclick="filterDrives('National OA', this)">National OAs</button>
                 </div>
               </div>
             </div>
@@ -2230,9 +2585,11 @@
                   <div class="d-flex justify-content-between align-items-center mb-3">
                     <div>
                       <h5 class="fw-bold mb-1">📈 Mock Test Progression &amp; Cleared Benchmarks</h5>
-                      <p class="text-muted small mb-0">Track how your mock aptitude and coding scores correlate with actual company thresholds.</p>
+                      <p class="text-muted small mb-0">Track how your mock aptitude and coding scores correlate with
+                        actual company thresholds.</p>
                     </div>
-                    <button class="btn btn-primary btn-sm rounded-pill fw-bold px-3" data-bs-toggle="modal" data-bs-target="#logMockModal">
+                    <button class="btn btn-primary btn-sm rounded-pill fw-bold px-3" data-bs-toggle="modal"
+                      data-bs-target="#logMockModal">
                       ➕ Log Mock Score
                     </button>
                   </div>
@@ -2296,7 +2653,8 @@
               <div class="row align-items-center">
                 <div class="col-md-8">
                   <h5 class="fw-bold mb-1">📁 Pre-Placement Document &amp; BGV Readiness Vault</h5>
-                  <p class="text-muted small mb-0">Ensure all academic marksheets, ID proofs, and placement NOCs are in order before company on-campus verification.</p>
+                  <p class="text-muted small mb-0">Ensure all academic marksheets, ID proofs, and placement NOCs are in
+                    order before company on-campus verification.</p>
                 </div>
                 <div class="col-md-4 text-md-end mt-3 mt-md-0">
                   <div class="d-inline-block text-start bg-light p-3 rounded-3 border">
@@ -2324,10 +2682,12 @@
               <div class="row g-3 align-items-center">
                 <div class="col-md-8">
                   <h5 class="fw-bold mb-1">💬 Dual-Source Candidate &amp; Employee Reviews</h5>
-                  <p class="text-muted small mb-0">Compare unfiltered anonymous student feedback from Reddit / Blind alongside verified employee metrics from Glassdoor.</p>
+                  <p class="text-muted small mb-0">Compare unfiltered anonymous student feedback from Reddit / Blind
+                    alongside verified employee metrics from Glassdoor.</p>
                 </div>
                 <div class="col-md-4">
-                  <select id="review-company-select" class="form-select fw-semibold" onchange="loadCompanyReviews(this.value)"></select>
+                  <select id="review-company-select" class="form-select fw-semibold"
+                    onchange="loadCompanyReviews(this.value)"></select>
                 </div>
               </div>
             </div>
@@ -2344,13 +2704,16 @@
   <div class="modal fade" id="pathwayDetailModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
       <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header border-bottom p-4" style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #fff;">
+        <div class="modal-header border-bottom p-4"
+          style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%); color: #fff;">
           <div class="d-flex align-items-center gap-3">
             <span class="fs-1 p-2 bg-white bg-opacity-15 rounded-3" id="modal-path-icon">🎓</span>
             <div>
               <div class="d-flex align-items-center gap-2 mb-1">
-                <span class="badge bg-warning text-dark px-2.5 py-0.5 rounded-pill small fw-bold" id="modal-path-category">Category</span>
-                <span class="badge bg-white bg-opacity-20 text-white rounded-pill small" id="modal-path-duration">Duration</span>
+                <span class="badge bg-warning text-dark px-2.5 py-0.5 rounded-pill small fw-bold"
+                  id="modal-path-category">Category</span>
+                <span class="badge bg-white bg-opacity-20 text-white rounded-pill small"
+                  id="modal-path-duration">Duration</span>
               </div>
               <h4 class="modal-title fw-bold mb-0 text-white" id="modal-path-title">Course Title</h4>
             </div>
@@ -2361,8 +2724,10 @@
           <!-- Loaded dynamically -->
         </div>
         <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between bg-light">
-          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold" data-bs-dismiss="modal">Close Guide</button>
-          <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" id="modal-btn-compare-add" onclick="addCurrentModalPathToCompare()">
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold"
+            data-bs-dismiss="modal">Close Guide</button>
+          <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" id="modal-btn-compare-add"
+            onclick="addCurrentModalPathToCompare()">
             ⚖️ Add to Career Comparison &rarr;
           </button>
         </div>
@@ -2382,7 +2747,8 @@
           <form id="logMockForm" onsubmit="handleMockSubmit(event)">
             <div class="mb-3">
               <label class="form-label small fw-bold">Test Title / Source</label>
-              <input type="text" id="mock-form-title" class="form-control" placeholder="e.g. TCS NQT Mock #4 or LeetCode Biweekly" required>
+              <input type="text" id="mock-form-title" class="form-control"
+                placeholder="e.g. TCS NQT Mock #4 or LeetCode Biweekly" required>
             </div>
             <div class="row g-3 mb-3">
               <div class="col-4">
@@ -2400,7 +2766,8 @@
             </div>
             <div class="mb-3">
               <label class="form-label small fw-bold">Notes / Difficult Topics</label>
-              <input type="text" id="mock-form-notes" class="form-control" placeholder="e.g. Permutations &amp; Probability needed more time">
+              <input type="text" id="mock-form-notes" class="form-control"
+                placeholder="e.g. Permutations &amp; Probability needed more time">
             </div>
             <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-pill">
               Save Score to Trajectory
@@ -2427,7 +2794,8 @@
           <!-- Loaded dynamically -->
         </div>
         <div class="modal-footer border-top p-3 px-4 d-flex justify-content-between bg-light">
-          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold" data-bs-dismiss="modal">Close Guide</button>
+          <button type="button" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold"
+            data-bs-dismiss="modal">Close Guide</button>
           <div id="pos-modal-portal-links" class="d-flex gap-2"></div>
         </div>
       </div>
@@ -2440,4 +2808,5 @@
   <script src="js/placement-compass-data.js"></script>
   <script src="js/placement-compass.js"></script>
 </body>
+
 </html>

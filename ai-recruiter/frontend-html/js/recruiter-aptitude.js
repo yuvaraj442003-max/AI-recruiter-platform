@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
       safeStorage.removeItem(TOKEN_KEYS.access);
       safeStorage.removeItem(TOKEN_KEYS.refresh);
       safeStorage.removeItem(TOKEN_KEYS.user);
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     });
   }
   const logoutMobileBtn = document.getElementById("logout-btn-mobile");
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       safeStorage.removeItem(TOKEN_KEYS.access);
       safeStorage.removeItem(TOKEN_KEYS.refresh);
       safeStorage.removeItem(TOKEN_KEYS.user);
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     });
   }
 

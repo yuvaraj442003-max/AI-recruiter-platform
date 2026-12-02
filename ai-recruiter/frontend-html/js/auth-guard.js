@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       if (typeof authAPI !== "undefined" && authAPI.logout) authAPI.logout();
       else if (typeof Session !== "undefined" && Session.clear) Session.clear();
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     });
   });
 });
