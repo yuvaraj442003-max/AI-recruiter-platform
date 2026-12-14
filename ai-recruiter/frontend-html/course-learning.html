@@ -1,30 +1,32 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <script>
-  (function() {
-    const params = new URLSearchParams(window.location.search);
-    const c = (params.get("course") || params.get("subject") || "").toLowerCase().trim();
-    if (c === "python" || (!c && !params.toString())) {
-      window.location.replace("python-course-learning.html" + window.location.search);
-    }
-  })();
-</script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const c = (params.get("course") || params.get("subject") || "").toLowerCase().trim();
+      if (c === "python" || (!c && !params.toString())) {
+        window.location.replace("python-course-learning.html" + window.location.search);
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Course Learning &amp; Topics — Recruiter Platform</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="stylesheet" href="css/style.css?v=5.2" />
-  <link rel="stylesheet" href="css/candidate-learning-journey.css" />
+  <link rel="stylesheet" href="css/style.css?v=7.0" />
+  <link rel="stylesheet" href="css/candidate-learning-journey.css?v=7.0" />
   <style>
     body {
       background-color: #f8fafc;
-      color: #0f172a;
+      color: #062126;
       min-height: 100vh;
     }
+
     .learning-navbar {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(135deg, #062126 0%, #1e293b 100%);
       color: #ffffff;
       box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
       position: sticky;
@@ -33,6 +35,7 @@
       padding: 2rem 2.5rem !important;
       min-height: 104px;
     }
+
     .learning-navbar-inner {
       display: flex;
       align-items: center;
@@ -41,17 +44,20 @@
       gap: 1.5rem;
       row-gap: 1.6rem;
     }
+
     .learning-nav-main {
       display: flex;
       align-items: center;
       gap: 1.4rem;
       flex-wrap: wrap;
     }
+
     .learning-nav-title-group {
       display: flex;
       align-items: center;
       gap: 1.25rem;
     }
+
     .learning-course-heading {
       font-size: 1.35rem;
       font-weight: 700;
@@ -59,18 +65,21 @@
       line-height: 1.4;
       color: #ffffff;
     }
+
     .learning-nav-actions {
       display: flex;
       align-items: center;
       gap: 1.25rem;
       flex-wrap: wrap;
     }
+
     .stage-badge-pill {
       font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 9999px;
     }
+
     .topic-list-item {
       padding: 12px 16px;
       border-radius: 12px;
@@ -82,15 +91,18 @@
       justify-content: space-between;
       gap: 12px;
     }
+
     .topic-list-item:hover {
-      border-color: #3b82f6;
+      border-color: #10b981;
       box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
       transform: translateY(-2px);
     }
+
     .topic-list-item.is-completed {
       border-color: #10b981;
       background: #f0fdf4;
     }
+
     .topic-nav-sidebar-item {
       padding: 8px 12px;
       border-radius: 10px;
@@ -102,22 +114,27 @@
       justify-content: space-between;
       gap: 8px;
     }
+
     .topic-nav-sidebar-item:hover {
       background-color: #f1f5f9;
     }
+
     .topic-nav-sidebar-item.active {
-      background: #3b82f6;
+      background: #10b981;
       color: #ffffff !important;
       font-weight: 700;
     }
+
     .topic-nav-sidebar-item.active span,
     .topic-nav-sidebar-item.active small {
       color: #ffffff !important;
     }
+
     .topic-nav-sidebar-item.completed {
       background: #ecfdf5;
       color: #059669;
     }
+
     .quiz-option-btn {
       border: 2px solid #e2e8f0;
       border-radius: 12px;
@@ -129,19 +146,23 @@
       align-items: center;
       gap: 12px;
     }
+
     .quiz-option-btn:hover {
-      border-color: #3b82f6;
+      border-color: #10b981;
       background: #f8fafc;
       transform: translateX(3px);
     }
+
     .quiz-option-btn.selected-correct {
       border-color: #10b981 !important;
       background: #ecfdf5 !important;
     }
+
     .quiz-option-btn.selected-incorrect {
       border-color: #ef4444 !important;
       background: #fef2f2 !important;
     }
+
     /* Segmented Mode Tabs */
     .course-mode-tabs-wrapper {
       max-width: 680px;
@@ -152,6 +173,7 @@
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
+
     .course-mode-tabs-nav {
       display: flex;
       flex-direction: row;
@@ -162,10 +184,12 @@
       list-style: none;
       width: 100%;
     }
+
     .course-mode-tabs-nav .nav-item {
-      flex: 1 1 50%;
+      flex: 1 1 0;
       min-width: 0;
     }
+
     .course-mode-tabs-nav .nav-link {
       width: 100%;
       border-radius: 9999px;
@@ -184,16 +208,19 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .course-mode-tabs-nav .nav-link:hover {
-      color: #0f172a;
+      color: #062126;
       background: #f8fafc;
     }
+
     .course-mode-tabs-nav .nav-link.active {
-      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%) !important;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
       color: #ffffff !important;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35) !important;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35) !important;
       border: 1px solid rgba(255, 255, 255, 0.2) !important;
     }
+
     .filter-stage-btn {
       font-size: 0.8rem;
       font-weight: 600;
@@ -204,54 +231,66 @@
       color: #475569;
       background-color: #ffffff;
     }
+
     .filter-stage-btn:hover:not(.active) {
       background-color: #f1f5f9;
-      color: #0f172a;
+      color: #062126;
       border-color: #cbd5e1;
     }
+
     .filter-stage-btn.active {
       color: #ffffff !important;
       border-color: transparent !important;
     }
+
     .filter-stage-btn[data-stage="all"].active {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35) !important;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35) !important;
     }
+
     .filter-stage-btn[data-stage="1"].active {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
     }
+
     .filter-stage-btn[data-stage="2"].active {
-      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+      background: linear-gradient(135deg, #0d9488 0%, #10b981 100%) !important;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35) !important;
     }
+
     .filter-stage-btn[data-stage="3"].active {
       background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%) !important;
       box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35) !important;
     }
+
     .filter-stage-btn[data-stage="4"].active {
       background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%) !important;
       box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35) !important;
     }
   </style>
 </head>
+
 <body data-required-role="candidate">
 
   <div class="d-flex">
     <!-- Sidebar -->
-    <nav class="d-none d-md-flex flex-column bg-white border-end vh-100 sticky-top p-3 candidate-sidebar" style="width: 270px; min-width: 270px;">
-      <a href="candidate-portal.html" class="navbar-brand text-decoration-none d-flex align-items-center gap-2 mb-4 px-2">
+    <nav class="d-none d-md-flex flex-column bg-white border-end vh-100 sticky-top p-3 candidate-sidebar"
+      style="width: 270px; min-width: 270px;">
+      <a href="candidate-portal.html"
+        class="navbar-brand text-decoration-none d-flex align-items-center gap-2 mb-4 px-2">
         <span class="fs-4">👨‍💻</span>
         <span class="fw-bold text-dark fs-5">Candidate Portal</span>
       </a>
       <ul class="nav nav-pills flex-column gap-2">
         <li class="nav-item">
-          <a href="candidate-portal.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="candidate-portal.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>🏠</span> Portal Home
           </a>
         </li>
         <li class="nav-item">
-          <a href="candidate-dashboard.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="candidate-dashboard.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>📊</span> Dashboard
           </a>
         </li>
@@ -261,7 +300,8 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="my-applications.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="my-applications.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>📑</span> My Applications
           </a>
         </li>
@@ -271,17 +311,21 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="portfolio-builder.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="portfolio-builder.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>✨</span> Portfolio
           </a>
         </li>
         <li class="nav-item">
-          <a href="placement-compass.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
-            <span>🧭</span> Placement Compass <span class="badge bg-warning text-dark rounded-pill ms-auto" style="font-size: 0.65rem;">NEW</span>
+          <a href="placement-compass.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+            <span>🧭</span> Placement Compass <span class="badge bg-warning text-dark rounded-pill ms-auto"
+              style="font-size: 0.65rem;">NEW</span>
           </a>
         </li>
         <li class="nav-item">
-          <a href="coding-assessment.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="coding-assessment.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>💻</span> Coding Lab (DSA)
           </a>
         </li>
@@ -301,7 +345,8 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="study-materials.html" class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
+          <a href="study-materials.html"
+            class="nav-link text-dark fw-medium text-nowrap d-flex align-items-center gap-2">
             <span>🎓</span> Campus Hub &amp; Textbooks
           </a>
         </li>
@@ -319,258 +364,355 @@
     <!-- Main Content Area -->
     <div class="flex-grow-1" style="min-width: 0; min-height: 100vh; overflow-y: auto;">
 
-  <!-- TOP LEARNING NAVBAR -->
-  <nav class="learning-navbar">
-    <div class="learning-navbar-inner">
-      <!-- Left: Back & Course Title -->
-      <div class="learning-nav-main">
-        <a href="candidate-dashboard.html" class="btn btn-outline-light btn-sm rounded-pill px-4 py-2.5 fw-semibold d-flex align-items-center gap-2 shadow-sm hover-lift" title="Return to Candidate Dashboard">
-          <i class="bi bi-arrow-left"></i>
-          <span>Dashboard</span>
-        </a>
+      <!-- TOP LEARNING NAVBAR -->
+      <nav class="learning-navbar">
+        <div class="learning-navbar-inner">
+          <!-- Left: Back & Course Title -->
+          <div class="learning-nav-main">
+            <a href="candidate-dashboard.html"
+              class="btn btn-outline-light btn-sm rounded-pill px-4 py-2.5 fw-semibold d-flex align-items-center gap-2 shadow-sm hover-lift"
+              title="Return to Candidate Dashboard">
+              <i class="bi bi-arrow-left"></i>
+              <span>Dashboard</span>
+            </a>
 
-        <div class="learning-nav-title-group">
-          <span class="fs-3 rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 52px; height: 52px; min-width: 52px; min-height: 52px; background: #ffffff !important; border: 2px solid rgba(255, 255, 255, 0.6) !important; border-radius: 14px !important; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;" id="page-course-icon">🐍</span>
-          <div>
-            <div class="d-flex align-items-center gap-2 flex-wrap mb-2.5">
-              <span class="badge bg-warning text-dark px-3 py-1 rounded-pill small fw-bold" id="page-stage-badge">Target Track</span>
-              <span class="badge rounded-pill px-3 py-1 small fw-semibold" id="page-module-badge" style="background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);">Loading...</span>
-              <span class="badge bg-success text-white rounded-pill px-2.5 py-1 small fw-semibold" id="page-topic-status-badge">In Progress</span>
+            <div class="learning-nav-title-group">
+              <span class="fs-3 rounded-3 d-inline-flex align-items-center justify-content-center shadow-sm"
+                style="width: 52px; height: 52px; min-width: 52px; min-height: 52px; background: #ffffff !important; border: 2px solid rgba(255, 255, 255, 0.6) !important; border-radius: 14px !important; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;"
+                id="page-course-icon">🐍</span>
+              <div>
+                <div class="d-flex align-items-center gap-2 flex-wrap mb-2.5">
+                  <span class="badge bg-warning text-dark px-3 py-1 rounded-pill small fw-bold"
+                    id="page-stage-badge">Target Track</span>
+                  <span class="badge rounded-pill px-3 py-1 small fw-semibold" id="page-module-badge"
+                    style="background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.25);">Loading...</span>
+                  <span class="badge bg-success text-white rounded-pill px-2.5 py-1 small fw-semibold"
+                    id="page-topic-status-badge">In Progress</span>
+                </div>
+                <h4 class="fw-bold text-white mb-0 learning-course-heading" id="page-course-title">Python Programming:
+                  Beginner to Placement Ready</h4>
+              </div>
             </div>
-            <h4 class="fw-bold text-white mb-0 learning-course-heading" id="page-course-title">Python Programming: Beginner to Placement Ready</h4>
+          </div>
+
+          <!-- Right: Course Track Selector & Progress -->
+          <div class="learning-nav-actions">
+            <!-- Switch Track Dropdown -->
+            <div class="dropdown">
+              <button
+                class="btn btn-sm btn-light fw-bold px-4 py-2.5 rounded-pill shadow-sm dropdown-toggle d-flex align-items-center gap-2 hover-lift"
+                type="button" id="courseTrackDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <span>📚 Switch Course</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2" id="courseTrackDropdownList"
+                style="width: 320px; max-height: 440px; overflow-y: auto;">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <!-- Overall Progress Pill -->
+            <div
+              class="d-none d-md-flex align-items-center gap-2.5 bg-white bg-opacity-10 px-4 py-2.5 rounded-pill border border-white border-opacity-15 shadow-sm">
+              <span class="small text-white-50 fw-semibold">Progress:</span>
+              <div class="progress" style="width: 120px; height: 8px; background: rgba(255,255,255,0.2);">
+                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" id="top-progress-bar"
+                  role="progressbar" style="width: 0%;"></div>
+              </div>
+              <span class="badge bg-success text-white rounded-pill small fw-bold px-2.5 py-1"
+                id="top-progress-percent">0%</span>
+            </div>
+
+            <!-- Textbook Link -->
+            <a href="study-materials.html" id="link-course-textbook"
+              class="btn btn-sm btn-outline-light rounded-pill px-4 py-2.5 fw-semibold d-flex align-items-center gap-2 shadow-sm hover-lift"
+              title="Read Prescribed Master Study Textbook">
+              <span>📖</span>
+              <span class="d-none d-sm-inline">Textbook</span>
+            </a>
           </div>
         </div>
-      </div>
+      </nav>
 
-      <!-- Right: Course Track Selector & Progress -->
-      <div class="learning-nav-actions">
-        <!-- Switch Track Dropdown -->
-        <div class="dropdown">
-          <button class="btn btn-sm btn-light fw-bold px-4 py-2.5 rounded-pill shadow-sm dropdown-toggle d-flex align-items-center gap-2 hover-lift" type="button" id="courseTrackDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-            <span>📚 Switch Course</span>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2" id="courseTrackDropdownList" style="width: 320px; max-height: 440px; overflow-y: auto;">
-            <!-- Dynamically populated -->
+      <!-- MAIN CONTAINER -->
+      <main class="container-fluid py-4 px-3 px-lg-5">
+
+        <!-- MODE TOGGLE TABS (ALL TOPICS DIRECTORY vs STEP-BY-STEP STUDIO) -->
+        <div class="course-mode-tabs-wrapper">
+          <ul class="course-mode-tabs-nav" id="courseModeTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-all-topics-btn" data-bs-toggle="pill"
+                data-bs-target="#tab-all-topics-pane" type="button" role="tab" aria-controls="tab-all-topics-pane"
+                aria-selected="true">
+                <span>📑</span>
+                <span>All Course Topics (<span id="all-topics-count-badge">Loading...</span>)</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-lesson-studio-btn" data-bs-toggle="pill"
+                data-bs-target="#tab-lesson-studio-pane" type="button" role="tab" aria-controls="tab-lesson-studio-pane"
+                aria-selected="false">
+                <span>💡</span>
+                <span id="active-lesson-tab-label">Lesson Studio</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-coursera-courses-btn" data-bs-toggle="pill"
+                data-bs-target="#tab-coursera-courses-pane" type="button" role="tab" aria-controls="tab-coursera-courses-pane"
+                aria-selected="false">
+                <span>🌐</span>
+                <span>Coursera Courses</span>
+              </button>
+            </li>
           </ul>
         </div>
 
-        <!-- Overall Progress Pill -->
-        <div class="d-none d-md-flex align-items-center gap-2.5 bg-white bg-opacity-10 px-4 py-2.5 rounded-pill border border-white border-opacity-15 shadow-sm">
-          <span class="small text-white-50 fw-semibold">Progress:</span>
-          <div class="progress" style="width: 120px; height: 8px; background: rgba(255,255,255,0.2);">
-            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" id="top-progress-bar" role="progressbar" style="width: 0%;"></div>
-          </div>
-          <span class="badge bg-success text-white rounded-pill small fw-bold px-2.5 py-1" id="top-progress-percent">0%</span>
-        </div>
+        <!-- TAB CONTENTS -->
+        <div class="tab-content" id="courseModeTabsContent">
 
-        <!-- Textbook Link -->
-        <a href="study-materials.html" id="link-course-textbook" class="btn btn-sm btn-outline-light rounded-pill px-4 py-2.5 fw-semibold d-flex align-items-center gap-2 shadow-sm hover-lift" title="Read Prescribed Master Study Textbook">
-          <span>📖</span>
-          <span class="d-none d-sm-inline">Textbook</span>
-        </a>
-      </div>
-    </div>
-  </nav>
+          <!-- =================================================================== -->
+          <!-- TAB 1: ALL TOPICS DIRECTORY (Displays every single topic of the course) -->
+          <!-- =================================================================== -->
+          <div class="tab-pane fade show active" id="tab-all-topics-pane" role="tabpanel">
 
-  <!-- MAIN CONTAINER -->
-  <main class="container-fluid py-4 px-3 px-lg-5">
-    
-    <!-- MODE TOGGLE TABS (ALL TOPICS DIRECTORY vs STEP-BY-STEP STUDIO) -->
-    <div class="course-mode-tabs-wrapper">
-      <ul class="course-mode-tabs-nav" id="courseModeTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="tab-all-topics-btn" data-bs-toggle="pill" data-bs-target="#tab-all-topics-pane" type="button" role="tab" aria-controls="tab-all-topics-pane" aria-selected="true">
-            <span>📑</span>
-            <span>All Course Topics (<span id="all-topics-count-badge">Loading...</span>)</span>
-          </button>
-        </li>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link" id="tab-lesson-studio-btn" data-bs-toggle="pill" data-bs-target="#tab-lesson-studio-pane" type="button" role="tab" aria-controls="tab-lesson-studio-pane" aria-selected="false">
-            <span>💡</span>
-            <span id="active-lesson-tab-label">Lesson Studio</span>
-          </button>
-        </li>
-      </ul>
-    </div>
-
-    <!-- TAB CONTENTS -->
-    <div class="tab-content" id="courseModeTabsContent">
-      
-      <!-- =================================================================== -->
-      <!-- TAB 1: ALL TOPICS DIRECTORY (Displays every single topic of the course) -->
-      <!-- =================================================================== -->
-      <div class="tab-pane fade show active" id="tab-all-topics-pane" role="tabpanel">
-        
-        <!-- Header Banner for the Course -->
-        <div class="card border-0 shadow-sm p-4 mb-4 rounded-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-            <div>
-              <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                <span class="badge bg-primary px-3 py-1 rounded-pill small fw-bold">Comprehensive Curriculum</span>
-                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small fw-bold" id="dir-stage-ladder-badge">Fundamentals ➔ Production Systems</span>
-                <span class="text-white-50 small" id="dir-total-topics-stat">40 Topics</span>
-              </div>
-              <h3 class="fw-bold text-white mb-2" id="dir-course-title">Python Programming: Beginner to Placement Ready</h3>
-              <p class="text-white-50 small mb-0" id="dir-course-desc" style="max-width: 820px; line-height: 1.6;">
-                Complete step-by-step pathway from core language fundamentals to enterprise microservices, real-world project blueprints, and campus placement interview drills.
-              </p>
-            </div>
-            <div>
-              <button class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-pill shadow-sm d-flex align-items-center gap-2" onclick="startLearningFromBeginning()">
-                <span>▶️ Start Learning From Topic 1</span>
-                <span>➔</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Filter & Search Bar for Topics -->
-        <div class="card border-0 shadow-sm p-3 mb-4 rounded-4 bg-white d-flex flex-row align-items-center justify-content-between flex-wrap gap-2">
-          <div class="d-flex align-items-center gap-2 flex-wrap">
-            <span class="fw-bold small text-dark me-1">Filter by Stage:</span>
-            <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn active" data-stage="all" onclick="filterDirectoryStage('all', this)">All Stages</button>
-            <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="1" onclick="filterDirectoryStage(1, this)">Stage 1: Fundamentals</button>
-            <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="2" onclick="filterDirectoryStage(2, this)">Stage 2: Core Engineering</button>
-            <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="3" onclick="filterDirectoryStage(3, this)">Stage 3: Advanced Concepts</button>
-            <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="4" onclick="filterDirectoryStage(4, this)">Stage 4: Real-World Projects</button>
-          </div>
-          <div style="min-width: 260px;">
-            <div class="input-group input-group-sm">
-              <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
-              <input type="text" class="form-control form-control-sm border-start-0 bg-light shadow-none" placeholder="Search topic name..." oninput="searchDirectoryTopics(this.value)">
-            </div>
-          </div>
-        </div>
-
-        <!-- Modules & Topics List -->
-        <div class="d-flex flex-column gap-4" id="all-modules-directory-list">
-          <div class="text-center py-5">
-            <div class="spinner-border text-primary mb-3"></div>
-            <h5 class="text-dark fw-bold">Loading All Course Topics...</h5>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- =================================================================== -->
-      <!-- TAB 2: STEP-BY-STEP LESSON STUDIO (Interactive Player) -->
-      <!-- =================================================================== -->
-      <div class="tab-pane fade" id="tab-lesson-studio-pane" role="tabpanel">
-        <div class="row g-4">
-          
-          <!-- LEFT: Main Topic Lesson Card -->
-          <div class="col-12 col-xl-8 col-xxl-9">
-            
-            <!-- 4-Stage Pedagogical Ladder Banner -->
-            <div class="card border-0 shadow-sm p-3 mb-4 rounded-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff;">
-              <div class="d-flex align-items-center justify-content-between mb-2.5 flex-wrap gap-2">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary px-3 py-1 rounded-pill small fw-bold">🎯 Learning Progression Ladder</span>
-                  <span class="fw-bold small text-light">From Core Fundamentals to Production-Ready Systems</span>
-                </div>
-                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-0.5" style="font-size: 0.72rem;">Beginner Friendly ➔ Enterprise Ready</span>
-              </div>
-
-              <div class="row g-2 text-center" id="pedagogical-stages-row">
-                <div class="col-6 col-md-3">
-                  <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-1" style="background: rgba(255,255,255,0.06);">
-                    <span class="badge bg-success text-white rounded-pill px-2 py-0.5 mb-1" style="font-size: 0.68rem;">Stage 1</span>
-                    <div class="fw-bold small text-white">Fundamentals</div>
-                    <div class="text-white-50" style="font-size: 0.7rem;">Syntax, Runtime &amp; Memory</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-2" style="background: rgba(255,255,255,0.06);">
-                    <span class="badge bg-primary text-white rounded-pill px-2 py-0.5 mb-1" style="font-size: 0.68rem;">Stage 2</span>
-                    <div class="fw-bold small text-white">Core Engineering</div>
-                    <div class="text-white-50" style="font-size: 0.7rem;">Data Structures &amp; OOP</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-3" style="background: rgba(255,255,255,0.06);">
-                    <span class="badge bg-warning text-dark rounded-pill px-2 py-0.5 mb-1" style="font-size: 0.68rem;">Stage 3</span>
-                    <div class="fw-bold small text-white">Advanced Concepts</div>
-                    <div class="text-white-50" style="font-size: 0.7rem;">Concurrency &amp; Optimization</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-4" style="background: rgba(255,255,205,0.06);">
-                    <span class="badge bg-danger text-white rounded-pill px-2 py-0.5 mb-1" style="font-size: 0.68rem;">Stage 4</span>
-                    <div class="fw-bold small text-white">Real-World Projects</div>
-                    <div class="text-white-50" style="font-size: 0.7rem;">Microservices &amp; Systems</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Lesson Content Card -->
-            <div class="card border-0 shadow-sm p-4 p-md-5 mb-4 rounded-4 bg-white" id="lesson-viewport">
-              <div id="lesson-content-container">
-                <!-- Dynamically populated -->
-              </div>
-            </div>
-
-            <!-- Bottom Navigation Toolbar -->
-            <div class="card border-0 shadow-sm p-3.5 rounded-4 bg-white d-flex flex-row align-items-center justify-content-between flex-wrap gap-2">
-              <button type="button" class="btn btn-outline-secondary rounded-pill px-3.5 py-2 fw-semibold d-flex align-items-center gap-1.5" id="btn-bottom-prev" onclick="goToPreviousTopic()">
-                <span>⬅</span>
-                <span>Previous Topic</span>
-              </button>
-
-              <div class="d-flex align-items-center gap-2 text-muted small fw-semibold" id="bottom-topic-counter">
-                Topic 1 of 40
-              </div>
-
-              <div class="d-flex align-items-center gap-2">
-                <button type="button" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold" id="btn-bottom-mark-toggle" onclick="toggleCurrentTopicComplete()">
-                  <span>Mark Complete</span>
-                </button>
-                <button type="button" class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm d-flex align-items-center gap-2" id="btn-bottom-next" onclick="completeAndGoToNextTopic()">
-                  <span id="btn-bottom-next-text">✓ Complete &amp; Next Topic</span>
-                  <span>➔</span>
-                </button>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- RIGHT: Sticky Topic Navigation Drawer -->
-          <div class="col-12 col-xl-4 col-xxl-3">
-            <div class="card border-0 shadow-sm p-3 p-md-4 rounded-4 bg-white sticky-top" style="top: 85px; max-height: calc(100vh - 100px); overflow-y: auto;">
-              <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+            <!-- Header Banner for the Course -->
+            <div class="card border-0 shadow-sm p-4 mb-4 rounded-4"
+              style="background: linear-gradient(135deg, #062126 0%, #1e293b 100%); color: #ffffff;">
+              <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                 <div>
-                  <h6 class="fw-bold text-dark mb-0">Topic Navigation</h6>
-                  <small class="text-muted" id="outline-summary-stats">40 Topics</small>
+                  <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+                    <span class="badge bg-primary px-3 py-1 rounded-pill small fw-bold">Comprehensive Curriculum</span>
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 small fw-bold"
+                      id="dir-stage-ladder-badge">Fundamentals ➔ Production Systems</span>
+                    <span class="text-white-50 small" id="dir-total-topics-stat">40 Topics</span>
+                  </div>
+                  <h3 class="fw-bold text-white mb-2" id="dir-course-title">Python Programming: Beginner to Placement
+                    Ready</h3>
+                  <p class="text-white-50 small mb-0" id="dir-course-desc" style="max-width: 820px; line-height: 1.6;">
+                    Complete step-by-step pathway from core language fundamentals to enterprise microservices,
+                    real-world project blueprints, and campus placement interview drills.
+                  </p>
                 </div>
-                <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-0.5" onclick="switchToAllTopicsTab()">
-                  <span>📑 View All</span>
-                </button>
+                <div>
+                  <button
+                    class="btn btn-warning text-dark fw-bold px-4 py-2.5 rounded-pill shadow-sm d-flex align-items-center gap-2"
+                    onclick="startLearningFromBeginning()">
+                    <span>▶️ Start Learning From Topic 1</span>
+                    <span>➔</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter & Search Bar for Topics -->
+            <div
+              class="card border-0 shadow-sm p-3 mb-4 rounded-4 bg-white d-flex flex-row align-items-center justify-content-between flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="fw-bold small text-dark me-1">Filter by Stage:</span>
+                <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn active" data-stage="all"
+                  onclick="filterDirectoryStage('all', this)">All Stages</button>
+                <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="1"
+                  onclick="filterDirectoryStage(1, this)">Stage 1: Fundamentals</button>
+                <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="2"
+                  onclick="filterDirectoryStage(2, this)">Stage 2: Core Engineering</button>
+                <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="3"
+                  onclick="filterDirectoryStage(3, this)">Stage 3: Advanced Concepts</button>
+                <button type="button" class="btn btn-sm rounded-pill px-3 py-1 filter-stage-btn" data-stage="4"
+                  onclick="filterDirectoryStage(4, this)">Stage 4: Real-World Projects</button>
+              </div>
+              <div style="min-width: 260px;">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                  <input type="text" class="form-control form-control-sm border-start-0 bg-light shadow-none"
+                    placeholder="Search topic name..." oninput="searchDirectoryTopics(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Modules & Topics List -->
+            <div class="d-flex flex-column gap-4" id="all-modules-directory-list">
+              <div class="text-center py-5">
+                <div class="spinner-border text-primary mb-3"></div>
+                <h5 class="text-dark fw-bold">Loading All Course Topics...</h5>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- =================================================================== -->
+          <!-- TAB 2: STEP-BY-STEP LESSON STUDIO (Interactive Player) -->
+          <!-- =================================================================== -->
+          <div class="tab-pane fade" id="tab-lesson-studio-pane" role="tabpanel">
+            <div class="row g-4">
+
+              <!-- LEFT: Main Topic Lesson Card -->
+              <div class="col-12 col-xl-8 col-xxl-9">
+
+                <!-- 4-Stage Pedagogical Ladder Banner -->
+                <div class="card border-0 shadow-sm p-3 mb-4 rounded-4"
+                  style="background: linear-gradient(135deg, #062126 0%, #1e293b 100%); color: #ffffff;">
+                  <div class="d-flex align-items-center justify-content-between mb-2.5 flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="badge bg-primary px-3 py-1 rounded-pill small fw-bold">🎯 Learning Progression
+                        Ladder</span>
+                      <span class="fw-bold small text-light">From Core Fundamentals to Production-Ready Systems</span>
+                    </div>
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-0.5"
+                      style="font-size: 0.72rem;">Beginner Friendly ➔ Enterprise Ready</span>
+                  </div>
+
+                  <div class="row g-2 text-center" id="pedagogical-stages-row">
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-1"
+                        style="background: rgba(255,255,255,0.06);">
+                        <span class="badge bg-success text-white rounded-pill px-2 py-0.5 mb-1"
+                          style="font-size: 0.68rem;">Stage 1</span>
+                        <div class="fw-bold small text-white">Fundamentals</div>
+                        <div class="text-white-50" style="font-size: 0.7rem;">Syntax, Runtime &amp; Memory</div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-2"
+                        style="background: rgba(255,255,255,0.06);">
+                        <span class="badge bg-primary text-white rounded-pill px-2 py-0.5 mb-1"
+                          style="font-size: 0.68rem;">Stage 2</span>
+                        <div class="fw-bold small text-white">Core Engineering</div>
+                        <div class="text-white-50" style="font-size: 0.7rem;">Data Structures &amp; OOP</div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-3"
+                        style="background: rgba(255,255,255,0.06);">
+                        <span class="badge bg-warning text-dark rounded-pill px-2 py-0.5 mb-1"
+                          style="font-size: 0.68rem;">Stage 3</span>
+                        <div class="fw-bold small text-white">Advanced Concepts</div>
+                        <div class="text-white-50" style="font-size: 0.7rem;">Concurrency &amp; Optimization</div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                      <div class="p-2.5 rounded-3 border border-secondary h-100 stage-ladder-item" id="stage-ladder-4"
+                        style="background: rgba(255,255,205,0.06);">
+                        <span class="badge bg-danger text-white rounded-pill px-2 py-0.5 mb-1"
+                          style="font-size: 0.68rem;">Stage 4</span>
+                        <div class="fw-bold small text-white">Real-World Projects</div>
+                        <div class="text-white-50" style="font-size: 0.7rem;">Microservices &amp; Systems</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Lesson Content Card -->
+                <div class="card border-0 shadow-sm p-4 p-md-5 mb-4 rounded-4 bg-white" id="lesson-viewport">
+                  <div id="lesson-content-container">
+                    <!-- Dynamically populated -->
+                  </div>
+                </div>
+
+                <!-- Bottom Navigation Toolbar -->
+                <div
+                  class="card border-0 shadow-sm p-3.5 rounded-4 bg-white d-flex flex-row align-items-center justify-content-between flex-wrap gap-2">
+                  <button type="button"
+                    class="btn btn-outline-secondary rounded-pill px-3.5 py-2 fw-semibold d-flex align-items-center gap-1.5"
+                    id="btn-bottom-prev" onclick="goToPreviousTopic()">
+                    <span>⬅</span>
+                    <span>Previous Topic</span>
+                  </button>
+
+                  <div class="d-flex align-items-center gap-2 text-muted small fw-semibold" id="bottom-topic-counter">
+                    Topic 1 of 40
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold"
+                      id="btn-bottom-mark-toggle" onclick="toggleCurrentTopicComplete()">
+                      <span>Mark Complete</span>
+                    </button>
+                    <button type="button"
+                      class="btn btn-success rounded-pill px-4 py-2 fw-bold shadow-sm d-flex align-items-center gap-2"
+                      id="btn-bottom-next" onclick="completeAndGoToNextTopic()">
+                      <span id="btn-bottom-next-text">✓ Complete &amp; Next Topic</span>
+                      <span>➔</span>
+                    </button>
+                  </div>
+                </div>
+
               </div>
 
-              <div class="input-group input-group-sm mb-3">
-                <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                <input type="text" class="form-control form-control-sm border-start-0 bg-light shadow-none" placeholder="Filter topics..." oninput="filterOutlineTopics(this.value)">
+              <!-- RIGHT: Sticky Topic Navigation Drawer -->
+              <div class="col-12 col-xl-4 col-xxl-3">
+                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-4 bg-white sticky-top"
+                  style="top: 85px; max-height: calc(100vh - 100px); overflow-y: auto;">
+                  <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                    <div>
+                      <h6 class="fw-bold text-dark mb-0">Topic Navigation</h6>
+                      <small class="text-muted" id="outline-summary-stats">40 Topics</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-0.5"
+                      onclick="switchToAllTopicsTab()">
+                      <span>📑 View All</span>
+                    </button>
+                  </div>
+
+                  <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control form-control-sm border-start-0 bg-light shadow-none"
+                      placeholder="Filter topics..." oninput="filterOutlineTopics(this.value)">
+                  </div>
+
+                  <div class="d-flex flex-column gap-2" id="outline-modules-list">
+                    <!-- Dynamically populated -->
+                  </div>
+                </div>
               </div>
 
-              <div class="d-flex flex-column gap-2" id="outline-modules-list">
-                <!-- Dynamically populated -->
-              </div>
             </div>
           </div>
 
+          <!-- =================================================================== -->
+          <!-- TAB 3: COURSERA LEARNING COURSES                                    -->
+          <!-- =================================================================== -->
+          <div class="tab-pane fade" id="tab-coursera-courses-pane" role="tabpanel">
+            <div id="studio-coursera-catalog-root"></div>
+          </div>
+
         </div>
-      </div>
 
-    </div>
-
-  </main>
+      </main>
 
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/candidate-navbar.js?v=1.0"></script>
   <script src="js/auth-guard.js"></script>
   <script src="js/course-learning.js?v=20261030_v3"></script>
+  <script src="js/coursera-courses.js?v=1.0"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const tabBtn = document.getElementById("tab-coursera-courses-btn");
+      let mounted = false;
+      function mountStudioCoursera() {
+        if (!mounted && window.CourseraCatalogWidget) {
+          mounted = true;
+          const params = new URLSearchParams(window.location.search);
+          const track = (params.get("course") || params.get("subject") || "").toLowerCase().trim();
+          window.CourseraCatalogWidget.mount("studio-coursera-catalog-root", {
+            initialTrack: track === "python" ? "python" : track,
+            limit: 12,
+          });
+        }
+      }
+      if (tabBtn) {
+        tabBtn.addEventListener("shown.bs.tab", mountStudioCoursera);
+      }
+      if (window.location.hash === "#tab-coursera-courses-pane" && tabBtn && window.bootstrap) {
+        bootstrap.Tab.getOrCreateInstance(tabBtn).show();
+        mountStudioCoursera();
+      }
+    });
+  </script>
 </body>
+
 </html>

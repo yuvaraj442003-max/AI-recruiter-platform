@@ -427,7 +427,7 @@
               try {
                 const parsedBk = JSON.parse(app.match_breakdown);
                 matchedRole = parsedBk.best_role_title || parsedBk.matched_job_role;
-              } catch (_) {}
+              } catch (_) { }
             }
 
             allCandidateApps.push({
@@ -499,9 +499,9 @@
               </td>
               <td>
                 ${item.codingScore != null
-                  ? `<span class="badge ${item.codingScore >= 60 ? 'bg-info' : 'bg-warning text-dark'} px-3 py-1 rounded-pill fs-6">${item.codingScore}%</span>`
-                  : `<span class="text-muted small">—</span>`
-                }
+              ? `<span class="badge ${item.codingScore >= 60 ? 'bg-info' : 'bg-warning text-dark'} px-3 py-1 rounded-pill fs-6">${item.codingScore}%</span>`
+              : `<span class="text-muted small">—</span>`
+            }
               </td>
               <td>
                 ${recBadge}
@@ -542,8 +542,8 @@
     try {
       const BASE_URL = window.API_BASE_URL || (typeof API_BASE_URL !== "undefined" ? API_BASE_URL : "http://localhost:8000/api/v1");
       const token = (window.Session && window.Session.getAccessToken ? window.Session.getAccessToken() : "") ||
-                    localStorage.getItem("ar_access_token") ||
-                    localStorage.getItem("access_token") || "";
+        localStorage.getItem("ar_access_token") ||
+        localStorage.getItem("access_token") || "";
 
       let resp;
       try {
@@ -605,7 +605,7 @@
         const filtered = dashboardUploadedCandidatesStore.filter(c => {
           const data = c.extracted_data || {};
           const matchedRole = (c.matched_job_role || c.best_suited_role?.best_role_title || data.matched_job_role || "").toLowerCase();
-          
+
           if (selectedRole !== "all" && matchedRole !== selectedRole.toLowerCase()) {
             return false;
           }
@@ -620,7 +620,7 @@
           const education = (data.education || "").toLowerCase();
 
           return name.includes(query) || email.includes(query) || phone.includes(query) ||
-                 matchedRole.includes(query) || skills.includes(query) || location.includes(query) || education.includes(query);
+            matchedRole.includes(query) || skills.includes(query) || location.includes(query) || education.includes(query);
         });
 
         renderDashboardUploadedTableRows(filtered);
@@ -826,9 +826,9 @@
 
     const statusLower = (session?.status || app?.status || "").toLowerCase();
     const recLower = (session?.recommendation || app?.recommendation || "").toLowerCase();
-    const isFailed = statusLower === "failed" || statusLower === "rejected" || 
-                     recLower.includes("fail") || recLower.includes("reject") || recLower.includes("not recommended") ||
-                     (score === 0 && (currentQ > 0 || statusLower === "completed" || statusLower === "failed"));
+    const isFailed = statusLower === "failed" || statusLower === "rejected" ||
+      recLower.includes("fail") || recLower.includes("reject") || recLower.includes("not recommended") ||
+      (score === 0 && (currentQ > 0 || statusLower === "completed" || statusLower === "failed"));
 
     let scoreBoxBg = "#fee2e2";
     let scoreBoxColor = "#b91c1c";
@@ -1092,8 +1092,8 @@
     }
     try {
       await applicationsAPI.updateStatus(appId, newStatus, reason);
-      const emailNotice = (newStatus === "selected" || newStatus === "shortlisted") 
-        ? " An automated email notification has been dispatched to the candidate's registered email." 
+      const emailNotice = (newStatus === "selected" || newStatus === "shortlisted")
+        ? " An automated email notification has been dispatched to the candidate's registered email."
         : "";
       alert(`Candidate application status successfully updated to '${newStatus.toUpperCase()}'!${emailNotice}`);
       const modalEl = document.getElementById("recruiterAssessmentModal") || document.getElementById("applicantDetailModal");
@@ -1360,7 +1360,7 @@
       `;
 
       // 6. Consistency
-      const streakHtml = s.daily_streak > 0 
+      const streakHtml = s.daily_streak > 0
         ? `<div class="fw-bold text-danger small">🔥 ${s.daily_streak}d Streak</div>`
         : `<div class="text-muted small">No streak</div>`;
       const consistencyHtml = `
@@ -1471,14 +1471,14 @@
       const statusBadge = s.performance_status === "Performing Well"
         ? '<span class="badge bg-success text-white px-3 py-1.5 rounded-pill fs-6">Performing Well ✅</span>'
         : s.performance_status === "Moderate Progress"
-        ? '<span class="badge bg-warning text-dark px-3 py-1.5 rounded-pill fs-6">Moderate Progress ⚠️</span>'
-        : '<span class="badge bg-danger text-white px-3 py-1.5 rounded-pill fs-6">Needs Improvement ❌</span>';
+          ? '<span class="badge bg-warning text-dark px-3 py-1.5 rounded-pill fs-6">Moderate Progress ⚠️</span>'
+          : '<span class="badge bg-danger text-white px-3 py-1.5 rounded-pill fs-6">Needs Improvement ❌</span>';
 
       const trendBadge = s.trend === "improving"
         ? '<span class="badge bg-success-subtle text-success border border-success fw-bold px-3 py-1.5 rounded-pill">↗ Score Trajectory Improving</span>'
         : s.trend === "declining"
-        ? '<span class="badge bg-danger-subtle text-danger border border-danger fw-bold px-3 py-1.5 rounded-pill">↘ Score Trajectory Declining</span>'
-        : '<span class="badge bg-primary-subtle text-primary border border-primary fw-bold px-3 py-1.5 rounded-pill">➔ Steady Trajectory</span>';
+          ? '<span class="badge bg-danger-subtle text-danger border border-danger fw-bold px-3 py-1.5 rounded-pill">↘ Score Trajectory Declining</span>'
+          : '<span class="badge bg-primary-subtle text-primary border border-primary fw-bold px-3 py-1.5 rounded-pill">➔ Steady Trajectory</span>';
 
       const readinessScore = s.placement_readiness_score || 50;
 
@@ -1560,11 +1560,11 @@
           const isDone = t.status === "Completed";
           const isInProg = t.status === "In Progress";
           const icon = t.type === "Watch" ? "🎥" : t.type === "Practice" ? "💻" : t.type === "Read" ? "📖" : "📝";
-          const statusBadge = isDone 
+          const statusBadge = isDone
             ? '<span class="badge bg-success-subtle text-success border border-success">✓ Completed Correctly</span>'
             : isInProg
-            ? '<span class="badge bg-warning-subtle text-dark border border-warning">⚡ In Progress</span>'
-            : '<span class="badge bg-light text-secondary border">⏳ Pending</span>';
+              ? '<span class="badge bg-warning-subtle text-dark border border-warning">⚡ In Progress</span>'
+              : '<span class="badge bg-light text-secondary border">⏳ Pending</span>';
 
           return `
             <div class="p-3 rounded-3 mb-2 ${isDone ? 'bg-success-subtle border border-success-subtle' : 'bg-white border'} d-flex justify-content-between align-items-center flex-wrap gap-2">
@@ -1920,7 +1920,7 @@
 
   window.openStudentActivityDetailModal = openStudentActivityDetailModal;
 
-    // Filter Listeners for Student Monitor
+  // Filter Listeners for Student Monitor
   let smSearchTimeout = null;
   const smSearchInput = document.getElementById("sm-filter-search");
   if (smSearchInput) {

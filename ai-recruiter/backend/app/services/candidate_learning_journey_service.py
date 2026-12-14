@@ -1287,18 +1287,63 @@ def get_candidate_learning_journey(db: Session, user_id: Any) -> Dict[str, Any]:
     rec_prog_sum = sum(float(r.get("progress_percent", 0.0)) for r in recommendations)
     recommendations_overall_pct = round(rec_prog_sum / max(1, len(recommendations)), 1)
 
-    # 7. Dynamically calculate daily study plan completion percentage
+    # 7. Automatically monitor and compute daily study plan completion from verified activity
+    completed_topics_count = len(state.get("completed_topics", []))
+    is_started = bool(state.get("is_started"))
+    coding_attempts = 0
+    practice_attempts = 0
+    try:
+        from app.models.student import DailyPracticeAttempt
+        practice_attempts = db.query(DailyPracticeAttempt).filter(DailyPracticeAttempt.user_id == user_uuid).count()
+    except Exception:
+        practice_attempts = 0
+    try:
+        from app.models.coding import CodingSubmission
+        coding_attempts = db.query(CodingSubmission).filter(CodingSubmission.candidate_id == user_uuid).count()
+    except Exception:
+        coding_attempts = 0
+    try:
+        from app.models.weekly_challenge import WeeklyCodingSubmission, WeeklyAptitudeSubmission
+        coding_attempts += db.query(WeeklyCodingSubmission).filter(WeeklyCodingSubmission.user_id == user_uuid).count()
+        practice_attempts += db.query(WeeklyAptitudeSubmission).filter(WeeklyAptitudeSubmission.user_id == user_uuid).count()
+    except Exception:
+        pass
+
     task_prog_sum = 0.0
-    for t in today_plan:
-        if t.get("status") == "Completed":
-            t["progress_percent"] = 100.0
-            task_prog_sum += 100.0
-        elif t.get("status") == "In Progress":
-            t["progress_percent"] = 50.0
-            task_prog_sum += 50.0
+    for idx, t in enumerate(today_plan):
+        title_lower = (t.get("title") or "").lower()
+        if idx == 0 or title_lower.startswith("watch:"):
+            if completed_topics_count >= 1:
+                t["status"] = "Completed"
+                t["progress_percent"] = 100.0
+            elif is_started:
+                t["status"] = "In Progress"
+                t["progress_percent"] = 50.0
+            else:
+                t["status"] = "Pending"
+                t["progress_percent"] = 0.0
+        elif idx == 1 or title_lower.startswith("practice:"):
+            if coding_attempts >= 1 or completed_topics_count >= 2:
+                t["status"] = "Completed"
+                t["progress_percent"] = 100.0
+            elif completed_topics_count >= 1 or is_started:
+                t["status"] = "In Progress"
+                t["progress_percent"] = 50.0
+            else:
+                t["status"] = "Pending"
+                t["progress_percent"] = 0.0
         else:
-            t["progress_percent"] = 0.0
-            task_prog_sum += 0.0
+            if practice_attempts >= 1 or completed_topics_count >= 3:
+                t["status"] = "Completed"
+                t["progress_percent"] = 100.0
+            elif completed_topics_count >= 2 or is_started:
+                t["status"] = "In Progress"
+                t["progress_percent"] = 50.0
+            else:
+                t["status"] = "Pending"
+                t["progress_percent"] = 0.0
+        t["auto_monitored"] = True
+        task_prog_sum += float(t["progress_percent"])
     today_plan_pct = round(task_prog_sum / max(1, len(today_plan)), 1)
 
     # Identify currently active phase & guidance
@@ -1984,50 +2029,12 @@ def advance_candidate_phase(
 
 
 def toggle_daily_task(db: Session, user_id: Any, task_id: str) -> Dict[str, Any]:
-    """Toggles a daily plan task status between Pending -> In Progress -> Completed -> Pending."""
+    """Manual toggling is disabled; Today's Plan is automatically monitored from verified learning activities."""
     user_uuid = uuid.UUID(str(user_id)) if not isinstance(user_id, uuid.UUID) else user_id
-    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_uuid).first()
-    if not pref:
-        get_candidate_learning_journey(db, user_uuid)
-        pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_uuid).first()
-
-    state = json.loads(pref.journey_state_json) if pref.journey_state_json else {}
-    selected_course = state.get("selected_course", "java")
-    track = COURSE_TRACKS.get(selected_course, COURSE_TRACKS["java"])
-    tasks = state.get("today_plan", copy.deepcopy(track["today_plan"]))
-    recent = state.get("recent_progress", copy.deepcopy(DEFAULT_RECENT_PROGRESS))
-
-    target_task = None
-    for t in tasks:
-        if t["id"] == task_id:
-            target_task = t
-            break
-
-    if not target_task:
-        return {"success": False, "message": f"Task '{task_id}' not found."}
-
-    cur_status = target_task.get("status", "Pending")
-    if cur_status == "Completed":
-        target_task["status"] = "Pending"
-        target_task["progress_percent"] = 0.0
-        recent["hours_learned"] = max(0.0, round(float(recent.get("hours_learned", 0.0)) - 0.5, 1))
-    elif cur_status == "In Progress":
-        target_task["status"] = "Completed"
-        target_task["progress_percent"] = 100.0
-        recent["hours_learned"] = round(float(recent.get("hours_learned", 0.0)) + 0.5, 1)
-    else:
-        target_task["status"] = "In Progress"
-        target_task["progress_percent"] = 50.0
-
-    state["today_plan"] = tasks
-    state["recent_progress"] = recent
-    pref.journey_state_json = json.dumps(state)
-    db.commit()
-
     return {
-        "success": True,
-        "message": f"Task '{target_task['title']}' updated to {target_task['status']}",
-        "task": target_task,
+        "success": False,
+        "auto_monitored": True,
+        "message": "Today's Plan is automatically monitored from your completed lessons, coding labs, and quizzes. Manual toggling is disabled.",
         "all_journey": get_candidate_learning_journey(db, user_uuid),
     }
 

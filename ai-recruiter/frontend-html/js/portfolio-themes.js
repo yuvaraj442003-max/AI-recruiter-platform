@@ -18,6 +18,101 @@ const PortfolioThemesEngine = (() => {
 
   const THEMES_METADATA = [
     // ----------------------------------------------------
+    // CATEGORY 0: SIGNATURE PRO SHOWCASES (4 THEMES)
+    // ----------------------------------------------------
+    {
+      id: "spotlight_glass",
+      name: "Aurora Spotlight Bento",
+      category: "signature",
+      categoryName: "Signature Pro",
+      layout: "spotlight_showcase",
+      layoutName: "Aurora Spotlight Bento",
+      layoutBadge: "Signature Pro",
+      icon: "🌠",
+      desc: "Dark-glass spotlight hero with availability radar, KPI bento cards, and interactive project showcase",
+      tags: ["Signature", "Glass", "Bento"],
+      defaultPrimary: "#6366f1",
+      defaultSecondary: "#22d3ee",
+      font: "Space Grotesk",
+      defaultBg: "mesh",
+      defaultCard: "glass",
+      defaultBtn: "glow",
+      defaultDark: true,
+      palettes: [
+        { name: "Aurora Indigo", primary: "#6366f1", secondary: "#22d3ee" },
+        { name: "Emerald Pulse", primary: "#10b981", secondary: "#38bdf8" },
+      ]
+    },
+    {
+      id: "case_study_pro",
+      name: "Product Case-Study Studio",
+      category: "signature",
+      categoryName: "Signature Pro",
+      layout: "case_study_pro",
+      layoutName: "Product Case-Study Studio",
+      layoutBadge: "Case Study",
+      icon: "📐",
+      desc: "Editorial case-study architecture with problem/impact highlights, endorsement cards, and executive clarity",
+      tags: ["Product", "Editorial", "Case Study"],
+      defaultPrimary: "#0f766e",
+      defaultSecondary: "#f59e0b",
+      font: "Plus Jakarta Sans",
+      defaultBg: "clean",
+      defaultCard: "elevated",
+      defaultBtn: "rounded",
+      defaultDark: false,
+      palettes: [
+        { name: "Teal Editorial", primary: "#0f766e", secondary: "#f59e0b" },
+        { name: "Cobalt Studio", primary: "#2563eb", secondary: "#06b6d4" },
+      ]
+    },
+    {
+      id: "devops_command",
+      name: "Command Center IDE",
+      category: "signature",
+      categoryName: "Signature Pro",
+      layout: "developer",
+      layoutName: "Developer Terminal IDE",
+      layoutBadge: "DevOps IDE",
+      icon: "🖥️",
+      desc: "High-contrast engineering workstation with live availability indicator and categorized tech stack matrix",
+      tags: ["Engineering", "Terminal", "Dark"],
+      defaultPrimary: "#10b981",
+      defaultSecondary: "#38bdf8",
+      font: "JetBrains Mono",
+      defaultBg: "grid",
+      defaultCard: "bordered",
+      defaultBtn: "sharp",
+      defaultDark: true,
+      palettes: [
+        { name: "Matrix Emerald", primary: "#10b981", secondary: "#38bdf8" },
+        { name: "Amber Shell", primary: "#f59e0b", secondary: "#22d3ee" },
+      ]
+    },
+    {
+      id: "nordic_executive",
+      name: "Nordic Swiss Executive",
+      category: "signature",
+      categoryName: "Signature Pro",
+      layout: "minimal",
+      layoutName: "Minimalist Swiss Monograph",
+      layoutBadge: "Executive",
+      icon: "🏛️",
+      desc: "High-contrast Swiss monograph with precision typography, scannable KPIs, and endorsements",
+      tags: ["Executive", "Swiss", "Minimal"],
+      defaultPrimary: "#1e293b",
+      defaultSecondary: "#4f46e5",
+      font: "Inter",
+      defaultBg: "clean",
+      defaultCard: "bordered",
+      defaultBtn: "rounded",
+      defaultDark: false,
+      palettes: [
+        { name: "Slate Indigo", primary: "#1e293b", secondary: "#4f46e5" },
+        { name: "Charcoal Bronze", primary: "#18181b", secondary: "#b45309" },
+      ]
+    },
+    // ----------------------------------------------------
     // CATEGORY 1: MODERN & SAAS PRODUCTS (10 THEMES)
     // ----------------------------------------------------
     {
@@ -2288,6 +2383,24 @@ const PortfolioThemesEngine = (() => {
   /**
    * Applies CSS variables & theme classes to the container
    */
+  function hexToRgbString(hex, fallback = "79, 70, 229") {
+    if (!hex || typeof hex !== "string") return fallback;
+    const clean = hex.trim().replace(/^#/, "");
+    if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+      const r = parseInt(clean[0] + clean[0], 16);
+      const g = parseInt(clean[1] + clean[1], 16);
+      const b = parseInt(clean[2] + clean[2], 16);
+      return `${r}, ${g}, ${b}`;
+    }
+    if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `${r}, ${g}, ${b}`;
+    }
+    return fallback;
+  }
+
   function applyThemeStyles(container, data) {
     const themeId = (data.theme_id || "modern").toLowerCase();
     const meta = THEMES_METADATA.find(t => t.id === themeId) || THEMES_METADATA[0];
@@ -2317,9 +2430,14 @@ const PortfolioThemesEngine = (() => {
     container.setAttribute("data-btn-style", btnStyle);
     container.setAttribute("data-theme-mode", isDark ? "dark" : "light");
     container.setAttribute("data-bs-theme", isDark ? "dark" : "light");
+    const soc = safeParseJSON(data.social_links, {});
+    container.setAttribute("data-hero-align", soc.hero_alignment || "left");
+    container.setAttribute("data-motion-style", soc.motion_style || "smooth");
 
     container.style.setProperty("--theme-primary", primary);
     container.style.setProperty("--theme-secondary", secondary);
+    container.style.setProperty("--theme-primary-rgb", hexToRgbString(primary, "79, 70, 229"));
+    container.style.setProperty("--theme-secondary-rgb", hexToRgbString(secondary, "6, 182, 212"));
     container.style.setProperty("--theme-font", `'${font}', system-ui, sans-serif`);
 
     if (bgImgUrl) {
@@ -3343,7 +3461,7 @@ const PortfolioThemesEngine = (() => {
                     <span class="radar-ping-wave"></span>
                     <span class="radar-ping-dot"></span>
                   </span>
-                  <span>Available for High-Impact Roles</span>
+                  <span>${escapeHtml(getAvailabilityLabel(data))}</span>
                   ${loc ? `<span>•</span><span>📍 ${loc}</span>` : ""}
                 </div>
               </div>
@@ -3660,6 +3778,346 @@ const PortfolioThemesEngine = (() => {
     return html;
   }
 
+  function getAvailabilityLabel(data) {
+    const soc = safeParseJSON(data?.social_links, {});
+    const status = (soc.availability_status || "Open to High-Impact Roles").trim();
+    const mode = (soc.work_mode || "").trim();
+    return mode ? `${status} • ${mode}` : status;
+  }
+
+  function renderAvailabilityBadge(data) {
+    return `
+      <span class="pf-availability-pill">
+        <span class="pf-availability-dot"></span>
+        <span>${escapeHtml(getAvailabilityLabel(data))}</span>
+      </span>
+    `;
+  }
+
+  function renderSpotlightShowcaseLayout(data, activeSections) {
+    const name = escapeHtml(data.candidate_name || "");
+    const headline = escapeHtml(data.professional_headline || "");
+    const soc = safeParseJSON(data.social_links, {});
+    const loc = escapeHtml(soc.location || "");
+    const about = escapeHtml(data.about || "");
+    const projects = data.projects || [];
+    const experience = data.experience || [];
+    const education = data.education || [];
+    const certs = data.certifications || [];
+
+    const navLinks = activeSections.filter(s => s !== "home" && s !== "contact").map(s => {
+      const t = s.charAt(0).toUpperCase() + s.slice(1);
+      return `<a href="#section-${s}" class="text-decoration-none px-3 py-1 rounded-pill small fw-semibold" style="color: var(--theme-text);">${t}</a>`;
+    }).join("");
+
+    let bodySections = "";
+    activeSections.forEach(sec => {
+      if (sec === "home") return;
+      if (sec === "about" && about) {
+        bodySections += `
+          <section id="section-about" class="py-4">
+            <div class="container">
+              <div class="pf-case-study-card">
+                <span class="badge mb-2" style="background: var(--theme-badge-bg); color: var(--theme-badge-color);">Executive Summary</span>
+                <p class="lead mb-0" style="color: var(--theme-text); line-height: 1.75; font-size: 1.05rem;">${about}</p>
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "metrics") {
+        bodySections += renderMetricsStrip(data, "modern");
+      } else if (sec === "skills") {
+        bodySections += `
+          <section id="section-skills" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Technical Stack &amp; Capabilities</h2>
+              ${renderSkillsBadges(data.skills, "modern")}
+            </div>
+          </section>`;
+      } else if (sec === "services") {
+        bodySections += renderServicesSection(data, "modern");
+      } else if (sec === "experience" && experience.length) {
+        bodySections += `
+          <section id="section-experience" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Experience &amp; Leadership</h2>
+              <div class="row g-3">
+                ${experience.map(exp => `
+                  <div class="col-md-6">
+                    <div class="pf-case-study-card h-100">
+                      <div class="d-flex justify-content-between align-items-start mb-1">
+                        <h5 class="fw-bold mb-0" style="color: var(--theme-text);">${escapeHtml(exp.title || "")}</h5>
+                        <span class="badge bg-secondary-subtle text-secondary small">${escapeHtml(exp.start_date || "")}${exp.end_date ? ` – ${escapeHtml(exp.end_date)}` : (exp.is_current ? " – Present" : "")}</span>
+                      </div>
+                      <div class="small fw-semibold mb-2" style="color: var(--theme-primary);">${escapeHtml(exp.company || "")}${exp.location ? ` · ${escapeHtml(exp.location)}` : ""}</div>
+                      ${exp.description ? `<p class="small mb-2" style="color: var(--theme-text-muted);">${escapeHtml(exp.description)}</p>` : ""}
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "projects" && projects.length) {
+        bodySections += `
+          <section id="section-projects" class="py-4">
+            <div class="container">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h2 class="h3 fw-bold mb-0" style="color: var(--theme-text);">Featured Projects</h2>
+              </div>
+              ${renderProjectFilterToolbar(projects)}
+              <div class="row g-4">
+                ${projects.map((p, idx) => `<div class="col-md-6">${renderEnhancedProjectCard(p, idx, "modern", data)}</div>`).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "testimonials") {
+        bodySections += renderTestimonialsSection(data, "modern");
+      } else if (sec === "education" && education.length) {
+        bodySections += `
+          <section id="section-education" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Education</h2>
+              <div class="row g-3">
+                ${education.map(ed => `
+                  <div class="col-md-6">
+                    <div class="pf-case-study-card h-100">
+                      <h5 class="fw-bold mb-1" style="color: var(--theme-text);">${escapeHtml(ed.degree || "")}</h5>
+                      <div class="small fw-semibold" style="color: var(--theme-primary);">${escapeHtml(ed.institution || "")}</div>
+                      <div class="small mt-1" style="color: var(--theme-text-muted);">${escapeHtml(ed.end_year || ed.start_year || "")}${ed.grade ? ` · ${escapeHtml(ed.grade)}` : ""}</div>
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "certifications" && certs.length) {
+        bodySections += `
+          <section id="section-certifications" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Certifications</h2>
+              <div class="d-flex flex-wrap gap-2">
+                ${certs.map(c => `<span class="badge px-3 py-2 rounded-pill" style="background: var(--theme-badge-bg); color: var(--theme-badge-color); border: 1px solid rgba(var(--theme-primary-rgb),0.25);">${escapeHtml(c.name || "")}${c.organization ? ` · ${escapeHtml(c.organization)}` : ""}</span>`).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "achievements") {
+        bodySections += renderAchievementsSection(data, "modern");
+      } else if (sec === "contact") {
+        bodySections += renderUniversalContact(data, "modern");
+      }
+    });
+
+    return `
+      <header class="sticky-top py-3 mb-3" style="z-index: 1000;">
+        <div class="container d-flex justify-content-between align-items-center">
+          <div class="bento-nav-dock d-flex align-items-center gap-2">
+            <span class="fw-bold" style="color: var(--theme-text);">${name}</span>
+          </div>
+          <nav class="d-none d-md-flex align-items-center gap-1 bento-nav-dock">
+            ${navLinks}
+            <a href="#section-contact" class="theme-btn-primary ms-2 py-1 px-3 small">Hire / Contact</a>
+          </nav>
+        </div>
+      </header>
+      <section id="section-home" class="py-3 mb-2">
+        <div class="container">
+          <div class="pf-spotlight-hero">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8">
+                <div class="hero-meta-badge-wrap d-flex flex-wrap align-items-center gap-2 mb-3">
+                  ${renderAvailabilityBadge(data)}
+                  ${loc ? `<span class="badge rounded-pill px-3 py-2" style="background: var(--theme-subcard-bg); color: var(--theme-text-muted); border: 1px solid rgba(var(--theme-primary-rgb),0.2);">📍 ${loc}</span>` : ""}
+                </div>
+                <h1 class="display-4 fw-extrabold mb-2 pf-gradient-name">${name}</h1>
+                <p class="lead fw-semibold mb-4" style="color: var(--theme-primary);">${headline}</p>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <a href="#section-projects" class="theme-btn-primary px-4 py-2 fw-bold text-decoration-none">Explore Work</a>
+                  <a href="#section-contact" class="theme-btn-outline px-4 py-2 fw-semibold text-decoration-none">Get in Touch</a>
+                  ${soc.email ? `<button type="button" class="pf-action-pill pf-copy-email-btn" data-email="${escapeHtml(soc.email)}">📋 Copy Email</button>` : ""}
+                  <button type="button" class="pf-action-pill pf-print-cv-btn">🖨️ Save PDF</button>
+                </div>
+              </div>
+              <div class="col-lg-4 text-center">
+                ${renderCandidateAvatar(data, 175, "mx-auto shadow-lg")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      ${bodySections}
+      ${renderUniversalFooter(data)}
+    `;
+  }
+
+  function renderCaseStudyProLayout(data, activeSections) {
+    const name = escapeHtml(data.candidate_name || "");
+    const headline = escapeHtml(data.professional_headline || "");
+    const soc = safeParseJSON(data.social_links, {});
+    const loc = escapeHtml(soc.location || "");
+    const about = escapeHtml(data.about || "");
+    const projects = data.projects || [];
+    const experience = data.experience || [];
+    const education = data.education || [];
+    const certs = data.certifications || [];
+
+    const navLinks = activeSections.filter(s => s !== "home" && s !== "contact").map(s => {
+      const t = s.charAt(0).toUpperCase() + s.slice(1);
+      return `<a href="#section-${s}" class="text-decoration-none px-3 py-1 rounded-pill small fw-semibold" style="color: var(--theme-text);">${t}</a>`;
+    }).join("");
+
+    let bodySections = "";
+    activeSections.forEach(sec => {
+      if (sec === "home") return;
+      if (sec === "about" && about) {
+        bodySections += `
+          <section id="section-about" class="py-4">
+            <div class="container">
+              <div class="pf-case-study-card">
+                <div class="row align-items-center g-3">
+                  <div class="col-md-3">
+                    <span class="pf-case-index">01 · OVERVIEW</span>
+                    <h3 class="h5 fw-bold mt-2 mb-0" style="color: var(--theme-text);">Executive Brief</h3>
+                  </div>
+                  <div class="col-md-9">
+                    <p class="mb-0" style="color: var(--theme-text); line-height: 1.8; font-size: 1.02rem;">${about}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "metrics") {
+        bodySections += renderMetricsStrip(data, "modern");
+      } else if (sec === "projects" && projects.length) {
+        bodySections += `
+          <section id="section-projects" class="py-4">
+            <div class="container">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                  <span class="pf-case-index">CASE STUDIES</span>
+                  <h2 class="h3 fw-bold mt-2 mb-0" style="color: var(--theme-text);">Selected Impact &amp; Builds</h2>
+                </div>
+              </div>
+              ${renderProjectFilterToolbar(projects)}
+              <div class="d-flex flex-column gap-3">
+                ${projects.map((p, idx) => `
+                  <div class="pf-case-study-card">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                      <span class="pf-case-index">CASE ${String(idx + 1).padStart(2, "0")}</span>
+                      <div class="d-flex flex-wrap gap-1">
+                        ${(p.technologies || []).slice(0, 5).map(t => `<span class="badge rounded-pill" style="background: var(--theme-badge-bg); color: var(--theme-badge-color);">${escapeHtml(t)}</span>`).join("")}
+                      </div>
+                    </div>
+                    ${renderEnhancedProjectCard(p, idx, "modern", data)}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "experience" && experience.length) {
+        bodySections += `
+          <section id="section-experience" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Career Timeline</h2>
+              <div class="d-flex flex-column gap-3">
+                ${experience.map(exp => `
+                  <div class="pf-timeline-rail">
+                    <div class="pf-case-study-card">
+                      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                        <h5 class="fw-bold mb-0" style="color: var(--theme-text);">${escapeHtml(exp.title || "")}</h5>
+                        <span class="badge bg-secondary-subtle text-secondary">${escapeHtml(exp.start_date || "")}${exp.end_date ? ` – ${escapeHtml(exp.end_date)}` : (exp.is_current ? " – Present" : "")}</span>
+                      </div>
+                      <div class="small fw-semibold mb-2" style="color: var(--theme-primary);">${escapeHtml(exp.company || "")}${exp.location ? ` · ${escapeHtml(exp.location)}` : ""}</div>
+                      ${exp.description ? `<p class="small mb-0" style="color: var(--theme-text-muted); line-height: 1.65;">${escapeHtml(exp.description)}</p>` : ""}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "skills") {
+        bodySections += `
+          <section id="section-skills" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Core Competencies</h2>
+              ${renderSkillsBadges(data.skills, "modern")}
+            </div>
+          </section>`;
+      } else if (sec === "services") {
+        bodySections += renderServicesSection(data, "modern");
+      } else if (sec === "testimonials") {
+        bodySections += renderTestimonialsSection(data, "modern");
+      } else if (sec === "education" && education.length) {
+        bodySections += `
+          <section id="section-education" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Education</h2>
+              <div class="row g-3">
+                ${education.map(ed => `
+                  <div class="col-md-6">
+                    <div class="pf-case-study-card h-100">
+                      <h5 class="fw-bold mb-1" style="color: var(--theme-text);">${escapeHtml(ed.degree || "")}</h5>
+                      <div class="small fw-semibold" style="color: var(--theme-primary);">${escapeHtml(ed.institution || "")}</div>
+                      <div class="small mt-1" style="color: var(--theme-text-muted);">${escapeHtml(ed.end_year || ed.start_year || "")}${ed.grade ? ` · ${escapeHtml(ed.grade)}` : ""}</div>
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "certifications" && certs.length) {
+        bodySections += `
+          <section id="section-certifications" class="py-4">
+            <div class="container">
+              <h2 class="h3 fw-bold mb-3" style="color: var(--theme-text);">Certifications</h2>
+              <div class="d-flex flex-wrap gap-2">
+                ${certs.map(c => `<span class="badge px-3 py-2 rounded-pill" style="background: var(--theme-badge-bg); color: var(--theme-badge-color);">${escapeHtml(c.name || "")}${c.organization ? ` · ${escapeHtml(c.organization)}` : ""}</span>`).join("")}
+              </div>
+            </div>
+          </section>`;
+      } else if (sec === "achievements") {
+        bodySections += renderAchievementsSection(data, "modern");
+      } else if (sec === "contact") {
+        bodySections += renderUniversalContact(data, "modern");
+      }
+    });
+
+    return `
+      <header class="sticky-top py-3 mb-3" style="z-index: 1000;">
+        <div class="container d-flex justify-content-between align-items-center">
+          <div class="bento-nav-dock d-flex align-items-center gap-2">
+            <span class="fw-bold" style="color: var(--theme-text);">${name}</span>
+          </div>
+          <nav class="d-none d-md-flex align-items-center gap-1 bento-nav-dock">
+            ${navLinks}
+            <a href="#section-contact" class="theme-btn-primary ms-2 py-1 px-3 small">Contact</a>
+          </nav>
+        </div>
+      </header>
+      <section id="section-home" class="py-4">
+        <div class="container">
+          <div class="pf-case-study-card p-4 p-md-5">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8">
+                <div class="hero-meta-badge-wrap d-flex flex-wrap align-items-center gap-2 mb-3">
+                  ${renderAvailabilityBadge(data)}
+                  ${loc ? `<span class="badge rounded-pill px-3 py-2" style="background: var(--theme-subcard-bg); color: var(--theme-text-muted); border: 1px solid rgba(var(--theme-primary-rgb),0.2);">📍 ${loc}</span>` : ""}
+                </div>
+                <h1 class="display-4 fw-extrabold mb-2 pf-gradient-name">${name}</h1>
+                <p class="lead fw-semibold mb-4" style="color: var(--theme-primary);">${headline}</p>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <a href="#section-projects" class="theme-btn-primary px-4 py-2 fw-bold text-decoration-none">View Case Studies</a>
+                  ${soc.email ? `<button type="button" class="pf-action-pill pf-copy-email-btn" data-email="${escapeHtml(soc.email)}">📋 Copy Email</button>` : ""}
+                  <button type="button" class="pf-action-pill pf-print-cv-btn">🖨️ Save PDF</button>
+                </div>
+              </div>
+              <div class="col-lg-4 text-center">
+                ${renderCandidateAvatar(data, 165, "mx-auto shadow")}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      ${bodySections}
+      ${renderUniversalFooter(data)}
+    `;
+  }
+
   /**
    * 1. MODERN BENTO GRID LAYOUT
    */
@@ -3713,7 +4171,7 @@ const PortfolioThemesEngine = (() => {
                     <span class="radar-ping-wave"></span>
                     <span class="radar-ping-dot"></span>
                   </span>
-                  <span>Available for High-Impact Roles</span>
+                  <span>${escapeHtml(getAvailabilityLabel(data))}</span>
                   ${domainConfig?.domain ? `<span>•</span><span class="hero-domain-pill">${escapeHtml(domainConfig.domain)}</span>` : ""}
                   ${loc ? `<span>•</span><span>📍 ${loc}</span>` : ""}
                 </div>
@@ -3766,7 +4224,7 @@ const PortfolioThemesEngine = (() => {
                 </div>
 
                 <!-- Telemetry Quick Counters -->
-                <div class="p-2.5 rounded-3 mb-3 text-start" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div class="p-2.5 rounded-3 mb-3 text-start" style="background: var(--theme-subcard-bg); border: 1px solid var(--theme-card-border);">
                   <div class="d-flex justify-content-between align-items-center small py-1 border-bottom border-secondary border-opacity-25">
                     <span class="text-muted">Repositories</span>
                     <strong style="color: var(--theme-primary);">${projects.length} Showcased</strong>
@@ -3940,7 +4398,7 @@ const PortfolioThemesEngine = (() => {
                       <span class="badge border border-primary border-opacity-30 text-primary small font-monospace px-2 py-0.5">Verified</span>
                     </div>
                     ${education.length > 0 ? education.map(e => `
-                      <div class="portfolio-subcard p-3 rounded-3 mb-2" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
+                      <div class="portfolio-subcard p-3 rounded-3 mb-2" style="background: var(--theme-subcard-bg); border: 1px solid var(--theme-card-border);">
                         <div class="d-flex justify-content-between align-items-start">
                           <div class="fw-bold" style="color: var(--theme-text); font-size: 1rem;">${escapeHtml(e.degree || "")}</div>
                           ${(e.end_year || e.start_year || e.year) ? `<span class="badge rounded-pill bg-primary-subtle text-primary small">${escapeHtml(e.end_year || e.start_year || e.year)}</span>` : ""}
@@ -3966,7 +4424,7 @@ const PortfolioThemesEngine = (() => {
                       <span class="badge border border-success border-opacity-30 text-success small font-monospace px-2 py-0.5">Accredited</span>
                     </div>
                     ${certs.length > 0 ? certs.map(c => `
-                      <div class="portfolio-subcard p-3 rounded-3 mb-2 d-flex align-items-center gap-3" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
+                      <div class="portfolio-subcard p-3 rounded-3 mb-2 d-flex align-items-center gap-3" style="background: var(--theme-subcard-bg); border: 1px solid var(--theme-card-border);">
                         <span class="fs-4">📜</span>
                         <div>
                           <div class="fw-bold small" style="color: var(--theme-text); font-size: 0.95rem;">${escapeHtml(c.name || c)}</div>
@@ -6671,7 +7129,36 @@ const PortfolioThemesEngine = (() => {
   }
 
   function renderTestimonialsSection(data, layoutStyle = "modern") {
-    return renderAchievementsSection(data, layoutStyle);
+    const soc = safeParseJSON(data?.social_links, {});
+    const testimonials = Array.isArray(soc.testimonials) ? soc.testimonials.filter(t => t && (t.quote || t.name)) : [];
+    if (!testimonials.length) return "";
+
+    return `
+      <section id="section-testimonials" class="py-4">
+        <div class="container">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h3 fw-bold mb-0" style="color: var(--theme-text);">Endorsements &amp; Testimonials</h2>
+            <span class="badge rounded-pill px-3 py-1" style="background: var(--theme-badge-bg); color: var(--theme-badge-color);">${testimonials.length} Verified</span>
+          </div>
+          <div class="row g-3">
+            ${testimonials.map(t => `
+              <div class="col-md-6">
+                <div class="pf-testimonial-card">
+                  <div>
+                    <div class="pf-testimonial-quote-mark mb-1">&ldquo;</div>
+                    <p class="mb-3" style="color: var(--theme-text); line-height: 1.65; font-size: 0.96rem;">${escapeHtml(t.quote || "")}</p>
+                  </div>
+                  <div class="pt-2 border-top" style="border-color: rgba(var(--theme-primary-rgb),0.15) !important;">
+                    <div class="fw-bold small" style="color: var(--theme-text);">${escapeHtml(t.name || "Colleague")}</div>
+                    <div class="small" style="color: var(--theme-text-muted);">${escapeHtml(t.role || "")}${t.company ? ` @ ${escapeHtml(t.company)}` : ""}</div>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+    `;
   }
 
   function renderUniversalContact(data, layoutStyle = "modern") {
@@ -6830,6 +7317,21 @@ const PortfolioThemesEngine = (() => {
         window.print();
       });
     }
+    container.querySelectorAll(".pf-print-cv-btn").forEach(btn => {
+      btn.addEventListener("click", () => window.print());
+    });
+    container.querySelectorAll(".pf-copy-email-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const em = btn.getAttribute("data-email");
+        if (em && navigator.clipboard) {
+          navigator.clipboard.writeText(em).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = "✓ Email Copied!";
+            setTimeout(() => { btn.textContent = orig; }, 1800);
+          }).catch(() => {});
+        }
+      });
+    });
 
     // 4. Project Technology Filter Chips
     container.querySelectorAll(".project-filter-chip").forEach(chip => {
@@ -7227,14 +7729,17 @@ const PortfolioThemesEngine = (() => {
     // Apply tokens and styling variables to root
     applyThemeStyles(targetElement, portfolioData);
 
-    const orderRaw = safeParseJSON(portfolioData.section_order, [
-      "home", "about", "skills", "experience", "projects", "education",
-      "certifications", "achievements", "contact"
-    ]);
-    const order = Array.isArray(orderRaw) ? orderRaw : [
-      "home", "about", "skills", "experience", "projects", "education",
-      "certifications", "achievements", "contact"
+    const defaultOrder = [
+      "home", "about", "metrics", "skills", "experience", "projects",
+      "services", "testimonials", "education", "certifications", "achievements", "contact"
     ];
+    const orderRaw = safeParseJSON(portfolioData.section_order, defaultOrder);
+    const order = Array.isArray(orderRaw) ? orderRaw : defaultOrder;
+    if (!order.includes("testimonials")) {
+      const idx = order.indexOf("education");
+      if (idx >= 0) order.splice(idx, 0, "testimonials");
+      else order.push("testimonials");
+    }
     const visibility = safeParseJSON(portfolioData.section_visibility, {});
 
     portfolioData.skills = safeParseJSON(portfolioData.skills, {});
@@ -7292,6 +7797,9 @@ const PortfolioThemesEngine = (() => {
       "cockpit": "dashboard",
       "split_screen": "split_screen",
       "split": "split_screen",
+      "spotlight_showcase": "spotlight_showcase",
+      "spotlight_glass": "spotlight_showcase",
+      "case_study_pro": "case_study_pro",
       "nova": "nova",
       "editorial": "nova",
       "agency": "nova"
@@ -7306,6 +7814,10 @@ const PortfolioThemesEngine = (() => {
       layoutHtml = renderCustomHtmlLayout(portfolioData, activeSections);
     } else if (resolvedLayout === "handcrafted") {
       layoutHtml = renderHandcraftedStudioLayout(portfolioData, activeSections);
+    } else if (resolvedLayout === "spotlight_showcase") {
+      layoutHtml = renderSpotlightShowcaseLayout(portfolioData, activeSections);
+    } else if (resolvedLayout === "case_study_pro") {
+      layoutHtml = renderCaseStudyProLayout(portfolioData, activeSections);
     } else if (resolvedLayout === "developer") {
       layoutHtml = renderDeveloperIdeLayout(portfolioData, activeSections);
     } else if (resolvedLayout === "modern") {

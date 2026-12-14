@@ -280,7 +280,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       projectCards.forEach((card, idx) => {
         card.style.cursor = "pointer";
         card.setAttribute("title", "Click to explore project architecture & details");
-        
+
         card.addEventListener("click", (e) => {
           // Do not hijack direct outgoing links if clicked directly
           if (e.target.tagName === "A" && e.target.getAttribute("href") && !e.target.getAttribute("href").startsWith("#")) {

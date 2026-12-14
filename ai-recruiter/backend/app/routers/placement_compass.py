@@ -6,7 +6,9 @@ and multi-offer career planning.
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
+from app.core.database import get_db
 from app.core.deps import get_optional_user
 from app.models.user import User
 from app.schemas.common import APIResponse
@@ -109,8 +111,6 @@ def download_placement_drive_ics(drive_id: str):
     drives = placement_compass_service.get_placement_drives()
     drive = next((d for d in drives if d["id"] == drive_id or d["id"].lower() == drive_id.lower() or drive_id.lower() in d["id"].lower()), None)
     if not drive:
-        drive = drives[0] if drives else None
-    if not drive:
         raise HTTPException(status_code=404, detail="Placement drive event not found")
 
     dt_str = drive["event_date"].replace("-", "")
@@ -142,10 +142,13 @@ def download_placement_drive_ics(drive_id: str):
 
 
 @router.get("/mock-tests", response_model=APIResponse[MockTrajectoryResponse])
-def get_mock_test_trajectory(current_user: Optional[User] = Depends(get_optional_user)):
+def get_mock_test_trajectory(
+    current_user: Optional[User] = Depends(get_optional_user),
+    db: Session = Depends(get_db),
+):
     """Returns candidate's mock test score progression and cleared company benchmarks."""
     candidate_id = str(current_user.id) if (current_user and hasattr(current_user, "id")) else "default_candidate"
-    trajectory = placement_compass_service.get_candidate_mock_trajectory(candidate_id)
+    trajectory = placement_compass_service.get_candidate_mock_trajectory(candidate_id, db=db)
     return APIResponse(
         success=True,
         message="Mock trajectory history loaded",
@@ -157,10 +160,11 @@ def get_mock_test_trajectory(current_user: Optional[User] = Depends(get_optional
 def log_mock_test_score(
     entry: MockTestEntry,
     current_user: Optional[User] = Depends(get_optional_user),
+    db: Session = Depends(get_db),
 ):
     """Logs a new mock test score and recalculates readiness benchmarks."""
     candidate_id = str(current_user.id) if (current_user and hasattr(current_user, "id")) else "default_candidate"
-    updated = placement_compass_service.add_candidate_mock_test(candidate_id, entry.model_dump())
+    updated = placement_compass_service.add_candidate_mock_test(candidate_id, entry.model_dump(), db=db)
     return APIResponse(
         success=True,
         message="Mock test attempt recorded successfully",
@@ -169,10 +173,13 @@ def log_mock_test_score(
 
 
 @router.get("/documents", response_model=APIResponse[DocumentChecklistResponse])
-def get_document_checklist(current_user: Optional[User] = Depends(get_optional_user)):
+def get_document_checklist(
+    current_user: Optional[User] = Depends(get_optional_user),
+    db: Session = Depends(get_db),
+):
     """Returns candidate pre-placement and BGV document readiness checklist."""
     candidate_id = str(current_user.id) if (current_user and hasattr(current_user, "id")) else "default_candidate"
-    res = placement_compass_service.get_candidate_document_checklist(candidate_id)
+    res = placement_compass_service.get_candidate_document_checklist(candidate_id, db=db)
     return APIResponse(
         success=True,
         message="Document readiness checklist loaded",
@@ -184,10 +191,11 @@ def get_document_checklist(current_user: Optional[User] = Depends(get_optional_u
 def toggle_document_status(
     req: DocumentToggleRequest,
     current_user: Optional[User] = Depends(get_optional_user),
+    db: Session = Depends(get_db),
 ):
     """Toggles status of a document item in the candidate's pre-placement vault."""
     candidate_id = str(current_user.id) if (current_user and hasattr(current_user, "id")) else "default_candidate"
-    res = placement_compass_service.toggle_candidate_document_status(candidate_id, req.doc_id, req.is_ready)
+    res = placement_compass_service.toggle_candidate_document_status(candidate_id, req.doc_id, req.is_ready, db=db)
     return APIResponse(
         success=True,
         message="Document status updated",
@@ -199,6 +207,8 @@ def toggle_document_status(
 def get_dual_source_reviews(company_id: str):
     """Returns segregated Reddit/Blind vs Glassdoor/AmbitionBox feedback for a company."""
     insights = placement_compass_service.get_company_review_insights(company_id)
+    if not insights:
+        raise HTTPException(status_code=404, detail="Company review insights not found")
     return APIResponse(
         success=True,
         message="Company review insights loaded",

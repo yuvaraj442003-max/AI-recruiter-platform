@@ -21,7 +21,7 @@ document.addEventListener("ar:auth-ready", (event) => {
 
 function handleLogout() {
   authAPI.logout();
-  window.location.href = "login.html";
+  window.location.href = "index.html";
 }
 
 document.getElementById("logout-btn")?.addEventListener("click", handleLogout);

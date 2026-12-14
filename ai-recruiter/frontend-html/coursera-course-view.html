@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coursera Course Workspace — Recruiter Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=7.0" />
+  <style>
+    .coursera-lesson-item {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .coursera-lesson-item:hover {
+      border-color: #0d9488;
+      background: #f0fdfa;
+    }
+    .coursera-lesson-item.active {
+      border-color: #0d9488;
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      color: #ffffff;
+    }
+    .coursera-lesson-item.active .text-muted {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+    .coursera-lesson-item.completed:not(.active) {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="d-flex">
+    <!-- Sidebar (converted to sticky top navbar by candidate-navbar.js when logged in) -->
+    <nav class="d-none d-md-flex flex-column bg-white border-end vh-100 sticky-top p-3 candidate-sidebar" style="width: 270px; min-width: 270px;">
+      <a href="candidate-portal.html" class="navbar-brand text-decoration-none d-flex align-items-center gap-2 mb-4 px-2">
+        <span class="fs-4">👨‍💻</span>
+        <span class="fw-bold text-dark fs-5">Candidate Portal</span>
+      </a>
+      <ul class="nav nav-pills flex-column gap-2">
+        <li class="nav-item"><a href="candidate-portal.html" class="nav-link text-dark fw-medium">🏠 Portal Home</a></li>
+        <li class="nav-item"><a href="candidate-dashboard.html" class="nav-link text-dark fw-medium">📊 Dashboard</a></li>
+        <li class="nav-item"><a href="coursera-courses.html" class="nav-link active fw-medium">🌐 Coursera Courses</a></li>
+        <li class="nav-item"><a href="course-learning.html" class="nav-link text-dark fw-medium">📚 Course Learning Studio</a></li>
+        <li class="nav-item"><a href="study-materials.html" class="nav-link text-dark fw-medium">🎓 Campus Hub &amp; Textbooks</a></li>
+      </ul>
+      <div class="mt-auto pt-3 border-top">
+        <button id="logout-btn" class="btn btn-outline-secondary w-100 fw-semibold">Log out</button>
+      </div>
+    </nav>
+
+    <main class="flex-grow-1" style="min-width: 0; min-height: 100vh; background: #f8fafc;">
+      <header class="border-bottom p-3 d-flex justify-content-between align-items-center sticky-top glass-nav" style="z-index: 10;">
+        <div class="d-flex align-items-center gap-2">
+          <a href="coursera-courses.html" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold">&larr; All Coursera Courses</a>
+          <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 rounded-pill d-none d-sm-inline-block">In-Platform Study Workspace</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="small fw-semibold text-muted" id="course-progress-label">0% Completed</span>
+          <div class="progress" style="width: 110px; height: 8px;">
+            <div class="progress-bar bg-success" id="course-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container-fluid p-4" style="max-width: 1360px;">
+        <div id="course-view-loading" class="text-center py-5">
+          <div class="spinner-border text-primary mb-2" role="status"></div>
+          <div class="text-muted">Loading Coursera course inside your workspace...</div>
+        </div>
+
+        <div id="course-view-error" class="alert alert-warning rounded-4 d-none"></div>
+
+        <div id="course-view-content" class="d-none">
+          <!-- Hero Card -->
+          <div class="card border-0 shadow-sm overflow-hidden mb-4" style="border-radius: 20px; background: linear-gradient(135deg, #062126 0%, #0d9488 55%, #0284c7 100%); color: #fff;">
+            <div class="row g-0 align-items-center">
+              <div class="col-lg-8 p-4 p-md-5">
+                <div class="d-flex flex-wrap gap-2 mb-3" id="cv-badges"></div>
+                <h2 class="fw-bold mb-2 text-white" id="cv-title">Course Title</h2>
+                <p class="text-light opacity-90 mb-4" id="cv-short-desc" style="max-width: 720px; line-height: 1.65;"></p>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <button type="button" id="cv-enroll-btn" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2 shadow-sm">
+                    🎓 Enroll &amp; Start Learning
+                  </button>
+                  <a id="cv-practice-track-link" href="course-learning.html" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">
+                    💻 Practice Track in Studio &rarr;
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-4 d-none d-lg-block h-100">
+                <img id="cv-hero-img" src="" alt="" class="w-100 h-100" style="min-height: 260px; max-height: 320px; object-fit: cover; display: none;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Module & Lesson Player -->
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="alert alert-info rounded-4 mb-0" role="note">
+                <strong>Learning workspace:</strong> This page provides an AI Recruiter study guide based on the Coursera catalog description, with progress tracking. Coursera videos, graded assignments, and certificate activity are not included in the public catalog feed.
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card border-0 shadow-sm p-3.5" style="border-radius: 18px;">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                  <h5 class="fw-bold mb-0">📚 Course Syllabus</h5>
+                  <span class="badge bg-light text-dark border rounded-pill" id="cv-lesson-count">0 Lessons</span>
+                </div>
+                <div id="cv-modules-list" class="d-flex flex-column gap-3"></div>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 18px;">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-3 mb-3 border-bottom">
+                  <div>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill mb-1" id="cv-active-module-badge">Module 1</span>
+                    <h4 class="fw-bold text-dark mb-0" id="cv-active-lesson-title">Select a lesson</h4>
+                  </div>
+                  <span class="badge bg-light text-secondary border rounded-pill px-3 py-1" id="cv-active-lesson-duration">⏱️ 20 min</span>
+                </div>
+
+                <div class="mb-4">
+                  <h6 class="fw-bold text-dark mb-2">Study Guide &amp; Notes</h6>
+                  <p class="text-secondary mb-0" id="cv-active-lesson-content" style="line-height: 1.75; white-space: pre-line;"></p>
+                </div>
+
+                <div class="p-3.5 rounded-4 bg-light border mb-4">
+                  <h6 class="fw-bold text-dark mb-2">🎯 Key Learning Outcomes</h6>
+                  <ul class="mb-0 text-secondary small" id="cv-active-lesson-takeaways" style="line-height: 1.7;"></ul>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-3 border-top">
+                  <button type="button" id="cv-prev-lesson-btn" class="btn btn-outline-secondary rounded-pill px-3 fw-semibold">&larr; Previous Lesson</button>
+                  <button type="button" id="cv-complete-lesson-btn" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">✓ Mark Complete &amp; Next &rarr;</button>
+                </div>
+              </div>
+
+              <div class="card border-0 shadow-sm p-4" style="border-radius: 18px;">
+                <h5 class="fw-bold text-dark mb-2">📖 Full Course Overview</h5>
+                <p class="text-secondary small mb-3" id="cv-full-description" style="line-height: 1.75; white-space: pre-line;"></p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="coding-assessment.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">💻 Practice in Coding Lab</a>
+                  <a href="aptitude-test.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">🧠 Take Topic Aptitude Test</a>
+                  <a href="interview.html" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">🎙️ Mock Interview Practice</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/candidate-navbar.js?v=1.1"></script>
+  <script>
+    (function () {
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function safeUrl(url) {
+        if (!url) return "";
+        try {
+          const parsed = new URL(String(url), window.location.origin);
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") return parsed.href;
+        } catch (_) {}
+        return "";
+      }
+
+      function getApiBase() {
+        if (typeof API_BASE_URL !== "undefined" && API_BASE_URL) return API_BASE_URL;
+        const loc = window.location;
+        if (loc.port === "5500" || loc.port === "5501" || loc.port === "3000" || loc.port === "5173") {
+          return "http://127.0.0.1:8000/api/v1";
+        }
+        return "/api/v1";
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get("slug") || "").trim();
+
+      const loadingEl = document.getElementById("course-view-loading");
+      const errorEl = document.getElementById("course-view-error");
+      const contentEl = document.getElementById("course-view-content");
+
+      if (!slug) {
+        loadingEl.classList.add("d-none");
+        errorEl.textContent = "No course selected. Please choose a course from Coursera Courses.";
+        errorEl.classList.remove("d-none");
+        return;
+      }
+
+      const storageKey = `ar_coursera_progress_${slug}`;
+      let state = { enrolled: false, completedIds: [] };
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if (saved && typeof saved === "object") {
+          state.enrolled = Boolean(saved.enrolled);
+          state.completedIds = Array.isArray(saved.completedIds) ? saved.completedIds : [];
+        }
+      } catch (_) {}
+
+      function getAuthHeaders() {
+        try {
+          const tok = localStorage.getItem("token") || localStorage.getItem("access_token") || (typeof Session !== "undefined" && Session.getToken ? Session.getToken() : "");
+          return tok ? { Authorization: `Bearer ${tok}` } : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      async function syncBackendEnrollment(courseObj) {
+        try {
+          await fetch(`${getApiBase()}/coursera/enroll`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...getAuthHeaders() },
+            body: JSON.stringify({
+              slug,
+              course_name: courseObj?.name || slug,
+              partner: courseObj?.partner || "Coursera Partner",
+            }),
+          });
+        } catch (_) {}
+      }
+
+      async function syncBackendProgress() {
+        try {
+          await fetch(`${getApiBase()}/coursera/progress`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...getAuthHeaders() },
+            body: JSON.stringify({
+              slug,
+              enrolled: state.enrolled,
+              completed_ids: state.completedIds,
+            }),
+          });
+        } catch (_) {}
+      }
+
+      let flatLessons = [];
+      let activeIndex = 0;
+
+      function updateProgressUI() {
+        const total = flatLessons.length || 1;
+        const done = flatLessons.filter((l) => state.completedIds.includes(l.id)).length;
+        const pct = Math.round((done / total) * 100);
+        const bar = document.getElementById("course-progress-bar");
+        const lbl = document.getElementById("course-progress-label");
+        const enrollBtn = document.getElementById("cv-enroll-btn");
+        if (bar) bar.style.width = `${pct}%`;
+        if (lbl) lbl.textContent = `${pct}% Completed (${done}/${total})`;
+        if (enrollBtn) {
+          if (state.enrolled) {
+            enrollBtn.textContent = pct === 100 ? "✓ Course Completed" : "✓ Enrolled — Continue Learning";
+            enrollBtn.className = "btn btn-success fw-bold rounded-pill px-4 py-2 shadow-sm";
+          } else {
+            enrollBtn.textContent = "🎓 Enroll & Start Learning";
+            enrollBtn.className = "btn btn-warning text-dark fw-bold rounded-pill px-4 py-2 shadow-sm";
+          }
+        }
+      }
+
+      function renderSidebar(modules) {
+        const listEl = document.getElementById("cv-modules-list");
+        const countEl = document.getElementById("cv-lesson-count");
+        if (countEl) countEl.textContent = `${flatLessons.length} Lessons`;
+        if (!listEl) return;
+
+        listEl.innerHTML = modules.map((mod) => `
+          <div>
+            <div class="small fw-bold text-uppercase text-muted mb-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">
+              ${escapeHtml(mod.title)}
+            </div>
+            <div class="d-flex flex-column gap-2">
+              ${(mod.lessons || []).map((les) => {
+                const idx = flatLessons.findIndex((x) => x.id === les.id);
+                const isActive = idx === activeIndex;
+                const isDone = state.completedIds.includes(les.id);
+                return `
+                  <div class="coursera-lesson-item ${isActive ? "active" : ""} ${isDone ? "completed" : ""}" data-lesson-idx="${idx}">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                      <span class="fw-semibold small">${isDone ? "✓ " : ""}${escapeHtml(les.title)}</span>
+                      <span class="small text-muted flex-shrink-0">${escapeHtml(les.duration || "20 min")}</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("[data-lesson-idx]").forEach((el) => {
+          el.addEventListener("click", () => {
+            activeIndex = Number(el.getAttribute("data-lesson-idx") || 0);
+            renderActiveLesson(modules);
+          });
+        });
+      }
+
+      function renderActiveLesson(modules) {
+        const les = flatLessons[activeIndex];
+        if (!les) return;
+        document.getElementById("cv-active-module-badge").textContent = les.moduleTitle || "Module";
+        document.getElementById("cv-active-lesson-title").textContent = les.title || "Lesson";
+        document.getElementById("cv-active-lesson-duration").textContent = `⏱️ ${les.duration || "20 min"}`;
+        document.getElementById("cv-active-lesson-content").textContent = les.content || "";
+
+        const tkEl = document.getElementById("cv-active-lesson-takeaways");
+        tkEl.innerHTML = (les.takeaways || []).map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+
+        const prevBtn = document.getElementById("cv-prev-lesson-btn");
+        const compBtn = document.getElementById("cv-complete-lesson-btn");
+        if (prevBtn) prevBtn.disabled = activeIndex <= 0;
+        if (compBtn) {
+          compBtn.textContent = activeIndex < flatLessons.length - 1
+            ? "✓ Mark Complete & Next →"
+            : "✓ Complete Final Lesson";
+        }
+        renderSidebar(modules);
+        updateProgressUI();
+      }
+
+      async function init() {
+        try {
+          const res = await fetch(`${getApiBase()}/coursera/course/${encodeURIComponent(slug)}`);
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok || !payload?.data?.course) {
+            throw new Error(payload?.message || "Course could not be loaded.");
+          }
+
+          const course = payload.data.course;
+          document.title = `${course.name} — Recruiter Platform`;
+          document.getElementById("cv-title").textContent = course.name;
+          document.getElementById("cv-short-desc").textContent = course.short_description || course.description || "";
+          document.getElementById("cv-full-description").textContent = course.description || "";
+
+          const imgEl = document.getElementById("cv-hero-img");
+          const safePhoto = safeUrl(course.photo_url);
+          if (imgEl && safePhoto) {
+            imgEl.src = safePhoto;
+            imgEl.alt = course.name;
+            imgEl.style.display = "block";
+          }
+
+          const badgesEl = document.getElementById("cv-badges");
+          const badgeParts = [
+            `<span class="badge bg-white text-primary fw-bold rounded-pill px-3 py-1">${escapeHtml(course.partner || "Coursera Partner")}</span>`,
+            `<span class="badge bg-dark bg-opacity-50 text-white rounded-pill px-3 py-1">⏱️ ${escapeHtml(course.workload || "Self-paced")}</span>`,
+          ];
+          if (Array.isArray(course.certificates) && course.certificates.length) {
+            badgeParts.push(`<span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-1">🏆 Certificate Track</span>`);
+          }
+          badgesEl.innerHTML = badgeParts.join("");
+
+          const trackLink = document.getElementById("cv-practice-track-link");
+          if (trackLink && course.recommended_track) {
+            trackLink.href = `course-learning.html?course=${encodeURIComponent(course.recommended_track)}`;
+          }
+
+          const modules = Array.isArray(course.modules) && course.modules.length
+            ? course.modules
+            : [{ module_num: 1, title: "Module 1: Course Overview", lessons: [{ id: "m1-l1", title: course.name, duration: course.workload || "Self-paced", content: course.description || "", takeaways: ["Master core concepts directly inside AI Recruiter."] }] }];
+
+          flatLessons = [];
+          modules.forEach((m) => {
+            (m.lessons || []).forEach((l) => {
+              flatLessons.push({ ...l, moduleTitle: m.title });
+            });
+          });
+
+          try {
+            const enrRes = await fetch(`${getApiBase()}/coursera/enrollments`, { headers: getAuthHeaders() });
+            const enrJson = await enrRes.json().catch(() => ({}));
+            const rec = enrJson?.data?.enrollments?.[slug];
+            if (rec) {
+              if (rec.enrolled) state.enrolled = true;
+              if (Array.isArray(rec.completed_ids)) {
+                state.completedIds = Array.from(new Set([...state.completedIds, ...rec.completed_ids]));
+              }
+              saveState();
+            }
+          } catch (_) {}
+
+          document.getElementById("cv-enroll-btn").addEventListener("click", async () => {
+            state.enrolled = true;
+            saveState();
+            updateProgressUI();
+            await syncBackendEnrollment(course);
+            document.getElementById("cv-modules-list")?.scrollIntoView({ behavior: "smooth" });
+          });
+
+          document.getElementById("cv-prev-lesson-btn").addEventListener("click", () => {
+            if (activeIndex > 0) {
+              activeIndex--;
+              renderActiveLesson(modules);
+            }
+          });
+
+          document.getElementById("cv-complete-lesson-btn").addEventListener("click", async () => {
+            state.enrolled = true;
+            const cur = flatLessons[activeIndex];
+            if (cur && !state.completedIds.includes(cur.id)) {
+              state.completedIds.push(cur.id);
+            }
+            saveState();
+            syncBackendProgress();
+            if (activeIndex < flatLessons.length - 1) {
+              activeIndex++;
+            }
+            renderActiveLesson(modules);
+          });
+
+          loadingEl.classList.add("d-none");
+          contentEl.classList.remove("d-none");
+          renderActiveLesson(modules);
+        } catch (err) {
+          loadingEl.classList.add("d-none");
+          errorEl.textContent = `Could not load course: ${err.message}`;
+          errorEl.classList.remove("d-none");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+  <script src="js/mobile-nav.js"></script>
+</body>
+</html>

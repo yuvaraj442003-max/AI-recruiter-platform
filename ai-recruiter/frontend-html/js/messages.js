@@ -153,7 +153,7 @@
 
     const handleLogout = () => {
       Session.clear();
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     };
 
     if (logoutBtn) logoutBtn.addEventListener("click", handleLogout);

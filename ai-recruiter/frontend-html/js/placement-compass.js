@@ -55,7 +55,7 @@ function hydrateFromStaticData() {
     if ((!allCareerPositions || allCareerPositions.length === 0) && d.positions) allCareerPositions = [...d.positions];
     if ((!allCompaniesList || allCompaniesList.length === 0) && d.companies) {
       allCompaniesList = [...d.companies];
-      try { populateCompanyDropdowns(); } catch (e) {}
+      try { populateCompanyDropdowns(); } catch (e) { }
     }
 
     try { renderSchoolPaths(); } catch (e) { console.warn(e); }
@@ -186,8 +186,9 @@ function setupUserGreeting() {
   const userGreeting = document.getElementById("user-greeting");
   if (!userGreeting) return;
   const user = typeof Session !== "undefined" ? Session.getUser() : null;
-  if (user && user.full_name) {
-    userGreeting.textContent = `Welcome, ${user.full_name}`;
+  const displayName = user && (user.name || user.full_name);
+  if (displayName) {
+    userGreeting.textContent = `Welcome, ${displayName}`;
   } else if (user && user.email) {
     userGreeting.textContent = user.email;
   }
@@ -228,9 +229,9 @@ window.setCompassMode = setCompassMode;
 
 async function initSchoolCareerHub() {
   // Always guarantee 12th-Grade Group Guidance and 10th-Standard Compass render
-  try { renderTwelfthGroupGuidance("computer_science"); } catch (e) {}
-  try { renderTenthGuidanceRoutes(); } catch (e) {}
-  try { updateCutoffCalculatorInputs(); } catch (e) {}
+  try { renderTwelfthGroupGuidance("computer_science"); } catch (e) { }
+  try { renderTenthGuidanceRoutes(); } catch (e) { }
+  try { updateCutoffCalculatorInputs(); } catch (e) { }
 
   // 1. Fetch all school career paths
   try {
@@ -329,7 +330,7 @@ function switchSchoolTab(tabId, shouldScroll = true) {
     if (!dossier || !dossier.innerHTML.trim()) {
       renderTwelfthGroupGuidance(activeTwelfthGroup || "computer_science");
     }
-    try { updateCutoffCalculatorInputs(); } catch (e) {}
+    try { updateCutoffCalculatorInputs(); } catch (e) { }
   } else if (tabId === "tenth_compass") {
     const tenthGrid = document.getElementById("tenth-routes-cards-grid");
     if (!tenthGrid || !tenthGrid.innerHTML.trim()) {
@@ -415,9 +416,16 @@ function initUrlTabRouting() {
   const tabParam = urlParams.get("tab");
   const rawHash = (window.location.hash || "").replace("#", "").replace("school-tab-", "");
   const target = tabParam || rawHash;
-  const validTabs = ["explorer", "twelfth_groups", "tenth_compass", "colleges", "courses", "matcher", "exams", "roadmap"];
+  const validTabs = ["explorer", "twelfth_groups", "tenth_compass", "colleges", "courses", "positions", "matcher", "exams", "roadmap"];
 
-  if (target && validTabs.includes(target)) {
+  if (target === "school" || target === "college") {
+    if (typeof setCompassMode === "function") {
+      setCompassMode(target, false);
+    }
+  } else if (target && validTabs.includes(target)) {
+    if (typeof setCompassMode === "function") {
+      setCompassMode("school", false);
+    }
     switchSchoolTab(target, false);
   }
 }
@@ -426,8 +434,15 @@ window.initUrlTabRouting = initUrlTabRouting;
 if (typeof window !== "undefined") {
   window.addEventListener("hashchange", () => {
     const rawHash = (window.location.hash || "").replace("#", "").replace("school-tab-", "");
-    const validTabs = ["explorer", "twelfth_groups", "tenth_compass", "colleges", "courses", "matcher", "exams", "roadmap"];
-    if (rawHash && validTabs.includes(rawHash)) {
+    const validTabs = ["explorer", "twelfth_groups", "tenth_compass", "colleges", "courses", "positions", "matcher", "exams", "roadmap"];
+    if (rawHash === "school" || rawHash === "college") {
+      if (typeof setCompassMode === "function") {
+        setCompassMode(rawHash, true);
+      }
+    } else if (rawHash && validTabs.includes(rawHash)) {
+      if (typeof setCompassMode === "function") {
+        setCompassMode("school", false);
+      }
       switchSchoolTab(rawHash, true);
     }
   });
@@ -692,7 +707,7 @@ const TWELFTH_GROUP_GUIDANCE = {
     ]
   },
 
-  
+
   pure_science: {
     group_name: "Group 3: Pure Science Stream (Botany & Zoology)",
     subjects: "Physics, Chemistry, Botany & Zoology (No Higher Mathematics)",
@@ -1436,7 +1451,7 @@ function calculateTamilNaduCutoff() {
           <h4 class="fw-bold text-dark mb-0 mt-1">${cutoff} / 200</h4>
         </div>
         <div class="text-md-end">
-          <div class="small text-muted">Formula: Maths (${m}) + Physics/2 (${(p/2).toFixed(1)}) + Chem/2 (${(c/2).toFixed(1)})</div>
+          <div class="small text-muted">Formula: Maths (${m}) + Physics/2 (${(p / 2).toFixed(1)}) + Chem/2 (${(c / 2).toFixed(1)})</div>
         </div>
       </div>
       <p class="small text-dark mb-2 fw-medium">${tierMsg}</p>
@@ -1467,7 +1482,7 @@ function calculateTamilNaduCutoff() {
           <h4 class="fw-bold text-dark mb-0 mt-1">${cutoff} / 200</h4>
         </div>
         <div class="text-md-end">
-          <div class="small text-muted">Formula: Biology (${b}) + Physics/2 (${(p/2).toFixed(1)}) + Chem/2 (${(c/2).toFixed(1)})</div>
+          <div class="small text-muted">Formula: Biology (${b}) + Physics/2 (${(p / 2).toFixed(1)}) + Chem/2 (${(c / 2).toFixed(1)})</div>
         </div>
       </div>
       <p class="small text-dark mb-2 fw-medium">${msg}</p>
@@ -2396,8 +2411,8 @@ function renderCollegeComparisonMatrix(colleges) {
             <div class="text-muted" style="font-size: 0.72rem;">Comparing ${colleges.length} TN Institutions</div>
           </th>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <th class="college-data-col text-center">
               <div class="fs-1 mb-1">${c.logo_emoji}</div>
               <h5 class="fw-bold mb-0 text-dark">${c.name}</h5>
@@ -2407,8 +2422,8 @@ function renderCollegeComparisonMatrix(colleges) {
               </span>
             </th>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
       </thead>
       <tbody>
@@ -2425,16 +2440,16 @@ function renderCollegeComparisonMatrix(colleges) {
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Flagship Degrees / Courses</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col small">
               <ul class="ps-3 mb-0 text-secondary">
                 ${c.flagship_courses.map((cr) => `<li>${cr}</li>`).join("")}
               </ul>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
 
         <!-- Eligibility Criteria -->
@@ -2457,42 +2472,42 @@ function renderCollegeComparisonMatrix(colleges) {
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Entrance Exams Accepted</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col">
               <div class="d-flex flex-wrap gap-1 justify-content-center">
                 ${c.entrance_exams.map((e) => `<span class="badge bg-info-subtle text-dark border small">${e}</span>`).join("")}
               </div>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Exam Application Dates</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col small text-center">
               <div><strong>Start:</strong> ${c.exam_schedule.application_start}</div>
               <div class="text-danger"><strong>Last Date:</strong> ${c.exam_schedule.last_date}</div>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Exam Date &amp; Results</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col small text-center">
               <div><strong>Exam Date:</strong> ${formatEntranceExamDate(c.exam_schedule ? c.exam_schedule.exam_date : null, c.exam_schedule ? c.exam_schedule.is_date_confirmed : false)}</div>
               <div class="text-success mt-1"><strong>Result:</strong> ${c.exam_schedule && c.exam_schedule.result_date && c.exam_schedule.is_date_confirmed && c.exam_schedule.result_date !== "Upcoming" && c.exam_schedule.result_date !== "Coming Soon" ? c.exam_schedule.result_date : `<span class="badge bg-light text-secondary border">Coming Soon</span>`}</div>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
 
         <!-- Admission & Counselling Guidance -->
@@ -2523,16 +2538,16 @@ function renderCollegeComparisonMatrix(colleges) {
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Scholarships Available</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col small">
               <ul class="ps-3 mb-0 text-success">
                 ${c.scholarships_available.map((s) => `<li>${s}</li>`).join("")}
               </ul>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
 
         <!-- Placements -->
@@ -2556,16 +2571,16 @@ function renderCollegeComparisonMatrix(colleges) {
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Top Visiting Recruiters</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col">
               <div class="d-flex flex-wrap gap-1 justify-content-center">
                 ${c.placement_stats.top_recruiters.map((r) => `<span class="badge bg-secondary-subtle text-dark small">${r}</span>`).join("")}
               </div>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
 
         <!-- Facilities -->
@@ -2577,16 +2592,16 @@ function renderCollegeComparisonMatrix(colleges) {
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Campus Facilities</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col small">
               <ul class="ps-3 mb-0 text-secondary">
                 ${c.campus_facilities.map((f) => `<li>${f}</li>`).join("")}
               </ul>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
 
         <!-- Pros & Cons -->
@@ -2598,30 +2613,30 @@ function renderCollegeComparisonMatrix(colleges) {
         <tr>
           <td class="benchmark-col fw-bold text-success">Verified Advantages</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col small">
               <ul class="ps-3 mb-0 text-success">
                 ${c.pros.map((p) => `<li>${p}</li>`).join("")}
               </ul>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
         <tr>
           <td class="benchmark-col fw-bold text-danger">Considerations</td>
           ${colleges
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <td class="college-data-col small">
               <ul class="ps-3 mb-0 text-secondary">
                 ${c.cons.map((cn) => `<li>${cn}</li>`).join("")}
               </ul>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
       </tbody>
     </table>
@@ -2752,8 +2767,8 @@ function renderCourseComparisonMatrix(courses) {
             <div class="text-muted" style="font-size: 0.72rem;">Comparing ${courses.length} Academic Pathways</div>
           </th>
           ${courses
-            .map(
-              (cr) => `
+      .map(
+        (cr) => `
             <th class="course-data-col text-center">
               <h5 class="fw-bold mb-1 text-dark">${cr.course_name}</h5>
               <span class="badge bg-primary-subtle text-primary border rounded-pill px-2.5 py-1 small fw-bold">
@@ -2761,8 +2776,8 @@ function renderCourseComparisonMatrix(courses) {
               </span>
             </th>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
       </thead>
       <tbody>
@@ -2773,16 +2788,16 @@ function renderCourseComparisonMatrix(courses) {
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Required Entrance Exams</td>
           ${courses
-            .map(
-              (cr) => `
+      .map(
+        (cr) => `
             <td class="course-data-col">
               <div class="d-flex flex-wrap gap-1 justify-content-center">
                 ${cr.entrance_exams.map((e) => `<span class="badge bg-light text-dark border small">${e}</span>`).join("")}
               </div>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Average Starting Salary</td>
@@ -2791,30 +2806,30 @@ function renderCourseComparisonMatrix(courses) {
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Top Roles &amp; Opportunities</td>
           ${courses
-            .map(
-              (cr) => `
+      .map(
+        (cr) => `
             <td class="course-data-col small">
               <ul class="ps-3 mb-0 text-secondary">
                 ${cr.top_roles.map((r) => `<li>${r}</li>`).join("")}
               </ul>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Future Scopes &amp; Lateral Entry</td>
           ${courses
-            .map(
-              (cr) => `
+      .map(
+        (cr) => `
             <td class="course-data-col small">
               <ul class="ps-3 mb-0 text-secondary">
                 ${cr.future_scopes.map((f) => `<li>${f}</li>`).join("")}
               </ul>
             </td>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
         <tr>
           <td class="benchmark-col fw-bold text-secondary">Why Choose This Course</td>
@@ -3594,7 +3609,7 @@ window.filterExamsByStatus = filterExamsByStatus;
 
 function handleExamSearch(query) {
   activeExamSearchQuery = (query || "").trim().toLowerCase();
-  
+
   // Show or hide clear button
   const clearBtn = document.getElementById("clear-exam-search-btn");
   if (clearBtn) {
@@ -5071,16 +5086,16 @@ function renderComparisonMatrix(companies) {
         <tr>
           <th style="width: 20%;" class="bg-light text-secondary">CRITERIA</th>
           ${companies
-            .map(
-              (c) => `
+      .map(
+        (c) => `
             <th style="width: ${colWidth}%;" class="text-center">
               <div class="fs-1 mb-1">${c.logo_emoji}</div>
               <h5 class="fw-bold mb-0 text-dark">${c.name}</h5>
               <span class="badge bg-primary text-white rounded-pill px-2.5 py-1 small">${c.tier}</span>
             </th>
           `
-            )
-            .join("")}
+      )
+      .join("")}
         </tr>
       </thead>
       <tbody>
@@ -5201,31 +5216,31 @@ function renderDrives(drives) {
         <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100 d-flex flex-column">
           <div class="d-flex justify-content-between align-items-start mb-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="fs-2">${d.logo_emoji}</span>
+              <span class="fs-2">${escapeHtml(d.logo_emoji)}</span>
               <div>
-                <h6 class="fw-bold mb-0 text-dark">${d.company_name}</h6>
-                <small class="text-muted">${d.role_title}</small>
+                <h6 class="fw-bold mb-0 text-dark">${escapeHtml(d.company_name)}</h6>
+                <small class="text-muted">${escapeHtml(d.role_title)}</small>
               </div>
             </div>
-            <span class="badge bg-primary-subtle text-primary border rounded-pill small">${d.drive_type}</span>
+            <span class="badge bg-primary-subtle text-primary border rounded-pill small">${escapeHtml(d.drive_type)}</span>
           </div>
 
           <div class="mb-3">
             <div class="small fw-semibold text-secondary mb-1">
-              <strong>🗓️ Date:</strong> <span>${d.event_date} (${d.event_time})</span>
+              <strong>🗓️ Date:</strong> <span>${escapeHtml(d.event_date)} (${escapeHtml(d.event_time)})</span>
             </div>
             <div class="small fw-semibold text-danger mb-1">
-              <strong>⏳ Deadline:</strong> <span>${d.registration_deadline}</span>
+              <strong>⏳ Deadline:</strong> <span>${escapeHtml(d.registration_deadline)}</span>
             </div>
           </div>
 
-          <p class="small text-secondary mb-3 flex-grow-1">${d.description}</p>
+          <p class="small text-secondary mb-3 flex-grow-1">${escapeHtml(d.description)}</p>
 
           <div class="d-flex flex-column gap-2 pt-2 border-top">
-            <a href="${d.google_calendar_url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger btn-sm rounded-pill fw-bold">
+            <a href="${escapeHtml(d.google_calendar_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger btn-sm rounded-pill fw-bold">
               📅 Add to Google Calendar
             </a>
-            <a href="${apiPrefix}/placement-compass/drives/${d.id}/ics" download="${d.id}.ics" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold">
+            <a href="${apiPrefix}/placement-compass/drives/${encodeURIComponent(d.id)}/ics" download="${escapeHtml(d.id)}.ics" class="btn btn-outline-secondary btn-sm rounded-pill fw-semibold">
               📥 Download .ICS Calendar Invite
             </a>
           </div>
@@ -5498,20 +5513,20 @@ function renderCompanyReviews(data) {
     <div class="col-lg-6">
       <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
         <h6 class="fw-bold mb-2">💬 Reddit &amp; Blind Community Voice</h6>
-        <p class="small text-secondary mb-3">${reddit.summary || "No recent posts."}</p>
+        <p class="small text-secondary mb-3">${escapeHtml(reddit.summary || "No recent posts.")}</p>
         <div class="small fw-bold text-dark mb-1">Insider Tips:</div>
         <ul class="ps-3 small text-secondary">
-          ${(reddit.insider_tips || []).map((t) => `<li>${t}</li>`).join("")}
+          ${(reddit.insider_tips || []).map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
         </ul>
       </div>
     </div>
     <div class="col-lg-6">
       <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
         <h6 class="fw-bold mb-2">🏢 Glassdoor &amp; AmbitionBox Verified Metrics</h6>
-        <p class="small text-secondary mb-3">${glassdoor.summary || "No verified reviews."}</p>
+        <p class="small text-secondary mb-3">${escapeHtml(glassdoor.summary || "No verified reviews.")}</p>
         <div class="small fw-bold text-success mb-1">Top Pros:</div>
         <ul class="ps-3 small text-secondary">
-          ${(glassdoor.verified_pros || []).map((p) => `<li>${p}</li>`).join("")}
+          ${(glassdoor.verified_pros || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("")}
         </ul>
       </div>
     </div>
