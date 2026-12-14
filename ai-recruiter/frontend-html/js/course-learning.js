@@ -258,15 +258,16 @@ var escapeHtml = window.escapeHtml;
                 const topicId = `topic-${chNum}-${tIdx + 1}`;
                 const isDone = completedTopics.includes(topicId);
                 const isCurrent = (mIdx === currentModuleIdx && tIdx === currentTopicIdx);
+                const isUnlocked = isTopicUnlocked(mIdx, tIdx);
 
                 return `
-                  <div class="topic-list-item ${isDone ? 'is-completed' : ''} dir-topic-row" data-topic-search="${escapeHtml(t.toLowerCase())}">
+                  <div class="topic-list-item ${isDone ? 'is-completed' : ''} dir-topic-row" data-topic-search="${escapeHtml(t.toLowerCase())}" ${!isUnlocked ? 'style="opacity: 0.72; background: #f8fafc;"' : ''}>
                     <div class="d-flex align-items-center gap-3 flex-grow-1">
-                      <span class="badge ${isDone ? 'bg-success text-white' : 'bg-light text-secondary border'} rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-size: 0.75rem;">
-                        ${isDone ? '✓' : `${tIdx + 1}`}
+                      <span class="badge ${isDone ? 'bg-success text-white' : isUnlocked ? 'bg-light text-secondary border' : 'bg-secondary-subtle text-secondary border'} rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-size: 0.75rem;">
+                        ${isDone ? '✓' : isUnlocked ? `${tIdx + 1}` : '🔒'}
                       </span>
                       <div>
-                        <div class="fw-semibold text-dark small mb-0">${escapeHtml(t)}</div>
+                        <div class="fw-semibold ${isUnlocked ? 'text-dark' : 'text-secondary'} small mb-0">${escapeHtml(t)}</div>
                         <small class="text-muted" style="font-size: 0.72rem;">Module ${chNum} &bull; ${escapeHtml(stageBadge)}</small>
                       </div>
                     </div>
@@ -274,11 +275,19 @@ var escapeHtml = window.escapeHtml;
                     <div class="d-flex align-items-center gap-2 flex-shrink-0">
                       ${isDone ? `
                         <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2.5 py-1 small">Completed</span>
+                      ` : !isUnlocked ? `
+                        <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1 small">🔒 Locked</span>
                       ` : ''}
-                      <button type="button" class="btn btn-sm ${isCurrent ? 'btn-primary' : 'btn-outline-primary'} rounded-pill px-3 py-1 fw-bold" onclick="openTopicLesson(${mIdx}, ${tIdx})">
-                        <span>Learn Topic</span>
-                        <span>➔</span>
-                      </button>
+                      ${isUnlocked ? `
+                        <button type="button" class="btn btn-sm ${isCurrent ? 'btn-primary' : 'btn-outline-primary'} rounded-pill px-3 py-1 fw-bold" onclick="openTopicLesson(${mIdx}, ${tIdx})">
+                          <span>${isDone ? 'Review Topic' : 'Learn Topic'}</span>
+                          <span>➔</span>
+                        </button>
+                      ` : `
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-semibold" disabled title="Complete the previous topic to unlock">
+                          <span>🔒 Locked</span>
+                        </button>
+                      `}
                     </div>
                   </div>
                 `;
@@ -667,13 +676,16 @@ var escapeHtml = window.escapeHtml;
               const tId = `topic-${chNum}-${tIdx + 1}`;
               const isDone = completedTopics.includes(tId);
               const isActive = (mIdx === currentModuleIdx && tIdx === currentTopicIdx);
+              const isUnlocked = isTopicUnlocked(mIdx, tIdx);
 
               return `
-                <div class="topic-nav-sidebar-item ${isActive ? 'active' : isDone ? 'completed' : ''}" 
+                <div class="topic-nav-sidebar-item ${isActive ? 'active' : isDone ? 'completed' : ''} ${!isUnlocked ? 'opacity-50' : ''}" 
                      data-search="${escapeHtml(t.toLowerCase())}"
+                     style="${!isUnlocked ? 'cursor: not-allowed;' : ''}"
+                     title="${!isUnlocked ? 'Complete the previous topic to unlock' : ''}"
                      onclick="openTopicLesson(${mIdx}, ${tIdx})">
                   <div class="d-flex align-items-center gap-1.5 text-truncate me-2">
-                    <span>${isDone ? '✓' : isActive ? '▶' : `${tIdx + 1}.`}</span>
+                    <span>${isDone ? '✓' : !isUnlocked ? '🔒' : isActive ? '▶' : `${tIdx + 1}.`}</span>
                     <span class="text-truncate">${escapeHtml(t)}</span>
                   </div>
                   ${isActive ? '<span class="badge bg-white text-primary rounded-pill small" style="font-size: 0.62rem;">Active</span>' : ''}
@@ -715,7 +727,20 @@ var escapeHtml = window.escapeHtml;
   // ACTIONS & NAVIGATION
   // =========================================================================
 
+  function isTopicUnlocked(mIdx, tIdx) {
+    if (!allTopicsList.length) return true;
+    const idx = allTopicsList.findIndex(x => x.moduleIdx === mIdx && x.topicIdx === tIdx);
+    if (idx <= 0) return true;
+    const prev = allTopicsList[idx - 1];
+    const cur = allTopicsList[idx];
+    return (prev && completedTopics.includes(prev.topicId)) || (cur && completedTopics.includes(cur.topicId));
+  }
+
   window.openTopicLesson = function (mIdx, tIdx) {
+    if (!isTopicUnlocked(mIdx, tIdx)) {
+      alert("🔒 This topic is locked. Please complete the previous topic first to unlock it.");
+      return;
+    }
     currentModuleIdx = mIdx;
     currentTopicIdx = tIdx;
 
@@ -768,6 +793,7 @@ var escapeHtml = window.escapeHtml;
     }
 
     const currentIndex = allTopicsList.indexOf(curItem);
+    renderAllTopicsDirectory();
     if (currentIndex < allTopicsList.length - 1) {
       const nextItem = allTopicsList[currentIndex + 1];
       openTopicLesson(nextItem.moduleIdx, nextItem.topicIdx);

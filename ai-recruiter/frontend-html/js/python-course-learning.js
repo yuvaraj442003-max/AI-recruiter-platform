@@ -198,28 +198,35 @@
         const globalIdx = item ? item.globalIndex : 0;
         const topicId = `python-t-${top.topicNum}`;
         const isDone = completedTopics.includes(topicId);
+        const isUnlocked = isTopicUnlocked(globalIdx);
 
         html += `
           <div class="col-12 col-md-6 col-xxl-6">
-            <div class="topic-list-card ${isDone ? 'is-completed' : ''}" onclick="window.openTopicLesson(${globalIdx})">
+            <div class="topic-list-card ${isDone ? 'is-completed' : ''}" ${isUnlocked ? `onclick="window.openTopicLesson(${globalIdx})"` : `onclick="window.openTopicLesson(${globalIdx})" style="opacity: 0.72; background: #f8fafc; cursor: not-allowed;" title="Complete the previous topic to unlock"`}>
               <div class="d-flex align-items-center gap-3">
-                <span class="badge ${isDone ? 'bg-success text-white' : 'bg-light text-dark border'} rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; font-size: 0.82rem; flex-shrink: 0;">
-                  ${isDone ? '<i class="bi bi-check-lg fw-bold"></i>' : top.topicNum}
+                <span class="badge ${isDone ? 'bg-success text-white' : isUnlocked ? 'bg-light text-dark border' : 'bg-secondary-subtle text-secondary border'} rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; font-size: 0.82rem; flex-shrink: 0;">
+                  ${isDone ? '<i class="bi bi-check-lg fw-bold"></i>' : isUnlocked ? top.topicNum : '🔒'}
                 </span>
                 <div>
-                  <div class="fw-bold text-dark mb-0.5" style="font-size: 0.92rem; line-height: 1.4;">
+                  <div class="fw-bold ${isUnlocked ? 'text-dark' : 'text-secondary'} mb-0.5" style="font-size: 0.92rem; line-height: 1.4;">
                     ${escapeHtml(top.title)}
                   </div>
                   <div class="d-flex align-items-center gap-2 flex-wrap text-muted" style="font-size: 0.75rem;">
                     <span><i class="bi bi-building me-1"></i>${escapeHtml(top.realTimeProjectTask?.companies || 'Tech Industry')}</span>
                     <span>•</span>
-                    <span class="text-primary fw-semibold"><i class="bi bi-code-slash me-1"></i>Code &amp; Exercises</span>
+                    <span class="${isUnlocked ? 'text-primary' : 'text-secondary'} fw-semibold"><i class="bi bi-code-slash me-1"></i>${isUnlocked ? 'Code &amp; Exercises' : 'Complete previous topic'}</span>
                   </div>
                 </div>
               </div>
-              <button type="button" class="btn btn-sm ${isDone ? 'btn-outline-success' : 'btn-primary'} rounded-pill px-3 py-1 flex-shrink-0 fw-semibold">
-                ${isDone ? '<i class="bi bi-check-circle me-1"></i>Review' : 'Start <i class="bi bi-arrow-right ms-1"></i>'}
-              </button>
+              ${isUnlocked ? `
+                <button type="button" class="btn btn-sm ${isDone ? 'btn-outline-success' : 'btn-primary'} rounded-pill px-3 py-1 flex-shrink-0 fw-semibold">
+                  ${isDone ? '<i class="bi bi-check-circle me-1"></i>Review' : 'Start <i class="bi bi-arrow-right ms-1"></i>'}
+                </button>
+              ` : `
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 flex-shrink-0 fw-semibold" disabled title="Complete the previous topic to unlock">
+                  🔒 Locked
+                </button>
+              `}
             </div>
           </div>
         `;
@@ -580,14 +587,15 @@
         const topicId = `python-t-${top.topicNum}`;
         const isDone = completedTopics.includes(topicId);
         const isActive = globalIdx === currentTopicIndex;
+        const isUnlocked = isTopicUnlocked(globalIdx);
 
         html += `
-          <div class="sidebar-topic-item ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}" onclick="window.openTopicLesson(${globalIdx})">
+          <div class="sidebar-topic-item ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''} ${!isUnlocked ? 'opacity-50' : ''}" style="${!isUnlocked ? 'cursor: not-allowed;' : ''}" title="${!isUnlocked ? 'Complete the previous topic to unlock' : ''}" onclick="window.openTopicLesson(${globalIdx})">
             <div class="d-flex align-items-center gap-1.5 text-truncate">
-              <span class="small fw-bold" style="min-width: 20px;">${top.topicNum}.</span>
+              <span class="small fw-bold" style="min-width: 20px;">${!isUnlocked ? '🔒' : `${top.topicNum}.`}</span>
               <span class="text-truncate">${escapeHtml(top.title)}</span>
             </div>
-            ${isDone ? '<i class="bi bi-check-circle-fill text-success" style="font-size: 0.85rem;"></i>' : '<i class="bi bi-chevron-right text-muted" style="font-size: 0.7rem;"></i>'}
+            ${isDone ? '<i class="bi bi-check-circle-fill text-success" style="font-size: 0.85rem;"></i>' : !isUnlocked ? '<i class="bi bi-lock-fill text-muted" style="font-size: 0.72rem;"></i>' : '<i class="bi bi-chevron-right text-muted" style="font-size: 0.7rem;"></i>'}
           </div>
         `;
       });
@@ -625,13 +633,25 @@
     }
   }
 
+  function isTopicUnlocked(globalIdx) {
+    if (!allTopicsList.length || globalIdx <= 0) return true;
+    const prev = allTopicsList[globalIdx - 1];
+    const cur = allTopicsList[globalIdx];
+    return (prev && completedTopics.includes(prev.topicId)) || (cur && completedTopics.includes(cur.topicId));
+  }
+
   // Action: Open Topic in Lesson Studio
   window.openTopicLesson = function (globalIdx) {
     if (globalIdx < 0 || globalIdx >= allTopicsList.length) return;
+    if (!isTopicUnlocked(globalIdx)) {
+      alert("🔒 This topic is locked. Please complete the previous topic first to unlock it.");
+      return;
+    }
     currentTopicIndex = globalIdx;
 
     renderCurrentTopic();
     renderCurriculumOutline();
+    updateProgressBars();
     switchToLessonStudioTab();
 
     // Scroll to top of lesson
@@ -696,6 +716,7 @@
       }
     }
 
+    renderAllTopicsDirectory();
     if (currentTopicIndex < allTopicsList.length - 1) {
       currentTopicIndex++;
       window.openTopicLesson(currentTopicIndex);

@@ -35,6 +35,7 @@ function handleResize() {
  * Initialize mobile sidebar drawer with backdrop, close button, and toggle
  */
 function initMobileSidebar() {
+  if (document.querySelector("nav.ar-candidate-topnav, nav.ar-recruiter-topnav")) return;
   const sidebar = document.querySelector("nav.d-none.d-md-flex, nav#unified-messages-sidebar, nav[class*='sidebar']");
   if (!sidebar) return;
 
@@ -91,6 +92,7 @@ function initMobileSidebar() {
  * Kept on ONE clean row with page title and action buttons
  */
 function initResponsiveHeader() {
+  if (document.querySelector("nav.ar-candidate-topnav, nav.ar-recruiter-topnav")) return;
   const header = document.querySelector("main header, .flex-grow-1 > header, .interview-header, .top-header");
   const sidebar = document.querySelector("nav.d-none.d-md-flex, nav#unified-messages-sidebar, nav[class*='sidebar']");
   if (!header) return;

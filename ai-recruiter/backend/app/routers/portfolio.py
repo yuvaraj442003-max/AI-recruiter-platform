@@ -124,6 +124,9 @@ async def generate_portfolio_endpoint(
         file_bytes=file_bytes,
         filename=filename,
     )
+    if getattr(cand, "portfolio_url", None) == "__deleted__":
+        cand.portfolio_url = f"/portfolio.html?slug={portfolio.slug}"
+        db.commit()
 
     data = format_portfolio_dict(portfolio, public_only=False, db=db)
     return APIResponse(
@@ -541,8 +544,10 @@ def get_my_portfolio_endpoint(
 
     portfolio = get_candidate_portfolio(db, cand.id)
     if not portfolio:
-        # Auto-build portfolio if candidate has resume or profile details
-        if cand.resume_path or cand.resume_text or cand.headline or cand.college_name or cand.candidate_skills:
+        # Auto-build portfolio if candidate has resume or profile details (unless explicitly deleted)
+        if getattr(cand, "portfolio_url", None) != "__deleted__" and (
+            cand.resume_path or cand.resume_text or cand.headline or cand.college_name or cand.candidate_skills
+        ):
             try:
                 portfolio = build_portfolio_from_candidate_profile(db=db, candidate=cand)
             except Exception as e:
@@ -641,8 +646,8 @@ def delete_my_portfolio_endpoint(
     if not portfolio:
         raise NotFoundError("No portfolio found to delete")
 
-    if hasattr(cand, "portfolio_url") and cand.portfolio_url:
-        cand.portfolio_url = None
+    if hasattr(cand, "portfolio_url"):
+        cand.portfolio_url = "__deleted__"
         db.add(cand)
 
     db.delete(portfolio)

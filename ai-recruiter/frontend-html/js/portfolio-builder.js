@@ -105,6 +105,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   const selectCardStyle = document.getElementById("select-card-style");
   const selectButtonStyle = document.getElementById("select-button-style");
   const switchDarkMode = document.getElementById("switch-dark-mode");
+  const selectHeroAlignment = document.getElementById("select-hero-alignment");
+  const selectMotionStyle = document.getElementById("select-motion-style");
+  const sectionOrderList = document.getElementById("section-order-list");
+  const testimonialsContainer = document.getElementById("testimonials-editor-container");
+  const btnAddTestimonialItem = document.getElementById("btn-add-testimonial-item");
+  const selectAvailabilityStatus = document.getElementById("select-availability-status");
+  const selectWorkMode = document.getElementById("select-work-mode");
   const paletteButtons = document.querySelectorAll(".palette-btn");
   const bgPresetButtons = document.querySelectorAll(".bg-preset-card");
   const inputBgImageUrl = document.getElementById("input-bg-image-url");
@@ -426,7 +433,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       try {
         const parsedCss = typeof currentPortfolio.custom_css === "string" ? JSON.parse(currentPortfolio.custom_css) : currentPortfolio.custom_css;
         if (parsedCss && parsedCss.portrait_mask) currentMask = parsedCss.portrait_mask;
-      } catch (e) {}
+      } catch (e) { }
     }
     if (!currentMask) currentMask = "mask-pebble";
     currentPortfolio.portrait_mask = currentMask;
@@ -503,7 +510,58 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderEducationEditor();
     renderCertificationsEditor();
     renderServicesEditor();
+    renderTestimonialsEditor();
     renderSocialLinksEditor();
+    renderSectionOrderManager();
+
+    const socMeta = safeParse(currentPortfolio.social_links, {});
+    if (selectHeroAlignment) {
+      selectHeroAlignment.value = socMeta.hero_alignment || "left";
+      selectHeroAlignment.onchange = () => {
+        const s = safeParse(currentPortfolio.social_links, {});
+        s.hero_alignment = selectHeroAlignment.value;
+        currentPortfolio.social_links = s;
+        renderLivePreview();
+      };
+    }
+    if (selectMotionStyle) {
+      selectMotionStyle.value = socMeta.motion_style || "smooth";
+      selectMotionStyle.onchange = () => {
+        const s = safeParse(currentPortfolio.social_links, {});
+        s.motion_style = selectMotionStyle.value;
+        currentPortfolio.social_links = s;
+        renderLivePreview();
+      };
+    }
+
+    document.querySelectorAll(".template-quick-card").forEach(card => {
+      card.classList.toggle("active", card.getAttribute("data-theme") === currentPortfolio.theme_id);
+      card.onclick = () => {
+        const theme = card.getAttribute("data-theme");
+        const layout = card.getAttribute("data-layout");
+        const primary = card.getAttribute("data-primary");
+        const secondary = card.getAttribute("data-secondary");
+        const isDark = card.getAttribute("data-dark") === "true";
+
+        currentPortfolio.theme_id = theme;
+        currentPortfolio.layout = layout;
+        currentPortfolio.primary_color = primary;
+        currentPortfolio.secondary_color = secondary;
+        currentPortfolio.dark_mode = isDark;
+
+        if (selectThemeId) selectThemeId.value = theme;
+        if (selectLayoutArchitecture) selectLayoutArchitecture.value = layout;
+        if (inputPrimaryColor) inputPrimaryColor.value = primary;
+        if (inputPrimaryColorText) inputPrimaryColorText.value = primary;
+        if (inputSecondaryColor) inputSecondaryColor.value = secondary;
+        if (inputSecondaryColorText) inputSecondaryColorText.value = secondary;
+        if (switchDarkMode) switchDarkMode.checked = isDark;
+
+        document.querySelectorAll(".template-quick-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        renderLivePreview();
+      };
+    });
 
     // Sync Section Visibility Checkboxes
     const currentVis = safeParse(currentPortfolio.section_visibility, {});
@@ -532,8 +590,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (hl.length > 8) score += 10;
     if (ab.length > 40) score += 15;
     if (auditCheckBio) {
-      auditCheckBio.innerHTML = bioPass 
-        ? '<span class="text-success fw-bold">✓</span>' 
+      auditCheckBio.innerHTML = bioPass
+        ? '<span class="text-success fw-bold">✓</span>'
         : '<span class="text-warning fw-bold">!</span>';
     }
 
@@ -542,8 +600,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const metricsPass = metrics.length >= 3;
     score += Math.min(25, metrics.length * 7);
     if (auditCheckMetrics) {
-      auditCheckMetrics.innerHTML = metricsPass 
-        ? '<span class="text-success fw-bold">✓</span>' 
+      auditCheckMetrics.innerHTML = metricsPass
+        ? '<span class="text-success fw-bold">✓</span>'
         : '<span class="text-warning fw-bold">!</span>';
     }
 
@@ -557,8 +615,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     score += projPts;
     const projectsPass = projects.length >= 2;
     if (auditCheckProjects) {
-      auditCheckProjects.innerHTML = projectsPass 
-        ? '<span class="text-success fw-bold">✓</span>' 
+      auditCheckProjects.innerHTML = projectsPass
+        ? '<span class="text-success fw-bold">✓</span>'
         : '<span class="text-warning fw-bold">!</span>';
     }
 
@@ -567,8 +625,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const servicesPass = services.length >= 2;
     score += Math.min(15, services.length * 5);
     if (auditCheckServices) {
-      auditCheckServices.innerHTML = servicesPass 
-        ? '<span class="text-success fw-bold">✓</span>' 
+      auditCheckServices.innerHTML = servicesPass
+        ? '<span class="text-success fw-bold">✓</span>'
         : '<span class="text-warning fw-bold">!</span>';
     }
 
@@ -2720,6 +2778,110 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
+  function renderTestimonialsEditor() {
+    if (!testimonialsContainer || !currentPortfolio) return;
+    const soc = safeParse(currentPortfolio.social_links, {});
+    if (!Array.isArray(soc.testimonials)) soc.testimonials = [];
+    const list = soc.testimonials;
+
+    testimonialsContainer.innerHTML = list.length ? "" : '<div class="small text-muted fst-italic">No endorsements added yet. Click "+ Add Endorsement" to showcase colleague or mentor recommendations.</div>';
+
+    list.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "p-2.5 bg-white rounded-3 border position-relative";
+      card.innerHTML = `
+        <div class="d-flex justify-content-between align-items-center mb-1.5">
+          <span class="badge bg-secondary-subtle text-secondary small">Endorsement #${idx + 1}</span>
+          <button type="button" class="btn btn-xs btn-outline-danger py-0 px-1.5" style="font-size:0.7rem;">✕</button>
+        </div>
+        <div class="row g-2 mb-1.5">
+          <div class="col-6">
+            <input type="text" class="form-control form-control-sm t-name" placeholder="Author Name" value="${(item.name || "").replace(/"/g, "&quot;")}" />
+          </div>
+          <div class="col-6">
+            <input type="text" class="form-control form-control-sm t-role" placeholder="Role (e.g. Tech Lead)" value="${(item.role || "").replace(/"/g, "&quot;")}" />
+          </div>
+        </div>
+        <input type="text" class="form-control form-control-sm t-company mb-1.5" placeholder="Company / Organization" value="${(item.company || "").replace(/"/g, "&quot;")}" />
+        <textarea class="form-control form-control-sm t-quote" rows="2" placeholder="Quote / Recommendation...">${item.quote || ""}</textarea>
+      `;
+
+      card.querySelector("button").onclick = () => {
+        soc.testimonials.splice(idx, 1);
+        currentPortfolio.social_links = soc;
+        renderTestimonialsEditor();
+        renderLivePreview();
+      };
+      const syncT = () => {
+        soc.testimonials[idx] = {
+          name: card.querySelector(".t-name").value.trim(),
+          role: card.querySelector(".t-role").value.trim(),
+          company: card.querySelector(".t-company").value.trim(),
+          quote: card.querySelector(".t-quote").value.trim(),
+        };
+        currentPortfolio.social_links = soc;
+        renderLivePreview();
+      };
+      card.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", syncT));
+      testimonialsContainer.appendChild(card);
+    });
+
+    if (btnAddTestimonialItem) {
+      btnAddTestimonialItem.onclick = () => {
+        const s = safeParse(currentPortfolio.social_links, {});
+        if (!Array.isArray(s.testimonials)) s.testimonials = [];
+        s.testimonials.push({ name: "", role: "", company: "", quote: "" });
+        currentPortfolio.social_links = s;
+        renderTestimonialsEditor();
+        renderLivePreview();
+      };
+    }
+  }
+
+  function renderSectionOrderManager() {
+    if (!sectionOrderList || !currentPortfolio) return;
+    const defaultOrder = ["home", "about", "metrics", "skills", "experience", "projects", "services", "testimonials", "education", "certifications", "achievements", "contact"];
+    let order = safeParse(currentPortfolio.section_order, defaultOrder);
+    if (!Array.isArray(order) || !order.length) order = [...defaultOrder];
+    if (!order.includes("testimonials")) order.splice(Math.max(1, order.indexOf("education")), 0, "testimonials");
+    currentPortfolio.section_order = order;
+
+    const labels = {
+      home: "🏠 Hero Banner", about: "👤 About & Bio", metrics: "⚡ Impact Metrics",
+      skills: "🛠️ Skills", experience: "💼 Experience", projects: "🚀 Projects",
+      services: "🎯 Value Pillars", testimonials: "💬 Endorsements", education: "🎓 Education",
+      certifications: "📜 Certifications", achievements: "🏆 Achievements", contact: "📬 Contact"
+    };
+
+    sectionOrderList.innerHTML = "";
+    order.forEach((sec, idx) => {
+      const row = document.createElement("div");
+      row.className = "d-flex align-items-center justify-content-between bg-white border rounded px-2 py-1 small";
+      row.innerHTML = `
+        <span class="fw-semibold">${labels[sec] || sec}</span>
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-1.5 move-up" ${idx === 0 ? "disabled" : ""} style="font-size:0.7rem;">↑</button>
+          <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-1.5 move-down" ${idx === order.length - 1 ? "disabled" : ""} style="font-size:0.7rem;">↓</button>
+        </div>
+      `;
+      row.querySelector(".move-up").onclick = () => {
+        if (idx === 0) return;
+        [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]];
+        currentPortfolio.section_order = order;
+        renderSectionOrderManager();
+        renderLivePreview();
+      };
+      row.querySelector(".move-down").onclick = () => {
+        if (idx >= order.length - 1) return;
+        [order[idx + 1], order[idx]] = [order[idx], order[idx + 1]];
+        currentPortfolio.section_order = order;
+        renderSectionOrderManager();
+        renderLivePreview();
+      };
+      sectionOrderList.appendChild(row);
+    });
+  }
+
   function renderSocialLinksEditor() {
     if (!currentPortfolio) return;
     const s = safeParse(currentPortfolio.social_links, {});
@@ -2729,16 +2891,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (inputSocialWebsite) inputSocialWebsite.value = s.website || s.portfolio || "";
     inputSocialLinkedin.value = s.linkedin || "";
     inputSocialGithub.value = s.github || "";
+    if (selectAvailabilityStatus) selectAvailabilityStatus.value = s.availability_status || "Open to High-Impact Roles";
+    if (selectWorkMode) selectWorkMode.value = s.work_mode || "";
 
     const syncSocial = () => {
+      const existing = safeParse(currentPortfolio.social_links, {});
       currentPortfolio.social_links = {
+        ...existing,
         email: inputSocialEmail.value.trim(),
-        phone: inputSocialPhone ? inputSocialPhone.value.trim() : (s.phone || ""),
+        phone: inputSocialPhone ? inputSocialPhone.value.trim() : (existing.phone || ""),
         location: inputSocialLocation.value.trim(),
-        website: inputSocialWebsite ? inputSocialWebsite.value.trim() : (s.website || ""),
-        portfolio: inputSocialWebsite ? inputSocialWebsite.value.trim() : (s.portfolio || ""),
+        website: inputSocialWebsite ? inputSocialWebsite.value.trim() : (existing.website || ""),
+        portfolio: inputSocialWebsite ? inputSocialWebsite.value.trim() : (existing.portfolio || ""),
         linkedin: inputSocialLinkedin.value.trim(),
         github: inputSocialGithub.value.trim(),
+        availability_status: selectAvailabilityStatus ? selectAvailabilityStatus.value : (existing.availability_status || "Open to High-Impact Roles"),
+        work_mode: selectWorkMode ? selectWorkMode.value : (existing.work_mode || ""),
       };
       renderLivePreview();
     };
@@ -2749,6 +2917,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (inputSocialWebsite) inputSocialWebsite.oninput = syncSocial;
     inputSocialLinkedin.oninput = syncSocial;
     inputSocialGithub.oninput = syncSocial;
+    if (selectAvailabilityStatus) selectAvailabilityStatus.onchange = syncSocial;
+    if (selectWorkMode) selectWorkMode.onchange = syncSocial;
   }
 
   function openEditMode(sectionId = null) {

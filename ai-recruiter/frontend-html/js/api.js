@@ -1037,7 +1037,16 @@ const systemAPI = {
   getStatus: () => api.get("/system/status"),
 };
 
+const courseraAPI = {
+  getStatus: () => api.get("/coursera/status", { auth: false }),
+  getCourses: (params = {}) => api.get(`/coursera/courses${buildQueryString(params)}`, { auth: false }),
+  getTrackCourses: (trackId, limit = 6) =>
+    api.get(`/coursera/tracks/${encodeURIComponent(trackId)}?limit=${encodeURIComponent(limit)}`, { auth: false }),
+  getCourse: (slug) => api.get(`/coursera/course/${encodeURIComponent(slug)}`, { auth: false }),
+};
+
 window.portfolioAPI = portfolioAPI;
+window.courseraAPI = courseraAPI;
 window.candidateSearchAPI = candidateSearchAPI;
 window.screeningAPI = screeningAPI;
 window.proctoringAPI = proctoringAPI;
@@ -1086,6 +1095,7 @@ Object.assign(api, {
   talentRediscovery: talentRediscoveryAPI,
   feedback: feedbackAPI,
   portfolio: portfolioAPI,
+  coursera: courseraAPI,
   weekly: weeklyAPI,
   vector: vectorAPI,
   aptitude: aptitudeAPI,

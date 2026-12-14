@@ -4,20 +4,20 @@
   --ar-font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --ar-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  /* Brand Palette */
-  --ar-primary: #4f46e5;
-  --ar-primary-hover: #4338ca;
-  --ar-primary-active: #3730a3;
-  --ar-primary-light: rgba(79, 70, 229, 0.08);
-  --ar-primary-glow: rgba(79, 70, 229, 0.28);
+  /* Brand Palette — Emerald-Teal & Ocean-Azure */
+  --ar-primary: #0d9488;
+  --ar-primary-hover: #0f766e;
+  --ar-primary-active: #115e59;
+  --ar-primary-light: rgba(13, 148, 136, 0.09);
+  --ar-primary-glow: rgba(13, 148, 136, 0.28);
 
   --ar-secondary: #0284c7;
   --ar-secondary-hover: #0369a1;
-  --ar-secondary-light: rgba(2, 132, 199, 0.08);
+  --ar-secondary-light: rgba(2, 132, 199, 0.09);
 
-  --ar-accent: #8b5cf6;
-  --ar-accent-hover: #7c3aed;
-  --ar-accent-light: rgba(139, 92, 246, 0.08);
+  --ar-accent: #14b8a6;
+  --ar-accent-hover: #0d9488;
+  --ar-accent-light: rgba(20, 184, 166, 0.09);
 
   --ar-success: #10b981;
   --ar-success-hover: #059669;
@@ -32,9 +32,9 @@
   --ar-danger-light: rgba(239, 68, 68, 0.08);
 
   /* Gradients */
-  --ar-gradient-primary: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #3b82f6 100%);
+  --ar-gradient-primary: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
   --ar-gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  --ar-gradient-accent: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  --ar-gradient-accent: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
   --ar-gradient-violet: linear-gradient(135deg, #7c3aed 0%, #c084fc 100%);
   --ar-gradient-teal: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
   --ar-gradient-amber: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
@@ -319,18 +319,18 @@ h6,
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.28);
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
   border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45);
+  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.42);
   transform: translateY(-1.5px);
 }
 
@@ -365,14 +365,14 @@ h6,
 }
 
 .btn-gradient {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
   color: #ffffff;
   border: none;
-  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.35);
 }
 
 .btn-gradient:hover {
-  background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
   transform: translateY(-1.5px);
@@ -1216,7 +1216,9 @@ nav.sticky-top {
    =================================================== */
 
 .hero-mesh-bg {
-  background: linear-gradient(135deg, #0b0f19 0%, #0f172a 50%, #1e1b4b 100%);
+  background: radial-gradient(circle at 15% 20%, rgba(13, 148, 136, 0.35) 0%, transparent 45%),
+              radial-gradient(circle at 85% 75%, rgba(2, 132, 199, 0.32) 0%, transparent 45%),
+              linear-gradient(135deg, #060d14 0%, #0b1926 50%, #0f2936 100%);
   position: relative;
   overflow: hidden;
 }
@@ -1492,14 +1494,14 @@ nav.sticky-top {
 }
 
 .cta-banner-gradient {
-  background: radial-gradient(circle at 15% 25%, rgba(79, 70, 229, 0.45) 0%, transparent 48%),
-              radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.35) 0%, transparent 48%),
-              linear-gradient(135deg, #050b1e 0%, #0f172a 50%, #1e1b4b 100%);
-  border: 1px solid rgba(129, 140, 248, 0.32);
+  background: radial-gradient(circle at 15% 25%, rgba(13, 148, 136, 0.42) 0%, transparent 48%),
+              radial-gradient(circle at 85% 75%, rgba(2, 132, 199, 0.35) 0%, transparent 48%),
+              linear-gradient(135deg, #060d14 0%, #0b1926 50%, #0f2936 100%);
+  border: 1px solid rgba(45, 212, 191, 0.3);
   border-radius: 28px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.65), 0 0 36px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.65), 0 0 36px rgba(13, 148, 136, 0.2);
 }
 
 .skill-tag-pill {
@@ -3389,12 +3391,12 @@ body[data-required-role="recruiter"] main .form-select:focus {
 
 /* Auth Pages (Login, Register, Reset, Verify) */
 body.ar-auth-page {
-  background-color: #050b1e !important;
+  background-color: #060d14 !important;
   background-image:
-    radial-gradient(circle at 18% 20%, rgba(79, 70, 229, 0.42) 0%, transparent 45%),
-    radial-gradient(circle at 82% 78%, rgba(14, 165, 233, 0.32) 0%, transparent 45%),
-    radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.18) 0%, transparent 55%),
-    linear-gradient(135deg, #050b1e 0%, #0b1433 50%, #16103b 100%) !important;
+    radial-gradient(circle at 18% 20%, rgba(13, 148, 136, 0.40) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(2, 132, 199, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+    linear-gradient(135deg, #060d14 0%, #0b1926 50%, #0f2936 100%) !important;
   background-attachment: fixed !important;
   position: relative;
 }
@@ -3463,4 +3465,158 @@ body.ar-auth-page .card {
   border-color: rgba(125, 211, 252, 0.6) !important;
   color: #ffffff !important;
   box-shadow: 0 12px 28px -4px rgba(14, 165, 233, 0.3) !important;
+}
+
+/* ============================================================================
+   CANDIDATE TOP NAVIGATION BAR (4 SEPARATED SECTIONS)
+   ============================================================================ */
+
+.ar-topnav-shell {
+  flex-direction: column !important;
+  min-height: 100vh;
+}
+
+.ar-topnav-shell > main,
+.ar-topnav-shell > div.flex-grow-1 {
+  margin-left: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.ar-topnav-shell > div#main-workspace-container,
+.ar-topnav-shell > div.flex-grow-1.vh-100 {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: calc(100vh - 64px) !important;
+}
+
+.ar-candidate-topnav {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.08) !important;
+  z-index: 1060 !important;
+  padding: 0.55rem 0 !important;
+}
+
+[data-bs-theme="dark"] .ar-candidate-topnav {
+  background: rgba(11, 17, 32, 0.92) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.ar-topnav-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+}
+
+.ar-topnav-brand-icon-recruiter {
+  background: linear-gradient(135deg, #0284c7 0%, #0f766e 100%);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+
+.ar-topnav-brand-text {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ar-text);
+}
+
+.ar-nav-divider {
+  display: inline-block;
+  width: 1px;
+  height: 22px;
+  background: rgba(148, 163, 184, 0.35);
+  margin: 0 0.35rem;
+}
+
+.ar-topnav-link,
+.ar-topnav-section-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 10px !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: var(--ar-text-secondary) !important;
+  white-space: nowrap;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ar-topnav-link:hover,
+.ar-topnav-section-btn:hover {
+  background: rgba(13, 148, 136, 0.09) !important;
+  color: #0f766e !important;
+}
+
+.ar-topnav-link.active,
+.ar-topnav-section-btn.active {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.32);
+}
+
+.ar-topnav-dropdown {
+  border-radius: 16px !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  padding: 0.5rem !important;
+  min-width: 245px;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.16) !important;
+  margin-top: 0.45rem !important;
+}
+
+[data-bs-theme="dark"] .ar-topnav-dropdown {
+  background: rgba(17, 24, 39, 0.98) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.ar-topnav-dropdown-header {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: #0d9488;
+  margin-bottom: 0.25rem;
+}
+
+.ar-topnav-dropdown-item {
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.52rem 0.75rem !important;
+  border-radius: 10px !important;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--ar-text-secondary) !important;
+  transition: all 0.15s ease;
+}
+
+.ar-topnav-dropdown-item:hover {
+  background: rgba(13, 148, 136, 0.09) !important;
+  color: #0f766e !important;
+  transform: translateX(2px);
+}
+
+.ar-topnav-dropdown-item.active {
+  background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* Adjust secondary sticky headers inside main when top navbar is active */
+.ar-topnav-shell main > header.sticky-top.glass-nav {
+  position: relative !important;
+  top: 0 !important;
+}
+.ar-topnav-shell .dashboard-quick-jump.sticky-top {
+  top: 66px !important;
 }

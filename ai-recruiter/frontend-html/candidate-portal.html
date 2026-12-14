@@ -479,6 +479,27 @@
               </div>
             </div>
           </div>
+
+          <!-- CARD 6: Live Coursera Courses for Your Track -->
+          <div class="row g-4 mt-1" id="coursera-track-courses-section">
+            <div class="col-12">
+              <div class="journey-card">
+                <div class="journey-card-header flex-wrap gap-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fs-5">🌐</span>
+                    <h5 class="journey-card-title mb-0">Recommended Coursera Courses</h5>
+                    <span class="badge bg-primary-subtle text-primary rounded-pill small fw-semibold" id="coursera-track-badge">Live Catalog</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <a href="study-materials.html#coursera-pane" class="btn btn-sm btn-outline-primary rounded-pill fw-semibold px-3">Browse All Coursera Courses &rarr;</a>
+                  </div>
+                </div>
+                <div class="row g-3 mt-1" id="journey-coursera-courses-grid">
+                  <div class="col-12 text-center py-4 text-muted small">Loading recommended Coursera courses...</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- STAGE-GATE DETAIL & INTERVIEW PREP MODAL -->
@@ -751,7 +772,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/api.js"></script>
-  <script src="js/candidate-learning-journey.js?v=20261030_v4"></script>
+  <script src="js/candidate-navbar.js?v=1.0"></script>
+  <script src="js/coursera-courses.js?v=1.0"></script>
+  <script src="js/candidate-learning-journey.js?v=20261030_v5"></script>
   <script src="js/chat.js"></script>
   <script>
     (function () {

@@ -128,6 +128,16 @@ class Settings(BaseSettings):
     SCREENING_AUTO_START: bool = True
     SCREENING_DEFAULT_CHANNEL: str = "whatsapp"
 
+    # --- Coursera Catalog & OAuth Integration ---
+    COURSERA_ENABLED: bool = True
+    COURSERA_API_KEY: str = ""
+    COURSERA_CLIENT_ID: str = ""
+    COURSERA_CLIENT_SECRET: str = ""
+    COURSERA_API_BASE_URL: str = "https://api.coursera.org/api"
+    COURSERA_OAUTH_TOKEN_URL: str = "https://accounts.coursera.org/oauth2/client_credentials/token"
+    COURSERA_CACHE_TTL_SECONDS: int = 900
+    COURSERA_TIMEOUT_SECONDS: float = 15.0
+
     # --- Rate limiting ---
     RATE_LIMIT_REGISTER_PER_MINUTE: int = 200  # per-IP; generous default, tighten in production
     LOGIN_LOCKOUT_MAX_ATTEMPTS: int = 5

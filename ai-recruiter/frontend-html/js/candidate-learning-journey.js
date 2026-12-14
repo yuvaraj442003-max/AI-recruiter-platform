@@ -346,7 +346,7 @@ var escapeHtml = window.escapeHtml;
     // 2. CARD 1: Your 90-Day Roadmap Header Overall Badge & Timeline
     const overview = data.schedule_overview || {};
     const expectedCompletionDate = overview.expected_completion_date || data.expected_completion_date || "Feb 01, 2027";
-    const startDateText = isCourseStarted 
+    const startDateText = isCourseStarted
       ? (overview.start_date || (data.course_started_at ? new Date(data.course_started_at).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }) : "Active Sprint"))
       : "Starts Day 1 on Click (Ready Today)";
     const overallPct = Math.round(data.overall_progress_percent !== undefined ? data.overall_progress_percent : 0);
@@ -668,21 +668,22 @@ var escapeHtml = window.escapeHtml;
           `;
         }
 
+        const targetUrl = escapeHtml(t.action_url || "course-learning.html");
         return `
-          <div class="today-task-row" onclick="toggleJourneyDailyTask('${escapeHtml(t.id)}')">
+          <a href="${targetUrl}" class="today-task-row text-decoration-none" title="Auto-monitored: Click to open and complete this activity">
             <div class="d-flex align-items-center gap-2.5 flex-grow-1 me-2">
-              <span class="today-circle ${circleClass}">
+              <span class="today-circle ${circleClass}" title="Automatically updated from your learning activity">
                 ${circleContent}
               </span>
               <div>
                 <div class="fw-semibold text-dark ${isDone ? 'today-task-completed-text text-decoration-line-through text-muted' : ''}" style="font-size: 0.88rem;">
                   ${escapeHtml(t.title)}
                 </div>
-                <div class="text-muted" style="font-size: 0.74rem;">${escapeHtml(t.duration)}</div>
+                <div class="text-muted" style="font-size: 0.74rem;">${escapeHtml(t.duration)} &bull; <span class="text-primary">Auto-tracked ➔</span></div>
               </div>
             </div>
             ${badgeHtml}
-          </div>
+          </a>
         `;
       }).join("");
     }
@@ -721,6 +722,96 @@ var escapeHtml = window.escapeHtml;
           ${escapeHtml(f)}
         </span>
       `).join("");
+    }
+
+    // 7. CARD 6: Recommended Coursera Courses for Current Track
+    loadRecommendedCourseraCourses(data.selected_course || (data.course_track && data.course_track.id) || "java");
+  }
+
+  function safeCourseraUrl(url) {
+    if (!url) return "";
+    try {
+      const parsed = new URL(String(url), window.location.origin);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+    } catch (_) { }
+    return "";
+  }
+
+  let _lastLoadedCourseraTrack = null;
+  async function loadRecommendedCourseraCourses(trackId) {
+    const grid = document.getElementById("journey-coursera-courses-grid");
+    const badge = document.getElementById("coursera-track-badge");
+    if (!grid) return;
+    const cleanTrack = (trackId || "python").toLowerCase();
+    if (_lastLoadedCourseraTrack === cleanTrack && grid.dataset.loaded === "1") {
+      return;
+    }
+    _lastLoadedCourseraTrack = cleanTrack;
+
+    if (badge) {
+      badge.textContent = `Track: ${cleanTrack.toUpperCase().replace(/_/g, " ")}`;
+    }
+
+    try {
+      if (typeof api === "undefined" || !api.coursera || typeof api.coursera.getTrackCourses !== "function") {
+        return;
+      }
+      const res = await api.coursera.getTrackCourses(cleanTrack, 3);
+      const data = (res && res.data) ? res.data : {};
+      const courses = Array.isArray(data.courses) ? data.courses : [];
+
+      if (!courses.length) {
+        grid.innerHTML = `<div class="col-12 text-center py-3 text-muted small">No live Coursera courses found for this track yet. <a href="study-materials.html#coursera-pane">Search full Coursera catalog &rarr;</a></div>`;
+        return;
+      }
+
+      grid.dataset.loaded = "1";
+      grid.innerHTML = courses.map((c) => {
+        const safePhoto = safeCourseraUrl(c.photo_url);
+        const slugAttr = escapeHtml(c.slug || "");
+        const inAppUrl = c.slug ? `coursera-course-view.html?slug=${encodeURIComponent(c.slug)}` : "coursera-courses.html";
+        return `
+          <div class="col-12 col-md-4">
+            <div class="card border h-100 shadow-sm overflow-hidden coursera-clickable-card"
+                 role="button"
+                 tabindex="0"
+                 data-coursera-slug="${slugAttr}"
+                 style="border-radius: 14px; border-color: #e2e8f0 !important; cursor: pointer;">
+              <div class="position-relative" style="height: 118px; background: linear-gradient(135deg, #062126 0%, #0d9488 100%);">
+                ${safePhoto
+            ? `<img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(c.name)}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" onerror="this.style.display='none'" />`
+            : `<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white fs-2">🌐</div>`}
+                <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 start-0 m-2 rounded-pill" style="font-size: 0.65rem;">Coursera</span>
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <div class="small fw-semibold text-primary mb-1" style="font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  ${escapeHtml(c.partner || "Coursera Partner")}
+                </div>
+                <h6 class="fw-bold text-dark mb-1" style="font-size: 0.88rem; line-height: 1.35;">${escapeHtml(c.name)}</h6>
+                <p class="text-muted small mb-2 flex-grow-1" style="font-size: 0.76rem; line-height: 1.4;">
+                  ${escapeHtml(c.short_description || c.description || "")}
+                </p>
+                <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto gap-1">
+                  <span class="text-muted" style="font-size: 0.72rem;">⏱️ ${escapeHtml(c.workload || "Self-paced")}</span>
+                  <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-2 fw-semibold" data-coursera-slug="${slugAttr}" style="font-size: 0.72rem;">Details</button>
+                    <a href="${escapeHtml(inAppUrl)}" onclick="event.stopPropagation();" class="btn btn-sm btn-primary rounded-pill px-2.5 fw-semibold" style="font-size: 0.72rem;">
+                      Open &rarr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      if (window.CourseraCatalogWidget) {
+        window.CourseraCatalogWidget.bindCardClicks(grid);
+      }
+    } catch (err) {
+      grid.innerHTML = `<div class="col-12 text-center py-3 text-muted small">Could not load Coursera track courses right now. <a href="study-materials.html#coursera-pane">Open Coursera Catalog &rarr;</a></div>`;
     }
   }
 
@@ -820,8 +911,8 @@ var escapeHtml = window.escapeHtml;
         </li>
         <div id="courseTrackOptionsList">
           ${data.available_courses.map(c => {
-            const isSel = (c.id === selectedId);
-            return `
+        const isSel = (c.id === selectedId);
+        return `
               <li class="course-track-item" data-search="${escapeHtml(((c.name || '') + ' ' + (c.badge || '')).toLowerCase())}">
                 <a class="dropdown-item ${isSel ? 'active' : ''}" 
                    href="#" 
@@ -835,7 +926,7 @@ var escapeHtml = window.escapeHtml;
                 </a>
               </li>
             `;
-          }).join('')}
+      }).join('')}
           <li id="courseTrackEmptyNotice" class="text-center py-3 text-muted small" style="display: none;">
             No tracks found matching your search.
           </li>
@@ -844,7 +935,7 @@ var escapeHtml = window.escapeHtml;
     }
   }
 
-  window.filterCourseTracks = function(query) {
+  window.filterCourseTracks = function (query) {
     const q = (query || "").trim().toLowerCase();
     const items = document.querySelectorAll("#courseTrackOptionsList .course-track-item");
     let visibleCount = 0;
@@ -863,7 +954,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.switchCandidateCourse = async function(courseId) {
+  window.switchCandidateCourse = async function (courseId) {
     currentCourseCurriculum = null;
     currentAllTopicsList = [];
     currentLearningModuleIdx = 0;
@@ -1023,7 +1114,7 @@ var escapeHtml = window.escapeHtml;
     });
   }
 
-  window.startCurrentCourse = async function(e, stayOnPage) {
+  window.startCurrentCourse = async function (e, stayOnPage) {
     if (e && e.preventDefault) e.preventDefault();
     const courseId = (activeJourneyData && activeJourneyData.selected_course) ? activeJourneyData.selected_course.toLowerCase().trim() : "java";
 
@@ -1060,12 +1151,12 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.openFullRoadmapScheduleModal = function(e) {
+  window.openFullRoadmapScheduleModal = function (e) {
     if (e && e.preventDefault) e.preventDefault();
     openCourseCurriculumModal("schedule");
   };
 
-  window.renderStepByStepTopic = function(moduleIdx, topicIdx) {
+  window.renderStepByStepTopic = function (moduleIdx, topicIdx) {
     currentLearningModuleIdx = moduleIdx;
     currentLearningTopicIdx = topicIdx;
 
@@ -1372,11 +1463,11 @@ var escapeHtml = window.escapeHtml;
             </div>
             <div class="p-1.5 ${isCurrentModule ? 'd-block' : 'd-none'}" id="module-outline-sublist-${mIdx}">
               ${topics.map((t, tIdx) => {
-                const tId = `topic-${chNum}-${tIdx + 1}`;
-                const isDone = completedList.includes(tId);
-                const isActive = (mIdx === currentLearningModuleIdx && tIdx === currentLearningTopicIdx);
+          const tId = `topic-${chNum}-${tIdx + 1}`;
+          const isDone = completedList.includes(tId);
+          const isActive = (mIdx === currentLearningModuleIdx && tIdx === currentLearningTopicIdx);
 
-                return `
+          return `
                   <div class="p-2 rounded-2 mb-1 cursor-pointer d-flex align-items-center justify-content-between ${isActive ? 'bg-primary text-white fw-bold shadow-sm' : isDone ? 'bg-success-subtle text-success' : 'hover-bg-light text-secondary'}" 
                        style="font-size: 0.75rem; cursor: pointer; transition: background 0.15s ease;"
                        onclick="selectStepTopic(${mIdx}, ${tIdx})">
@@ -1387,7 +1478,7 @@ var escapeHtml = window.escapeHtml;
                     ${isActive ? '<span class="badge bg-white text-primary rounded-pill" style="font-size: 0.62rem;">Active</span>' : ''}
                   </div>
                 `;
-              }).join('')}
+        }).join('')}
             </div>
           </div>
         `;
@@ -1395,7 +1486,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.completeAndGoToNextTopic = async function() {
+  window.completeAndGoToNextTopic = async function () {
     if (!currentAllTopicsList || !currentAllTopicsList.length) return;
 
     const curItem = currentAllTopicsList.find(x => x.moduleIdx === currentLearningModuleIdx && x.topicIdx === currentLearningTopicIdx);
@@ -1427,7 +1518,7 @@ var escapeHtml = window.escapeHtml;
     renderLearningJourneyDashboard(activeJourneyData);
   };
 
-  window.goToPreviousTopic = function() {
+  window.goToPreviousTopic = function () {
     if (!currentAllTopicsList || !currentAllTopicsList.length) return;
     const curItem = currentAllTopicsList.find(x => x.moduleIdx === currentLearningModuleIdx && x.topicIdx === currentLearningTopicIdx);
     const curIndex = currentAllTopicsList.indexOf(curItem);
@@ -1439,13 +1530,13 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.selectStepTopic = function(mIdx, tIdx) {
+  window.selectStepTopic = function (mIdx, tIdx) {
     renderStepByStepTopic(mIdx, tIdx);
     const viewport = document.getElementById("step-lesson-viewport");
     if (viewport) viewport.scrollTop = 0;
   };
 
-  window.toggleModuleOutlineAccordion = function(mIdx) {
+  window.toggleModuleOutlineAccordion = function (mIdx) {
     const el = document.getElementById(`module-outline-sublist-${mIdx}`);
     if (el) {
       if (el.classList.contains("d-none")) {
@@ -1458,14 +1549,14 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.toggleTopicSolution = function(chNum, tIdx) {
+  window.toggleTopicSolution = function (chNum, tIdx) {
     const el = document.getElementById(`topic-solution-${chNum}-${tIdx}`);
     if (el) {
       el.style.display = (el.style.display === "none" || !el.style.display) ? "block" : "none";
     }
   };
 
-  window.selectTopicQuizOption = function(el, isCorrect) {
+  window.selectTopicQuizOption = function (el, isCorrect) {
     const parent = el.closest(".d-flex.flex-column");
     if (parent) {
       parent.querySelectorAll(".topic-quiz-option").forEach(item => {
@@ -1479,7 +1570,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.toggleTopicIndexDrawer = function() {
+  window.toggleTopicIndexDrawer = function () {
     const sidebar = document.getElementById("step-topics-sidebar");
     if (sidebar) {
       if (sidebar.style.display === "none") {
@@ -1490,7 +1581,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.openCourseCurriculumModal = async function() {
+  window.openCourseCurriculumModal = async function () {
     const courseId = (activeJourneyData && activeJourneyData.selected_course) ? activeJourneyData.selected_course : "java";
     let curData = cachedCurriculumData[courseId];
 
@@ -1515,7 +1606,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  
+
   function getEffectiveWeeklySchedule(curData) {
     if (activeJourneyData && Array.isArray(activeJourneyData.weekly_schedule) && activeJourneyData.weekly_schedule.length > 0) {
       return activeJourneyData.weekly_schedule;
@@ -1749,11 +1840,11 @@ var escapeHtml = window.escapeHtml;
         <!-- TAB 0: 90-DAY WEEKLY SCHEDULE & TOPICS CALENDAR -->
         <div class="tab-pane fade show active" id="tab-schedule-pane" role="tabpanel">
           ${(() => {
-            const isStarted = Boolean(activeJourneyData && activeJourneyData.is_started);
-            const weeklySchedule = getEffectiveWeeklySchedule(curData);
-            const completedTopics = (activeJourneyData?.completed_topics) || [];
+        const isStarted = Boolean(activeJourneyData && activeJourneyData.is_started);
+        const weeklySchedule = getEffectiveWeeklySchedule(curData);
+        const completedTopics = (activeJourneyData?.completed_topics) || [];
 
-            return `
+        return `
               <div class="alert alert-light border shadow-sm rounded-4 mb-4 p-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <div class="d-flex align-items-center gap-2">
                   <span class="fs-4">🗓️</span>
@@ -1771,11 +1862,11 @@ var escapeHtml = window.escapeHtml;
               <!-- 12-Week List -->
               <div class="d-flex flex-column gap-3 mb-4">
                 ${weeklySchedule.map((wk) => {
-                  const isCurrent = isStarted && wk.is_current_week;
-                  const phaseColor = wk.phase_num === 1 ? 'success' : (wk.phase_num === 2 ? 'primary' : (wk.phase_num === 3 ? 'warning text-dark' : 'info text-dark'));
-                  const topics = wk.topics || [];
+          const isCurrent = isStarted && wk.is_current_week;
+          const phaseColor = wk.phase_num === 1 ? 'success' : (wk.phase_num === 2 ? 'primary' : (wk.phase_num === 3 ? 'warning text-dark' : 'info text-dark'));
+          const topics = wk.topics || [];
 
-                  return `
+          return `
                     <div class="card border rounded-4 shadow-sm overflow-hidden ${isCurrent ? 'border-primary' : ''}">
                       <div class="card-header bg-white p-3 d-flex align-items-center justify-content-between flex-wrap gap-2 border-bottom">
                         <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -1815,8 +1906,8 @@ var escapeHtml = window.escapeHtml;
 
                         <div class="row g-2">
                           ${topics.map((t) => {
-                            const isDone = completedTopics.includes(t.id) || t.is_completed;
-                            return `
+            const isDone = completedTopics.includes(t.id) || t.is_completed;
+            return `
                               <div class="col-12 col-md-6">
                                 <div class="p-2 rounded-3 bg-white border d-flex align-items-center gap-2 h-100 shadow-xs">
                                   <span class="flex-shrink-0" style="font-size: 0.95rem;">
@@ -1828,15 +1919,15 @@ var escapeHtml = window.escapeHtml;
                                 </div>
                               </div>
                             `;
-                          }).join('')}
+          }).join('')}
                         </div>
                       </div>
                     </div>
                   `;
-                }).join('')}
+        }).join('')}
               </div>
             `;
-          })()}
+      })()}
         </div>
 
         <!-- TAB 1: CURRICULUM CHAPTERS -->
@@ -1847,13 +1938,13 @@ var escapeHtml = window.escapeHtml;
           </div>
           <div class="accordion accordion-flush border rounded-3 overflow-hidden shadow-sm" id="curriculumAccordion">
             ${chapters.map((ch, idx) => {
-              const chNum = ch.chapter_num || (idx + 1);
-              const topics = ch.topics || [];
-              const sections = ch.sections || {};
-              const concept = sections.concept || ch.key_takeaways || "";
-              const examples = sections.solved_examples || [];
+        const chNum = ch.chapter_num || (idx + 1);
+        const topics = ch.topics || [];
+        const sections = ch.sections || {};
+        const concept = sections.concept || ch.key_takeaways || "";
+        const examples = sections.solved_examples || [];
 
-              return `
+        return `
                 <div class="accordion-item border-bottom">
                   <h2 class="accordion-header" id="heading-ch-${chNum}">
                     <button class="accordion-button ${idx === 0 ? '' : 'collapsed'} fw-bold text-dark py-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-ch-${chNum}">
@@ -1911,9 +2002,9 @@ var escapeHtml = window.escapeHtml;
                       <h6 class="fw-bold text-dark mb-2">Detailed Syllabus Topics:</h6>
                       <ul class="list-group list-group-flush rounded-3 border mb-3 small">
                         ${topics.map((t, tIdx) => {
-                          const topicId = `topic-${chNum}-${tIdx + 1}`;
-                          const isDone = (activeJourneyData?.completed_topics || []).includes(topicId);
-                          return `
+          const topicId = `topic-${chNum}-${tIdx + 1}`;
+          const isDone = (activeJourneyData?.completed_topics || []).includes(topicId);
+          return `
                             <li class="list-group-item d-flex align-items-center justify-content-between py-2">
                               <span>${tIdx + 1}. ${escapeHtml(t)}</span>
                               <button class="btn btn-sm ${isDone ? 'btn-success' : 'btn-outline-primary'} rounded-pill py-0.5 px-2.5 fw-semibold" 
@@ -1923,7 +2014,7 @@ var escapeHtml = window.escapeHtml;
                               </button>
                             </li>
                           `;
-                        }).join('')}
+        }).join('')}
                       </ul>
 
                       ${examples.length ? `
@@ -1942,7 +2033,7 @@ var escapeHtml = window.escapeHtml;
                   </div>
                 </div>
               `;
-            }).join('')}
+      }).join('')}
           </div>
         </div>
 
@@ -2069,7 +2160,7 @@ var escapeHtml = window.escapeHtml;
     `;
   }
 
-  window.toggleTopicCompleted = async function(topicId, phaseNum) {
+  window.toggleTopicCompleted = async function (topicId, phaseNum) {
     try {
       if (typeof api !== "undefined" && api.studyMaterials && typeof api.studyMaterials.completeTopic === "function") {
         const res = await api.studyMaterials.completeTopic({ topic_id: topicId, phase_num: phaseNum || 1 });
@@ -2092,7 +2183,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.openStageGateModal = function(phaseNum) {
+  window.openStageGateModal = function (phaseNum) {
     if (!activeJourneyData || !activeJourneyData.phases) return;
     const phase = activeJourneyData.phases.find(p => p.phase_num === phaseNum);
     if (!phase) return;
@@ -2124,10 +2215,10 @@ var escapeHtml = window.escapeHtml;
             </strong>
           </div>
           <div class="small text-secondary">
-            ${isLocked 
-              ? `You must complete Phase ${phaseNum - 1} to 100% before starting this stage. Strict stage gating guarantees solid foundations before advanced coursework and placement interview drills.`
-              : `You are currently eligible to study and practice topics in this phase.`
-            }
+            ${isLocked
+          ? `You must complete Phase ${phaseNum - 1} to 100% before starting this stage. Strict stage gating guarantees solid foundations before advanced coursework and placement interview drills.`
+          : `You are currently eligible to study and practice topics in this phase.`
+        }
           </div>
         </div>
 
@@ -2144,8 +2235,8 @@ var escapeHtml = window.escapeHtml;
         <h6 class="fw-bold text-dark mb-2">Individual Courses in this Phase:</h6>
         <div class="d-flex flex-column gap-2 mb-4">
           ${courses.map(c => {
-            const cPct = Math.round(c.progress_percent || 0);
-            return `
+          const cPct = Math.round(c.progress_percent || 0);
+          return `
               <div class="p-2.5 rounded-3 border bg-light d-flex align-items-center justify-content-between gap-3">
                 <div class="flex-grow-1">
                   <div class="fw-semibold text-dark small mb-1">${escapeHtml(c.name)}</div>
@@ -2161,7 +2252,7 @@ var escapeHtml = window.escapeHtml;
                 </div>
               </div>
             `;
-          }).join('')}
+        }).join('')}
         </div>
 
         <h6 class="fw-bold text-dark mb-2">Curriculum Topics Covered in this Stage:</h6>
@@ -2208,7 +2299,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.handleRecommendationClick = function(url, title) {
+  window.handleRecommendationClick = function (url, title) {
     if (url) {
       window.location.href = url;
     } else {
@@ -2216,39 +2307,12 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.toggleJourneyDailyTask = async function(taskId) {
-    try {
-      if (typeof api !== "undefined" && api.studyMaterials && typeof api.studyMaterials.toggleDailyTask === "function") {
-        const res = await api.studyMaterials.toggleDailyTask({ task_id: taskId });
-        if (res && res.data && res.data.all_journey) {
-          activeJourneyData = res.data.all_journey;
-          renderLearningJourneyDashboard(activeJourneyData);
-          return;
-        }
-      }
-    } catch (err) {
-      console.warn("Could not toggle task via API, updating client state", err);
-    }
-
-    if (activeJourneyData && activeJourneyData.today_plan) {
-      const t = activeJourneyData.today_plan.find(item => item.id === taskId);
-      if (t) {
-        if (t.status === "Completed") {
-          t.status = "Pending";
-          t.progress_percent = 0.0;
-        } else if (t.status === "In Progress") {
-          t.status = "Completed";
-          t.progress_percent = 100.0;
-        } else {
-          t.status = "In Progress";
-          t.progress_percent = 50.0;
-        }
-        renderLearningJourneyDashboard(activeJourneyData);
-      }
-    }
+  window.toggleJourneyDailyTask = async function (taskId) {
+    // Manual toggling disabled — Today's Plan is automatically monitored from verified activity.
+    return false;
   };
 
-  window.advanceActiveStageProgress = async function() {
+  window.advanceActiveStageProgress = async function () {
     if (!activeJourneyData) return;
     const curPhase = activeJourneyData.active_phase_num || 1;
     try {
@@ -2283,7 +2347,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.completeCurrentStageGate = async function() {
+  window.completeCurrentStageGate = async function () {
     if (!activeJourneyData) return;
     const curPhase = activeJourneyData.active_phase_num || 1;
     try {
@@ -2318,7 +2382,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.resetLearningDashboard = async function() {
+  window.resetLearningDashboard = async function () {
     try {
       if (typeof api !== "undefined" && api.studyMaterials && typeof api.studyMaterials.resetLearningJourney === "function") {
         const res = await api.studyMaterials.resetLearningJourney();
@@ -2334,7 +2398,7 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.openFocusAreaPractice = function(topic) {
+  window.openFocusAreaPractice = function (topic) {
     window.location.href = `study-materials.html?topic=${encodeURIComponent(topic)}`;
   };
 

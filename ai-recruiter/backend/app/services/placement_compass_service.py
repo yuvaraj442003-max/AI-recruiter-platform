@@ -858,9 +858,62 @@ def get_placement_drives() -> List[Dict[str, Any]]:
     return drives
 
 
-def get_candidate_mock_trajectory(candidate_id: str) -> Dict[str, Any]:
+def _load_compass_db_state(db: Any, candidate_id: str, key: str) -> Optional[Any]:
+    """Loads persisted Placement Compass state from StudentLearningPreference.journey_state_json."""
+    if not db or not candidate_id or candidate_id == "default_candidate":
+        return None
+    try:
+        import json
+        from app.models.student import StudentLearningPreference
+        uid = uuid.UUID(str(candidate_id))
+        pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == uid).first()
+        if pref and pref.journey_state_json:
+            state = json.loads(pref.journey_state_json)
+            if isinstance(state, dict) and key in state:
+                return state[key]
+    except Exception:
+        pass
+    return None
+
+
+def _save_compass_db_state(db: Any, candidate_id: str, key: str, value: Any) -> None:
+    """Persists Placement Compass state into StudentLearningPreference.journey_state_json."""
+    if not db or not candidate_id or candidate_id == "default_candidate":
+        return
+    try:
+        import json
+        from app.models.student import StudentLearningPreference
+        uid = uuid.UUID(str(candidate_id))
+        pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == uid).first()
+        state: Dict[str, Any] = {}
+        if pref and pref.journey_state_json:
+            try:
+                loaded = json.loads(pref.journey_state_json)
+                if isinstance(loaded, dict):
+                    state = loaded
+            except Exception:
+                state = {}
+        state[key] = value
+        if not pref:
+            pref = StudentLearningPreference(user_id=uid, journey_state_json=json.dumps(state))
+            db.add(pref)
+        else:
+            pref.journey_state_json = json.dumps(state)
+        db.commit()
+    except Exception:
+        try:
+            db.rollback()
+        except Exception:
+            pass
+
+
+def get_candidate_mock_trajectory(candidate_id: str, db: Any = None) -> Dict[str, Any]:
     """Returns candidate's mock test score history or generates realistic seed trajectory."""
-    mocks = _CANDIDATE_MOCKS_STORE.get(candidate_id)
+    mocks = _load_compass_db_state(db, candidate_id, "compass_mocks")
+    if mocks is not None:
+        _CANDIDATE_MOCKS_STORE[candidate_id] = mocks
+    else:
+        mocks = _CANDIDATE_MOCKS_STORE.get(candidate_id)
     if not mocks:
         # Default realistic progression seed for candidates
         mocks = [
@@ -943,10 +996,10 @@ def get_candidate_mock_trajectory(candidate_id: str) -> Dict[str, Any]:
     }
 
 
-def add_candidate_mock_test(candidate_id: str, entry: Dict[str, Any]) -> Dict[str, Any]:
+def add_candidate_mock_test(candidate_id: str, entry: Dict[str, Any], db: Any = None) -> Dict[str, Any]:
     """Saves a new mock test score and returns updated trajectory."""
     if candidate_id not in _CANDIDATE_MOCKS_STORE:
-        get_candidate_mock_trajectory(candidate_id)
+        get_candidate_mock_trajectory(candidate_id, db=db)
 
     new_id = str(uuid.uuid4())[:8]
     item = {
@@ -963,12 +1016,17 @@ def add_candidate_mock_test(candidate_id: str, entry: Dict[str, Any]) -> Dict[st
     }
 
     _CANDIDATE_MOCKS_STORE[candidate_id].append(item)
-    return get_candidate_mock_trajectory(candidate_id)
+    _save_compass_db_state(db, candidate_id, "compass_mocks", _CANDIDATE_MOCKS_STORE[candidate_id])
+    return get_candidate_mock_trajectory(candidate_id, db=db)
 
 
-def get_candidate_document_checklist(candidate_id: str) -> Dict[str, Any]:
+def get_candidate_document_checklist(candidate_id: str, db: Any = None) -> Dict[str, Any]:
     """Returns candidate document readiness checklist."""
-    docs = _CANDIDATE_DOCS_STORE.get(candidate_id)
+    docs = _load_compass_db_state(db, candidate_id, "compass_docs")
+    if docs is not None:
+        _CANDIDATE_DOCS_STORE[candidate_id] = docs
+    else:
+        docs = _CANDIDATE_DOCS_STORE.get(candidate_id)
     if not docs:
         docs = [dict(d) for d in STANDARD_DOCUMENT_CHECKLIST]
         _CANDIDATE_DOCS_STORE[candidate_id] = docs
@@ -984,10 +1042,10 @@ def get_candidate_document_checklist(candidate_id: str) -> Dict[str, Any]:
     }
 
 
-def toggle_candidate_document_status(candidate_id: str, doc_id: str, is_ready: bool) -> Dict[str, Any]:
+def toggle_candidate_document_status(candidate_id: str, doc_id: str, is_ready: bool, db: Any = None) -> Dict[str, Any]:
     """Updates ready status of a document item."""
     if candidate_id not in _CANDIDATE_DOCS_STORE:
-        get_candidate_document_checklist(candidate_id)
+        get_candidate_document_checklist(candidate_id, db=db)
 
     docs = _CANDIDATE_DOCS_STORE[candidate_id]
     for d in docs:
@@ -995,15 +1053,16 @@ def toggle_candidate_document_status(candidate_id: str, doc_id: str, is_ready: b
             d["is_ready"] = is_ready
             break
 
-    return get_candidate_document_checklist(candidate_id)
+    _save_compass_db_state(db, candidate_id, "compass_docs", docs)
+    return get_candidate_document_checklist(candidate_id, db=db)
 
 
-def get_company_review_insights(company_id: str) -> Dict[str, Any]:
+def get_company_review_insights(company_id: str) -> Optional[Dict[str, Any]]:
     """Returns segregated Reddit vs Glassdoor reviews for a company."""
     clean_id = company_id.replace("comp_", "") if isinstance(company_id, str) else company_id
     comp = next((c for c in BENCHMARK_COMPANIES if c["id"] == company_id or c["id"] == clean_id), None)
     if not comp:
-        comp = BENCHMARK_COMPANIES[0]
+        return None
 
     return {
         "company_id": comp["id"],

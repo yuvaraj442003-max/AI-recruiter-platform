@@ -37,7 +37,7 @@
       if (typeof bootstrap !== "undefined" && bootstrap && bootstrap.Modal) {
         const inst = bootstrap.Modal.getInstance(modalEl);
         if (inst) {
-          try { inst.dispose(); } catch (_) {}
+          try { inst.dispose(); } catch (_) { }
         }
         const newInst = new bootstrap.Modal(modalEl, {
           backdrop: "static",
@@ -70,11 +70,11 @@
       if (typeof bootstrap !== "undefined" && bootstrap && bootstrap.Modal) {
         const inst = bootstrap.Modal.getInstance(modalEl);
         if (inst) {
-          try { inst.hide(); } catch (_) {}
-          try { inst.dispose(); } catch (_) {}
+          try { inst.hide(); } catch (_) { }
+          try { inst.dispose(); } catch (_) { }
         }
       }
-    } catch (_) {}
+    } catch (_) { }
     modalEl.classList.remove("show");
     modalEl.style.display = "none";
     modalEl.setAttribute("aria-hidden", "true");
@@ -247,6 +247,7 @@
     loadMaterials();
     setupFilters();
     loadCompanyIntelligence();
+    initCourseraIntegration();
 
     // Check if navigating to start learning directly
     const urlParams = new URLSearchParams(window.location.search);
@@ -257,15 +258,22 @@
       return;
     }
 
-    // Auto-switch tab if URL hash specified (#company-pane, #my-track-pane, etc.)
-    const hash = window.location.hash;
-    if (hash) {
+    // Auto-switch tab if URL hash specified (#company-pane, #coursera-pane, #my-track-pane, etc.)
+    function activateTabFromHash() {
+      const hash = window.location.hash;
+      if (!hash) return;
       const tabTarget = document.querySelector(`[data-bs-target="${hash}"]`);
-      if (tabTarget) {
+      if (tabTarget && typeof bootstrap !== "undefined" && bootstrap.Tab) {
         const tab = bootstrap.Tab.getOrCreateInstance(tabTarget);
         if (tab) tab.show();
+        if (hash === "#coursera-pane" && !courseraState.initialized) {
+          courseraState.initialized = true;
+          loadCourseraCourses(false);
+        }
       }
     }
+    activateTabFromHash();
+    window.addEventListener("hashchange", activateTabFromHash);
   }
 
   // --------------------------------------------------------------------------
@@ -463,8 +471,8 @@
           </div>
           <div class="row g-3">
             ${filtered.map(t => {
-              const isChecked = modalDraftSelected.has(t.name);
-              return `
+        const isChecked = modalDraftSelected.has(t.name);
+        return `
                 <div class="col-md-6 col-lg-3">
                   <div 
                     class="topic-selector-card ${isChecked ? 'selected' : ''}" 
@@ -496,7 +504,7 @@
                   </div>
                 </div>
               `;
-            }).join("")}
+      }).join("")}
           </div>
         </div>
       `;
@@ -1062,28 +1070,28 @@
             ` : `
               <div class="row g-3">
                 ${filteredMilestones.map((m, mIdx) => {
-                  const mId = m.id || `m-${mIdx}`;
-                  const isChecked = Array.isArray(completedIds) && completedIds.includes(mId);
-                  const scoreInfo = scoresMap[mId];
-                  const subjectMeta = getSubjectColor(m.subject);
-                  const subtopics = m.subtopics || [];
-                  const practiceQuestions = m.practice_questions || [];
+        const mId = m.id || `m-${mIdx}`;
+        const isChecked = Array.isArray(completedIds) && completedIds.includes(mId);
+        const scoreInfo = scoresMap[mId];
+        const subjectMeta = getSubjectColor(m.subject);
+        const subtopics = m.subtopics || [];
+        const practiceQuestions = m.practice_questions || [];
 
-                  let scorePillHtml = `<span class="badge bg-light text-muted border small"><span class="me-1">⏳</span>Not Tested</span>`;
-                  if (scoreInfo && scoreInfo.attempts) {
-                    const pct = Number(scoreInfo.percentage || 0);
-                    if (pct >= 60.0) {
-                      scorePillHtml = `<span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold small">
+        let scorePillHtml = `<span class="badge bg-light text-muted border small"><span class="me-1">⏳</span>Not Tested</span>`;
+        if (scoreInfo && scoreInfo.attempts) {
+          const pct = Number(scoreInfo.percentage || 0);
+          if (pct >= 60.0) {
+            scorePillHtml = `<span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold small">
                         <span class="me-1">🏆</span>Best: ${pct}% (Passed)
                       </span>`;
-                    } else {
-                      scorePillHtml = `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold small">
+          } else {
+            scorePillHtml = `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold small">
                         <span class="me-1">⚠️</span>Score: ${pct}% (Retake to Pass)
                       </span>`;
-                    }
-                  }
+          }
+        }
 
-                  return `
+        return `
                     <div class="col-lg-6">
                       <div class="roadmap-step-card h-100 d-flex flex-column justify-content-between ${isChecked ? 'completed' : ''}" id="step-card-${r.slug}-${mId}">
                         <div>
@@ -1168,7 +1176,7 @@
                       </div>
                     </div>
                   `;
-                }).join("")}
+      }).join("")}
               </div>
             `}
           </div>
@@ -1775,18 +1783,18 @@
 
             <div class="row g-2 mb-3">
               ${options.map((opt, oIdx) => {
-                let optClass = "border bg-white";
-                let badgeClass = "bg-light text-dark";
+          let optClass = "border bg-white";
+          let badgeClass = "bg-light text-dark";
 
-                if (oIdx === correctChoice) {
-                  optClass = "border-success bg-success-subtle text-success fw-bold";
-                  badgeClass = "bg-success text-white";
-                } else if (oIdx === userChoice && !isCorrect) {
-                  optClass = "border-danger bg-danger-subtle text-danger";
-                  badgeClass = "bg-danger text-white";
-                }
+          if (oIdx === correctChoice) {
+            optClass = "border-success bg-success-subtle text-success fw-bold";
+            badgeClass = "bg-success text-white";
+          } else if (oIdx === userChoice && !isCorrect) {
+            optClass = "border-danger bg-danger-subtle text-danger";
+            badgeClass = "bg-danger text-white";
+          }
 
-                return `
+          return `
                   <div class="col-md-6">
                     <div class="p-2.5 rounded-3 ${optClass} small d-flex align-items-center gap-2">
                       <span class="badge ${badgeClass} rounded-circle" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;">
@@ -1798,7 +1806,7 @@
                     </div>
                   </div>
                 `;
-              }).join("")}
+        }).join("")}
             </div>
 
             <div class="p-3 bg-light rounded-3 border">
@@ -1909,7 +1917,7 @@
     }
   }
 
-    function getCompanyLogoSvg(slug) {
+  function getCompanyLogoSvg(slug) {
     const s = String(slug || '').toLowerCase().trim();
     if (s === 'amazon') {
       return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="vertical-align: middle;"><text x="2" y="16.5" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="16" fill="#111827">a</text><path d="M6.5 17.5C10.5 20.2 16 19.8 20.5 15.5" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"/><path d="M19 14.5L21.5 15.5L19.5 18" stroke="#ff9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1975,7 +1983,7 @@
     `).join("");
   }
 
-  window.selectCompany = async function(slug) {
+  window.selectCompany = async function (slug) {
     activeCompanySlug = slug;
     document.querySelectorAll(".company-selector-chip").forEach(btn => {
       if (btn.id === `chip-company-${slug}`) {
@@ -2097,7 +2105,7 @@
               ${rounds.map((rd, i) => `
                 <div class="p-3 border rounded-3 bg-light">
                   <div class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-                    <span class="badge bg-primary rounded-circle" style="width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem;">${i+1}</span>
+                    <span class="badge bg-primary rounded-circle" style="width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem;">${i + 1}</span>
                     <span>${escapeHtml(rd.round)}</span>
                   </div>
                   <div class="text-secondary small ps-4">${escapeHtml(rd.details)}</div>
@@ -2246,7 +2254,7 @@
           ${prepStrategy.map((step, idx) => `
             <div class="col-md-6 col-lg-3">
               <div class="card h-100 border p-3 bg-light" style="border-radius: 14px;">
-                <span class="badge bg-primary rounded-pill mb-2 align-self-start fw-bold">Sprint Week ${idx+1}</span>
+                <span class="badge bg-primary rounded-pill mb-2 align-self-start fw-bold">Sprint Week ${idx + 1}</span>
                 <p class="text-dark small mb-0 lh-base">
                   ${escapeHtml(step)}
                 </p>
@@ -2322,13 +2330,13 @@
         <!-- Questions List Container -->
         <div class="d-flex flex-column gap-3" id="company-questions-list">
           ${sampleQuestions.map((q, qIndex) => {
-            const qId = `q-${c.slug}-${qIndex}`;
-            const solId = `sol-${c.slug}-${qIndex}`;
-            const secName = q.section || 'Quantitative Ability';
-            const diff = (q.difficulty || 'medium').toLowerCase();
-            const diffBadgeClass = diff === 'easy' ? 'bg-success-subtle text-success' : (diff === 'hard' ? 'bg-danger-subtle text-danger' : 'bg-warning-subtle text-warning');
+      const qId = `q-${c.slug}-${qIndex}`;
+      const solId = `sol-${c.slug}-${qIndex}`;
+      const secName = q.section || 'Quantitative Ability';
+      const diff = (q.difficulty || 'medium').toLowerCase();
+      const diffBadgeClass = diff === 'easy' ? 'bg-success-subtle text-success' : (diff === 'hard' ? 'bg-danger-subtle text-danger' : 'bg-warning-subtle text-warning');
 
-            return `
+      return `
               <div class="p-4 border rounded-4 bg-light company-question-item transition-all" data-section="${escapeHtml(secName)}" id="card-${qId}">
                 <div class="d-flex justify-content-between align-items-start gap-2 mb-2.5 flex-wrap">
                   <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -2390,7 +2398,7 @@
                 </div>
               </div>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       </div>
 
@@ -2409,7 +2417,7 @@
     `;
   }
 
-  window.checkCompanyOption = function(qId, selectedIdx, correctIdx, solId) {
+  window.checkCompanyOption = function (qId, selectedIdx, correctIdx, solId) {
     const container = document.getElementById(`options-container-${qId}`);
     if (!container) return;
     const isCorrect = (selectedIdx === correctIdx);
@@ -2466,7 +2474,7 @@
     }
   };
 
-  window.filterCompanyQuestions = function(sectionName, btnEl) {
+  window.filterCompanyQuestions = function (sectionName, btnEl) {
     document.querySelectorAll(".company-topic-filter-btn").forEach(btn => {
       btn.className = "btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fw-semibold company-topic-filter-btn";
     });
@@ -2491,14 +2499,14 @@
     }
   };
 
-  window.toggleSolution = function(id) {
+  window.toggleSolution = function (id) {
     const el = document.getElementById(id);
     if (el) {
       el.style.display = (el.style.display === "none" || !el.style.display) ? "block" : "none";
     }
   };
 
-  window.switchTabToMyTrack = function() {
+  window.switchTabToMyTrack = function () {
     const trackTabBtn = document.getElementById("my-track-tab");
     if (trackTabBtn) {
       bootstrap.Tab.getOrCreateInstance(trackTabBtn).show();
@@ -2746,7 +2754,7 @@
   }
 
   let activeTextbookCategory = "all";
-  window.filterTextbookCategory = function(cat) {
+  window.filterTextbookCategory = function (cat) {
     activeTextbookCategory = cat;
     document.querySelectorAll(".textbook-cat-btn").forEach(btn => {
       if (btn.getAttribute("data-cat") === cat) {
@@ -2961,10 +2969,10 @@
                   <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
                     <span class="badge rounded-pill fw-bold" style="background: ${accentColor}; font-size: 0.75rem;">${escapeHtml(subject.toUpperCase())} TEXTBOOK</span>
                     <span class="badge bg-white text-dark small fw-semibold">${book.chapters_count || 9} Chapters</span>
-                    ${book.has_physical_pdf 
-                      ? `<span class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold">✅ Master PDF Synced</span>`
-                      : `<span class="badge bg-info-subtle text-info border border-info-subtle small fw-semibold">📘 Built-in Knowledge Base</span>`
-                    }
+                    ${book.has_physical_pdf
+          ? `<span class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold">✅ Master PDF Synced</span>`
+          : `<span class="badge bg-info-subtle text-info border border-info-subtle small fw-semibold">📘 Built-in Knowledge Base</span>`
+        }
                   </div>
                   <h4 class="fw-bold mb-0 text-white" style="cursor: pointer;" onclick="openBookFullReader('${escapeHtml(book.slug)}', '${escapeHtml(subject)}')">${escapeHtml(book.title)}</h4>
                 </div>
@@ -3060,7 +3068,7 @@
   // Reader font scale state
   let currentBookFontSize = 1.0;
 
-  window.switchBookModalTab = function(tabName) {
+  window.switchBookModalTab = function (tabName) {
     const readerTabBtn = document.getElementById("book-tab-btn-reader");
     const chaptersTabBtn = document.getElementById("book-tab-btn-chapters");
     const readerView = document.getElementById("book-view-reader");
@@ -3079,7 +3087,7 @@
     }
   };
 
-  window.jumpToChapterInReader = function(chNum) {
+  window.jumpToChapterInReader = function (chNum) {
     switchBookModalTab("reader");
     setTimeout(() => {
       const anchor = document.getElementById(`chapter-${chNum}`);
@@ -3098,7 +3106,7 @@
     }, 150);
   };
 
-  window.jumpToChapterSection = function(chNum, sectionType) {
+  window.jumpToChapterSection = function (chNum, sectionType) {
     switchBookModalTab("reader");
     setTimeout(() => {
       const chAnchor = document.getElementById(`chapter-${chNum}`);
@@ -3125,7 +3133,7 @@
     }, 150);
   };
 
-  window.filterReaderSection = function(sectionType) {
+  window.filterReaderSection = function (sectionType) {
     document.querySelectorAll(".section-filter-btn").forEach(btn => {
       if (btn.getAttribute("data-filter") === sectionType) {
         btn.classList.add("active");
@@ -3177,11 +3185,11 @@
     }
   };
 
-  window.openBookToChapter = function(slug, subject, chNum) {
+  window.openBookToChapter = function (slug, subject, chNum) {
     openBookFullReader(slug, subject, chNum);
   };
 
-  window.openBookChaptersModal = async function(subject) {
+  window.openBookChaptersModal = async function (subject) {
     // Locate slug from prescribed books catalog
     let matchedSlug = "java-prescribed-textbook";
     if (prescribedBooksData && prescribedBooksData.length) {
@@ -3192,10 +3200,10 @@
     switchBookModalTab("chapters");
   };
 
-  window.openBookFullReader = async function(slug, subject, targetChapter = null) {
+  window.openBookFullReader = async function (slug, subject, targetChapter = null) {
     activeBookSubject = subject;
     const subLower = (subject || "").toLowerCase();
-    
+
     let icon = "📚";
     if (subLower.includes("c++") || subLower.includes("cpp")) icon = "⚡";
     else if (subLower.includes("rust")) icon = "🦀";
@@ -3321,7 +3329,7 @@
             <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none" onclick="jumpToChapterInReader(${currNum})">⬆ Top of Chapter ${currNum}</button>
             ${nextNum ? `<button type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold shadow-sm" onclick="jumpToChapterInReader(${nextNum})">Chapter ${nextNum} →</button>` : `<span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill">🎉 Complete Syllabus Mastered</span>`}
           `;
-          
+
           if (idx < h2Elements.length - 1) {
             h2Elements[idx + 1].parentNode.insertBefore(stepperDiv, h2Elements[idx + 1]);
           } else {
@@ -3361,7 +3369,7 @@
       const tocSearch = document.getElementById("book-toc-search-input");
       if (tocSearch) {
         tocSearch.value = "";
-        tocSearch.oninput = function() {
+        tocSearch.oninput = function () {
           const q = this.value.toLowerCase().trim();
           document.querySelectorAll("#book-toc-list .book-toc-item").forEach(item => {
             const txt = item.textContent.toLowerCase();
@@ -3516,7 +3524,7 @@
     }
   }
 
-  window.startBookExam = async function(subject) {
+  window.startBookExam = async function (subject) {
     activeQuiz.quizType = "daily";
     activeQuiz.roadmapSlug = null;
     activeQuiz.milestoneId = null;
@@ -3568,7 +3576,7 @@
     }
   };
 
-  window.handleBookPdfUpload = async function(input, subject) {
+  window.handleBookPdfUpload = async function (input, subject) {
     if (!input || !input.files || !input.files[0]) return;
     const file = input.files[0];
     if (!file.name.toLowerCase().endsWith(".pdf")) {
@@ -3593,6 +3601,199 @@
       input.value = "";
     }
   };
+
+  // --------------------------------------------------------------------------
+  // COURSERA CATALOG INTEGRATION
+  // --------------------------------------------------------------------------
+
+  const courseraState = {
+    query: "",
+    track: "",
+    language: "en",
+    offset: 0,
+    limit: 12,
+    totalMatched: 0,
+    courses: [],
+    initialized: false,
+  };
+
+  function safeCourseraUrl(url) {
+    if (!url) return "";
+    try {
+      const parsed = new URL(String(url), window.location.origin);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+    } catch (_) { }
+    return "";
+  }
+
+  function initCourseraIntegration() {
+    const courseraTabBtn = document.getElementById("coursera-tab");
+    if (courseraTabBtn) {
+      courseraTabBtn.addEventListener("shown.bs.tab", () => {
+        if (!courseraState.initialized) {
+          courseraState.initialized = true;
+          loadCourseraCourses(false);
+        }
+      });
+    }
+    if (window.location.hash === "#coursera-pane") {
+      courseraState.initialized = true;
+      loadCourseraCourses(false);
+    }
+  }
+
+  window.filterCourseraTrack = function (track, btnEl) {
+    courseraState.track = track || "";
+    courseraState.offset = 0;
+    document.querySelectorAll("#coursera-track-filters .coursera-filter-btn").forEach((b) => {
+      b.classList.remove("active");
+    });
+    if (btnEl) btnEl.classList.add("active");
+    loadCourseraCourses(false);
+  };
+
+  window.searchCourseraCourses = function () {
+    const inputEl = document.getElementById("coursera-search-input");
+    const langEl = document.getElementById("coursera-language-select");
+    courseraState.query = inputEl ? inputEl.value.trim() : "";
+    courseraState.language = langEl ? langEl.value : "en";
+    courseraState.offset = 0;
+    loadCourseraCourses(false);
+  };
+
+  window.loadMoreCourseraCourses = function () {
+    courseraState.offset += courseraState.limit;
+    loadCourseraCourses(true);
+  };
+
+  async function loadCourseraCourses(append = false) {
+    const grid = document.getElementById("coursera-courses-grid");
+    const statusBadge = document.getElementById("coursera-status-badge");
+    const metaEl = document.getElementById("coursera-results-meta");
+    const loadMoreWrap = document.getElementById("coursera-load-more-container");
+    const loadMoreBtn = document.getElementById("coursera-load-more-btn");
+
+    if (!grid) return;
+
+    if (!append) {
+      grid.innerHTML = `
+        <div class="col-12 text-center py-5 text-muted">
+          <div class="spinner-border text-primary mb-2" role="status"></div>
+          <div>Fetching Coursera courses...</div>
+        </div>
+      `;
+    } else if (loadMoreBtn) {
+      loadMoreBtn.disabled = true;
+      loadMoreBtn.textContent = "Loading...";
+    }
+
+    try {
+      const res = await api.coursera.getCourses({
+        query: courseraState.query,
+        track: courseraState.track,
+        language: courseraState.language,
+        limit: courseraState.limit,
+        offset: courseraState.offset,
+      });
+
+      const payload = (res && res.data) ? res.data : {};
+      const newCourses = Array.isArray(payload.courses) ? payload.courses : [];
+      courseraState.totalMatched = Number(payload.total_matched || newCourses.length || 0);
+      courseraState.courses = append ? courseraState.courses.concat(newCourses) : newCourses;
+
+      if (statusBadge) {
+        const authMode = payload.auth_mode || "public_catalog";
+        const catalogTotal = Number(payload.catalog_total || 0);
+        if (payload.source === "coursera_live_api") {
+          statusBadge.textContent = payload.key_configured
+            ? `Live API (${authMode}) • ${catalogTotal.toLocaleString()} Catalog Courses`
+            : `Live Public Catalog • ${catalogTotal.toLocaleString()} Coursera Courses`;
+          statusBadge.className = "badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill small fw-semibold";
+        } else {
+          statusBadge.textContent = payload.warning || "Coursera Unavailable";
+          statusBadge.className = "badge bg-warning text-dark px-2.5 py-1 rounded-pill small fw-semibold";
+        }
+      }
+
+      if (metaEl) {
+        metaEl.textContent = `Showing ${courseraState.courses.length} of ${courseraState.totalMatched} matching courses`;
+      }
+
+      if (!courseraState.courses.length) {
+        grid.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <div class="fs-2 mb-2">🌐</div>
+            <h6 class="fw-bold text-dark">No Coursera courses matched your filter</h6>
+            <p class="text-muted small mb-3">${escapeHtml(payload.warning || "Try a broader keyword or switch to All Courses.")}</p>
+            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('coursera-search-input').value=''; filterCourseraTrack('', document.querySelector('#coursera-track-filters .coursera-filter-btn'))">Reset Filters</button>
+          </div>
+        `;
+      } else if (window.CourseraCatalogWidget) {
+        grid.innerHTML = courseraState.courses.map((c) => window.CourseraCatalogWidget.renderCourseCardHtml(c)).join("");
+        window.CourseraCatalogWidget.bindCardClicks(grid);
+      } else {
+        grid.innerHTML = courseraState.courses.map((c) => {
+          const safePhoto = safeCourseraUrl(c.photo_url);
+          const certBadge = (Array.isArray(c.certificates) && c.certificates.length)
+            ? `<span class="badge bg-warning-subtle text-dark border border-warning-subtle rounded-pill" style="font-size: 0.7rem;">🎓 Certificate</span>`
+            : "";
+          const langBadge = (Array.isArray(c.languages) && c.languages.length)
+            ? `<span class="badge bg-light text-secondary border rounded-pill" style="font-size: 0.7rem;">${escapeHtml(c.languages[0].toUpperCase())}</span>`
+            : "";
+
+          return `
+            <div class="col-md-6 col-xl-4">
+              <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius: 18px; border: 1px solid #e2e8f0 !important;">
+                <div class="position-relative" style="height: 165px; background: linear-gradient(135deg, #062126 0%, #0d9488 100%);">
+                  ${safePhoto
+              ? `<img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(c.name)}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" onerror="this.style.display='none'" />`
+              : `<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white fs-1">🌐</div>`}
+                  <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 start-0 m-2 px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">Coursera</span>
+                </div>
+                <div class="card-body d-flex flex-column p-3.5">
+                  <div class="d-flex align-items-center justify-content-between gap-2 mb-2 flex-wrap">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill fw-semibold" style="font-size: 0.72rem; max-width: 72%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(c.partner || "Coursera Partner")}</span>
+                    <div class="d-flex gap-1">${certBadge}${langBadge}</div>
+                  </div>
+                  <h6 class="fw-bold text-dark mb-2" style="line-height: 1.35;">${escapeHtml(c.name)}</h6>
+                  <p class="text-secondary small mb-3 flex-grow-1" style="font-size: 0.82rem; line-height: 1.45;">
+                    ${escapeHtml(c.short_description || c.description || "Structured online course from Coursera.")}
+                  </p>
+                  <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto gap-2">
+                    <span class="text-muted small fw-medium" style="font-size: 0.76rem;">⏱️ ${escapeHtml(c.workload || "Self-paced")}</span>
+                    <a href="coursera-course-view.html?slug=${encodeURIComponent(c.slug || "")}" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
+                      Open Course &rarr;
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (loadMoreWrap && loadMoreBtn) {
+        loadMoreBtn.disabled = false;
+        loadMoreBtn.textContent = "Load More Courses";
+        loadMoreWrap.style.display = courseraState.courses.length < courseraState.totalMatched ? "block" : "none";
+      }
+    } catch (err) {
+      if (statusBadge) {
+        statusBadge.textContent = "Connection Error";
+        statusBadge.className = "badge bg-danger-subtle text-danger px-2.5 py-1 rounded-pill small fw-semibold";
+      }
+      grid.innerHTML = `
+        <div class="col-12">
+          <div class="alert alert-warning rounded-4 mb-0">
+            Could not load Coursera courses: ${escapeHtml(err.message || "Request failed")}
+          </div>
+        </div>
+      `;
+      if (loadMoreWrap) loadMoreWrap.style.display = "none";
+    }
+  }
 
   function escapeHtml(str) {
     if (!str) return "";
