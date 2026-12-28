@@ -644,13 +644,6 @@
               <span>Company Exam Guides</span>
             </button>
           </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link fw-bold px-4 rounded-pill d-flex align-items-center gap-1.5" id="coursera-tab"
-              data-bs-toggle="pill" data-bs-target="#coursera-pane" type="button" role="tab">
-              <span>🌐</span>
-              <span>Coursera Courses</span>
-            </button>
-          </li>
         </ul>
 
         <!-- Tab Content -->
@@ -970,92 +963,6 @@
 
             <!-- Fallback/Legacy grid for extra company articles if any -->
             <div class="row g-4 mt-4" id="company-guides-grid" style="display: none;"></div>
-          </div>
-
-          <!-- TAB 5: COURSERA COURSES CATALOG -->
-          <div class="tab-pane fade" id="coursera-pane" role="tabpanel">
-            <div class="card border-0 mb-4 p-4 shadow-sm text-white position-relative overflow-hidden"
-              style="border-radius: 20px; background: linear-gradient(135deg, #062126 0%, #0d9488 55%, #0284c7 100%);">
-              <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
-                <div>
-                  <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                    <span class="badge bg-white text-primary fw-bold px-3 py-1 rounded-pill">🌐 Coursera
-                      Integration</span>
-                    <span
-                      class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill small fw-semibold"
-                      id="coursera-status-badge">Connecting to Coursera API...</span>
-                  </div>
-                  <h3 class="fw-bold mb-1 text-white">Explore Live Coursera Courses &amp; Certifications</h3>
-                  <p class="mb-0 text-light opacity-90 small" style="max-width: 720px;">
-                    Browse industry-recognized university &amp; tech partner courses fetched live from the Coursera
-                    catalog to complement your placement roadmap.
-                  </p>
-                </div>
-                <div class="d-flex gap-2 flex-wrap" style="min-width: 280px;">
-                  <input type="text" id="coursera-search-input" class="form-control rounded-pill px-3"
-                    placeholder="Search Coursera (e.g. Python, AWS, ML)..."
-                    onkeydown="if(event.key==='Enter') searchCourseraCourses()" />
-                  <button type="button" class="btn btn-warning text-dark fw-bold rounded-pill px-4 flex-shrink-0"
-                    onclick="searchCourseraCourses()">Search</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
-              <div class="d-flex flex-wrap gap-2" id="coursera-track-filters">
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary active rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="" onclick="filterCourseraTrack('', this)">All Courses</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="python" onclick="filterCourseraTrack('python', this)">🐍 Python</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="java" onclick="filterCourseraTrack('java', this)">☕ Java</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="ai_ml" onclick="filterCourseraTrack('ai_ml', this)">🤖 AI &amp; ML</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="data_science" onclick="filterCourseraTrack('data_science', this)">📊 Data Science</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="aws" onclick="filterCourseraTrack('aws', this)">🚀 AWS &amp; Cloud</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="cybersecurity" onclick="filterCourseraTrack('cybersecurity', this)">🛡️
-                  Cybersecurity</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="web_dev" onclick="filterCourseraTrack('web_dev', this)">🌐 Web Dev</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="devops" onclick="filterCourseraTrack('devops', this)">🔄 DevOps</button>
-                <button type="button"
-                  class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold coursera-filter-btn"
-                  data-track="sql_db" onclick="filterCourseraTrack('sql_db', this)">🗄️ SQL &amp; DB</button>
-              </div>
-              <div class="d-flex align-items-center gap-2">
-                <span class="small text-muted fw-semibold" id="coursera-results-meta">Loading catalog...</span>
-                <select id="coursera-language-select" class="form-select form-select-sm rounded-pill"
-                  style="width: auto;" onchange="searchCourseraCourses()">
-                  <option value="en" selected>English</option>
-                  <option value="all">All Languages</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="row g-4" id="coursera-courses-grid">
-              <div class="col-12 text-center py-5 text-muted">
-                <div class="spinner-border text-primary mb-2" role="status"></div>
-                <div>Loading Coursera catalog...</div>
-              </div>
-            </div>
-
-            <div class="text-center mt-4" id="coursera-load-more-container" style="display: none;">
-              <button type="button" class="btn btn-outline-primary rounded-pill px-4 fw-bold"
-                id="coursera-load-more-btn" onclick="loadMoreCourseraCourses()">Load More Courses</button>
-            </div>
           </div>
         </div>
 
@@ -1584,9 +1491,8 @@
   <!-- Simple Markdown parser for client-side rendering -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="js/api.js"></script>
-  <script src="js/candidate-navbar.js?v=1.0"></script>
+  <script src="js/candidate-navbar.js?v=20261221_v1"></script>
   <script src="js/auth-guard.js"></script>
-  <script src="js/coursera-courses.js?v=1.0"></script>
   <script src="js/study-materials.js"></script>
 </body>
 

@@ -13,7 +13,7 @@ An all-in-one **Career Preparation, Campus Placement, and AI-Powered Hiring Plat
 ### Candidate & Student Workspace
 - **Resume Analyzer & ATS Scoring:** Upload resumes (`.pdf`, `.docx`, `.txt`), extract skills/experience, check ATS compatibility, and match against jobs using **Qdrant** vector embeddings (`sentence-transformers/all-MiniLM-L6-v2`).
 - **AI Portfolio Builder (`portfolio-builder.html` & `portfolio.html`):** Auto-generates and customizes shareable public portfolios (`/portfolio.html?slug=...`) with **Signature Pro** themes (*Aurora Spotlight Bento*, *Product Case-Study Studio*, *Command Center IDE*, *Nordic Swiss Executive*), color palettes, Google Fonts, section reordering, availability badges, endorsements, HTML export, PDF/Print CV, and QR codes.
-- **Learning Studio & Coursera Integration (`course-learning.html`, `coursera-course-view.html`):** Sequential roadmap unlocking, prescribed CS textbooks, timed milestone quizzes, and an embedded Coursera catalog with on-platform enrollment and progress persistence.
+- **Learning Studio & Textbooks (`course-learning.html`):** Sequential roadmap unlocking, prescribed CS textbooks, and timed milestone quizzes.
 - **Placement Compass (`placement-compass.html`):**
   - *College Hub:* Placement probability predictor, company comparisons, Reddit/Glassdoor review summaries, hiring drives with Google Calendar & `.ics` download, mock test trajectory tracker, and document readiness checklist (persisted in PostgreSQL).
   - *School & Career Hub:* 10th/12th stream explorer, AI pathway recommender, entrance exam calendar, career positions, top colleges, and degree course comparisons.

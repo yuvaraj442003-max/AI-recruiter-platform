@@ -2204,3 +2204,1421 @@ def _sync_live_candidate_performance(
 
     except Exception as err:
         logger.warning(f"Could not sync live candidate performance: {err}")
+
+
+def _extract_json_block(raw: str) -> Optional[Any]:
+    if not raw:
+        return None
+    text = raw.strip()
+    if "```" in text:
+        parts = text.split("```")
+        for part in parts:
+            cleaned = part.strip()
+            if cleaned.startswith("json"):
+                cleaned = cleaned[4:].strip()
+            if cleaned.startswith("{") or cleaned.startswith("["):
+                text = cleaned
+                break
+    try:
+        return json.loads(text)
+    except Exception:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            try:
+                return json.loads(text[start:end + 1])
+            except Exception:
+                return None
+    return None
+
+
+def _build_fallback_topic_qa(course_id: str, topic_id: str, topic_title: str, module_title: str = "") -> List[Dict[str, Any]]:
+    clean_topic = (topic_title or "Core Concept").strip()
+    clean_course = (course_id or "Software Engineering").upper()
+    ctx = f"{clean_topic} ({module_title})" if module_title else clean_topic
+    return [
+        {
+            "id": f"{topic_id}_q1",
+            "type": "mcq",
+            "question": f"Why do we use {clean_topic} in {clean_course}?",
+            "options": [
+                f"To solve problems cleanly and keep code easy to understand",
+                "To skip checking for errors in user input",
+                "To delete all saved data in the database",
+                "To stop writing tests for the project",
+            ],
+            "correct_index": 0,
+            "explanation": f"{clean_topic} helps you write clean, reliable code that is easy to fix and grow.",
+            "key_concepts": [clean_topic.lower(), "clean", "easy", "code", "solve"],
+        },
+        {
+            "id": f"{topic_id}_q2",
+            "type": "mcq",
+            "question": f"What is a good habit when using {clean_topic} in a real project?",
+            "options": [
+                "Save passwords directly inside your code",
+                "Check inputs for mistakes and test your code",
+                "Copy and paste the same code everywhere",
+                "Ignore errors when the program runs",
+            ],
+            "correct_index": 1,
+            "explanation": f"Checking inputs and testing your code keeps {clean_topic} working safely for users.",
+            "key_concepts": ["check", "test", "input", clean_topic.lower()],
+        },
+        {
+            "id": f"{topic_id}_q3",
+            "type": "open_ended",
+            "question": f"In simple words, what is {clean_topic} and where can you use it?",
+            "model_answer": f"{clean_topic} helps organize {clean_course} code clearly so it works well—for example, in a web app, API, or student project.",
+            "explanation": f"A good answer explains {clean_topic} simply and gives one short example of where it is useful.",
+            "key_concepts": [clean_topic.lower(), "example", "use", "app", "data", "code", "project"],
+        },
+    ]
+
+
+def _sanitize_qa_for_client(questions: List[Dict[str, Any]], progress_map: Dict[str, Any]) -> List[Dict[str, Any]]:
+    sanitized = []
+    for q in questions:
+        qid = q.get("id")
+        prev = progress_map.get(qid) if isinstance(progress_map, dict) else None
+        item = {
+            "id": qid,
+            "type": q.get("type", "mcq"),
+            "question": q.get("question", ""),
+            "options": q.get("options", []) if q.get("type", "mcq") == "mcq" else [],
+            "answered": bool(prev),
+            "previous_result": prev,
+        }
+        sanitized.append(item)
+    return sanitized
+
+
+def generate_topic_qa_questions(
+    db: Session,
+    user_id: uuid.UUID,
+    course_id: str,
+    topic_id: str,
+    topic_title: str,
+    module_title: str = "",
+    regenerate: bool = False,
+) -> Dict[str, Any]:
+    """Generates (or loads cached) AI Q&A questions for the active Course Learning topic."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    state: Dict[str, Any] = {}
+    if pref and pref.journey_state_json:
+        try:
+            loaded = json.loads(pref.journey_state_json)
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    sessions = state.setdefault("topic_qa_sessions", {})
+    progress_root = state.setdefault("topic_qa_progress", {})
+    course_prog = progress_root.setdefault(course_id, {})
+    topic_prog = course_prog.setdefault(topic_id, {"answers": {}, "mastery_percent": 0, "passed": False})
+
+    cache_key = f"{course_id}::{topic_id}"
+    questions = None if regenerate else sessions.get(cache_key)
+
+    source = "cached"
+    if not isinstance(questions, list) or not questions:
+        source = "template"
+        try:
+            from app.ai.llm_service import generate as llm_generate
+            sys_prompt = (
+                "You are a friendly teacher. Write 3 very simple, easy-to-understand learning questions in plain everyday English "
+                "(short sentences, no complex words or jargon) for the given topic as valid JSON: {\"questions\": [...]}. "
+                "Include 2 'mcq' questions (each with 'type':'mcq', 'question', 'options' of 4 short simple strings, "
+                "'correct_index' 0-3, 'explanation' in simple English) and 1 'open_ended' question ('type':'open_ended', "
+                "'question', 'model_answer', 'explanation', 'key_concepts' list of 4-6 lowercase keywords)."
+            )
+            usr_prompt = (
+                f"Course: {course_id}\nModule: {module_title or 'Core Module'}\nTopic: {topic_title}\n"
+                "Create practical, clear questions that help a student learn and verify mastery of this topic."
+            )
+            raw_ai = llm_generate(sys_prompt, usr_prompt, max_tokens=1100)
+            parsed = _extract_json_block(raw_ai) if raw_ai else None
+            ai_qs = parsed.get("questions") if isinstance(parsed, dict) else None
+            if isinstance(ai_qs, list) and len(ai_qs) >= 2:
+                normalized = []
+                for idx, q in enumerate(ai_qs[:3]):
+                    if not isinstance(q, dict) or not q.get("question"):
+                        continue
+                    qtype = q.get("type", "mcq")
+                    qid = f"{topic_id}_q{idx + 1}"
+                    if qtype == "open_ended":
+                        normalized.append({
+                            "id": qid,
+                            "type": "open_ended",
+                            "question": str(q["question"]).strip(),
+                            "model_answer": str(q.get("model_answer") or "").strip(),
+                            "explanation": str(q.get("explanation") or q.get("model_answer") or "").strip(),
+                            "key_concepts": [str(k).lower() for k in (q.get("key_concepts") or [])],
+                        })
+                    else:
+                        opts = [str(o) for o in (q.get("options") or [])[:4]]
+                        if len(opts) == 4:
+                            cidx = int(q.get("correct_index", 0))
+                            if cidx < 0 or cidx > 3:
+                                cidx = 0
+                            normalized.append({
+                                "id": qid,
+                                "type": "mcq",
+                                "question": str(q["question"]).strip(),
+                                "options": opts,
+                                "correct_index": cidx,
+                                "explanation": str(q.get("explanation") or "").strip(),
+                            })
+                if len(normalized) >= 2:
+                    questions = normalized
+                    source = "ai"
+        except Exception as ai_err:
+            logger.warning(f"AI Topic Q&A generation fallback used for {topic_id}: {ai_err}")
+
+        if not questions:
+            questions = _build_fallback_topic_qa(course_id, topic_id, topic_title, module_title)
+
+        sessions[cache_key] = questions
+        if regenerate:
+            topic_prog["answers"] = {}
+            topic_prog["mastery_percent"] = 0
+            topic_prog["passed"] = False
+
+        if not pref:
+            pref = StudentLearningPreference(user_id=user_id, journey_state_json=json.dumps(state))
+            db.add(pref)
+        else:
+            pref.journey_state_json = json.dumps(state)
+        db.commit()
+
+    return {
+        "course_id": course_id,
+        "topic_id": topic_id,
+        "topic_title": topic_title,
+        "source": source,
+        "mastery_percent": topic_prog.get("mastery_percent", 0),
+        "passed": topic_prog.get("passed", False),
+        "questions": _sanitize_qa_for_client(questions, topic_prog.get("answers", {})),
+    }
+
+
+def evaluate_topic_qa_answer(
+    db: Session,
+    user_id: uuid.UUID,
+    course_id: str,
+    topic_id: str,
+    question_id: str,
+    selected_option_index: Optional[int] = None,
+    user_answer: str = "",
+) -> Dict[str, Any]:
+    """Evaluates a student's MCQ or open-ended answer, provides feedback & explanation, and updates progress."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    if not pref or not pref.journey_state_json:
+        raise ValueError("Topic Q&A session not found. Please reload the topic.")
+
+    state = json.loads(pref.journey_state_json)
+    cache_key = f"{course_id}::{topic_id}"
+    questions = (state.get("topic_qa_sessions") or {}).get(cache_key) or []
+    question = next((q for q in questions if q.get("id") == question_id), None)
+    if not question:
+        raise ValueError("Question not found in active topic session.")
+
+    qtype = question.get("type", "mcq")
+    is_correct = False
+    score_percent = 0
+    feedback = ""
+    correct_answer = ""
+    explanation = question.get("explanation") or ""
+
+    if qtype == "mcq":
+        correct_idx = int(question.get("correct_index", 0))
+        opts = question.get("options") or []
+        correct_answer = opts[correct_idx] if 0 <= correct_idx < len(opts) else ""
+        is_correct = (selected_option_index is not None and int(selected_option_index) == correct_idx)
+        score_percent = 100 if is_correct else 0
+        feedback = (
+            "Great job! Your answer is correct."
+            if is_correct
+            else f"Not quite. The correct choice is {chr(65 + correct_idx)}: {correct_answer}"
+        )
+    else:
+        cleaned = (user_answer or "").strip()
+        correct_answer = question.get("model_answer") or explanation
+        if len(cleaned) < 5:
+            is_correct = False
+            score_percent = 0
+            feedback = "Please write a brief explanation (at least a few words) so we can evaluate your understanding."
+        else:
+            evaluated_by_ai = False
+            try:
+                from app.ai.llm_service import generate as llm_generate
+                sys_p = (
+                    "You are a supportive technical mentor evaluating a student's answer. "
+                    "Return valid JSON only: {\"score_percent\": 0-100, \"is_correct\": true/false, \"feedback\": \"2-sentence constructive feedback\"}."
+                )
+                usr_p = (
+                    f"Question: {question.get('question')}\n"
+                    f"Reference Answer: {correct_answer}\n"
+                    f"Student Answer: {cleaned}\n"
+                    "Grade fairly: >=60 is passing/correct if the student demonstrates the core idea."
+                )
+                raw_eval = llm_generate(sys_p, usr_p, max_tokens=300)
+                parsed = _extract_json_block(raw_eval) if raw_eval else None
+                if isinstance(parsed, dict) and "score_percent" in parsed:
+                    score_percent = max(0, min(100, int(parsed["score_percent"])))
+                    is_correct = bool(parsed.get("is_correct", score_percent >= 60))
+                    feedback = str(parsed.get("feedback") or "").strip()
+                    evaluated_by_ai = True
+            except Exception:
+                pass
+
+            if not evaluated_by_ai:
+                lower_ans = cleaned.lower()
+                keywords = question.get("key_concepts") or []
+                matched = sum(1 for kw in keywords if kw and kw in lower_ans)
+                word_count = len(cleaned.split())
+                base = min(60, word_count * 5) + min(40, matched * 15)
+                score_percent = max(20, min(100, base))
+                is_correct = score_percent >= 60
+                feedback = (
+                    "Solid explanation! You captured the key concepts clearly."
+                    if is_correct
+                    else "Good start, though your explanation is missing a few core details. Review the model answer below."
+                )
+
+    progress_root = state.setdefault("topic_qa_progress", {})
+    course_prog = progress_root.setdefault(course_id, {})
+    topic_prog = course_prog.setdefault(topic_id, {"answers": {}, "mastery_percent": 0, "passed": False})
+
+    result_record = {
+        "question_id": question_id,
+        "is_correct": is_correct,
+        "score_percent": score_percent,
+        "feedback": feedback,
+        "correct_answer": correct_answer,
+        "explanation": explanation,
+    }
+    topic_prog["answers"][question_id] = result_record
+
+    total_qs = max(1, len(questions))
+    answered_scores = [int(v.get("score_percent", 0)) for v in topic_prog["answers"].values()]
+    mastery_percent = round(sum(answered_scores) / total_qs)
+    passed_count = sum(1 for v in topic_prog["answers"].values() if v.get("is_correct"))
+    topic_passed = mastery_percent >= 60 and passed_count >= min(2, total_qs)
+
+    topic_prog["mastery_percent"] = mastery_percent
+    topic_prog["passed"] = topic_passed
+    pref.journey_state_json = json.dumps(state)
+    db.commit()
+
+    topic_completed_now = False
+    if topic_passed:
+        try:
+            comp_res = complete_course_topic(db, user_id, topic_id)
+            topic_completed_now = bool(comp_res)
+        except Exception:
+            pass
+
+    return {
+        **result_record,
+        "answered_count": len(topic_prog["answers"]),
+        "total_questions": total_qs,
+        "topic_mastery_percent": mastery_percent,
+        "topic_passed": topic_passed,
+        "topic_completed": topic_completed_now,
+    }
+
+
+def get_topic_qa_progress(db: Session, user_id: uuid.UUID, course_id: str) -> Dict[str, Any]:
+    """Returns persisted Q&A mastery progress for a course."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    if not pref or not pref.journey_state_json:
+        return {"course_id": course_id, "topics": {}}
+    try:
+        state = json.loads(pref.journey_state_json)
+        course_prog = (state.get("topic_qa_progress") or {}).get(course_id) or {}
+        return {"course_id": course_id, "topics": course_prog}
+    except Exception:
+        return {"course_id": course_id, "topics": {}}
+
+
+_INTAKE_STEPS = [
+    ("interests", "What topics or technology areas interest you most? (e.g., AI & Machine Learning, Backend Python/FastAPI, Full-Stack React, Data Science, Cloud & DevOps)"),
+    ("skills", "What skills or programming languages do you already know? (e.g., Basic Python, HTML/CSS, SQL, or None yet)"),
+    ("level", "What is your current knowledge level — Beginner, Intermediate, or Advanced?"),
+    ("goal", "What is your main learning goal and target timeline? (e.g., Become job-ready for SDE-1 in 6 weeks, Build real-world projects)"),
+]
+
+
+def ai_course_assistant_chat(
+    db: Session,
+    user_id: uuid.UUID,
+    message: str = "",
+    reset: bool = False,
+) -> Dict[str, Any]:
+    """Multi-turn AI intake assistant that interviews the student and gathers personalized course requirements."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    state: Dict[str, Any] = {}
+    if pref and pref.journey_state_json:
+        try:
+            loaded = json.loads(pref.journey_state_json)
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    if reset or not isinstance(state.get("ai_course_assistant"), dict):
+        state["ai_course_assistant"] = {
+            "step": 0,
+            "requirements": {},
+            "history": [
+                {
+                    "role": "assistant",
+                    "content": "Hi! I'm your AI Learning Architect. I'll ask you 4 quick questions and build a custom course tailored to your goals.\n\n" + _INTAKE_STEPS[0][1],
+                }
+            ],
+        }
+
+    session = state["ai_course_assistant"]
+    cleaned_msg = (message or "").strip()
+
+    if cleaned_msg and not reset:
+        session["history"].append({"role": "user", "content": cleaned_msg})
+        cur_step = int(session.get("step", 0))
+        if cur_step < len(_INTAKE_STEPS):
+            field_key = _INTAKE_STEPS[cur_step][0]
+            session["requirements"][field_key] = cleaned_msg
+            cur_step += 1
+        else:
+            prev_extra = session["requirements"].get("notes", "")
+            session["requirements"]["notes"] = f"{prev_extra} {cleaned_msg}".strip()
+        session["step"] = cur_step
+
+        if cur_step < len(_INTAKE_STEPS):
+            next_q = _INTAKE_STEPS[cur_step][1]
+            try:
+                from app.ai.llm_service import generate as llm_generate
+                sys_p = (
+                    "You are a friendly AI Learning Architect interviewing a student to design a personalized course. "
+                    "Acknowledge their previous answer in 1 short sentence, then naturally ask the next required question."
+                )
+                usr_p = (
+                    f"Student just answered: {cleaned_msg}\n"
+                    f"Collected so far: {json.dumps(session['requirements'])}\n"
+                    f"Next question to ask: {next_q}"
+                )
+                ai_reply = llm_generate(sys_p, usr_p, max_tokens=180)
+                reply_text = ai_reply.strip() if ai_reply else next_q
+            except Exception:
+                reply_text = next_q
+        else:
+            reqs = session["requirements"]
+            reply_text = (
+                f"Perfect! Based on your answers:\n"
+                f"• **Interests:** {reqs.get('interests', 'Software Engineering')}\n"
+                f"• **Current Skills:** {reqs.get('skills', 'Foundational')}\n"
+                f"• **Knowledge Level:** {reqs.get('level', 'Beginner')}\n"
+                f"• **Learning Goal:** {reqs.get('goal', 'Career Readiness')}\n\n"
+                f"✨ Automatically generating your personalized course with modules, lessons, and learning materials..."
+            )
+
+        session["history"].append({"role": "assistant", "content": reply_text})
+
+    if not pref:
+        pref = StudentLearningPreference(user_id=user_id, journey_state_json=json.dumps(state))
+        db.add(pref)
+    else:
+        pref.journey_state_json = json.dumps(state)
+    db.commit()
+
+    step_num = int(session.get("step", 0))
+    reqs_dict = session.get("requirements", {})
+    return {
+        "reply": session["history"][-1]["content"] if session.get("history") else "",
+        "step": step_num,
+        "total_steps": len(_INTAKE_STEPS),
+        "ready_to_generate": step_num >= 2 or bool(reqs_dict.get("interests") or reqs_dict.get("goal")),
+        "auto_generate_ready": step_num >= len(_INTAKE_STEPS),
+        "requirements": reqs_dict,
+        "history": session.get("history", []),
+    }
+
+
+def _build_fallback_custom_course(course_id: str, reqs: Dict[str, Any]) -> Dict[str, Any]:
+    interests = (reqs.get("interests") or reqs.get("goal") or "Full-Stack Engineering").strip()
+    skills = (reqs.get("skills") or "Core Programming").strip()
+    goal = (reqs.get("goal") or interests).strip()
+    level = (reqs.get("level") or "Intermediate").strip()
+    timeline = (reqs.get("timeline") or "4 Weeks").strip()
+    focus = (reqs.get("focus") or "Hands-on Projects & Interview Prep").strip()
+    subject_label = interests
+
+    module_blueprints = [
+        ("Foundations & Mental Models", [
+            f"Core Concepts & Architecture of {goal}",
+            f"Environment Setup & Essential Tooling for {goal}",
+            f"Solving First {level}-Level Problems in {goal}",
+        ]),
+        ("Applied Patterns & Workflows", [
+            f"Designing Modular Components in {goal}",
+            f"Data Flow, State & Error Handling in {goal}",
+            f"Testing & Debugging Strategies for {goal}",
+        ]),
+        (f"{focus} Deep Dive", [
+            f"Building a Real-World {goal} Mini-Project",
+            f"Performance Optimization & Scalability in {goal}",
+            f"Security & Production Best Practices for {goal}",
+        ]),
+        ("Capstone & Interview Readiness", [
+            f"End-to-End Capstone Architecture in {goal}",
+            f"System Design & Code Review Walkthroughs",
+            f"Technical Interview Q&A Mastery for {goal}",
+        ]),
+    ]
+
+    chapters = []
+    for m_idx, (m_title, topics) in enumerate(module_blueprints, start=1):
+        topic_details = []
+        for t_idx, t_name in enumerate(topics, start=1):
+            topic_details.append({
+                "title": t_name,
+                "explanation": (
+                    f"In this {level.lower()} lesson tailored to your goal ({goal}), you will master {t_name}. "
+                    f"Designed for your {timeline} schedule with a strong emphasis on {focus}."
+                ),
+                "key_takeaways": [
+                    f"Understand core principles behind {t_name}",
+                    f"Apply {focus} techniques to real {goal} scenarios",
+                    "Avoid common pitfalls and handle edge cases cleanly",
+                ],
+                "example": {
+                    "title": f"Practical Walkthrough: {t_name}",
+                    "code": f"# Personalized {goal} ({level}) Example\ndef solve_module_{m_idx}_topic_{t_idx}(input_data):\n    # Apply {t_name}\n    return {{'topic': '{t_name}', 'status': 'mastered'}}\n",
+                    "explanation": f"Demonstrates how {t_name} fits into a clean, testable {goal} workflow.",
+                },
+                "question": {
+                    "question": f"Which approach best demonstrates mastery of '{t_name}' in {goal}?",
+                    "options": [
+                        f"Applying structured {goal} patterns with validation and tests",
+                        "Skipping edge-case checks and hardcoding outputs",
+                        "Duplicating logic without modular boundaries",
+                        "Ignoring error handling during execution",
+                    ],
+                    "answer": 0,
+                    "explanation": f"Structured patterns, validation, and tests ensure {t_name} works reliably in production.",
+                },
+            })
+        chapters.append({
+            "chapter_num": m_idx,
+            "title": m_title,
+            "progression_stage": m_idx,
+            "topics": topics,
+            "topic_details": topic_details,
+        })
+
+    return {
+        "id": course_id,
+        "course_id": course_id,
+        "title": f"Personalized {goal} Path",
+        "name": f"Personalized {goal} Path",
+        "subtitle": f"Tailored for {level} level · {timeline} · Focus: {focus}",
+        "target_role": goal,
+        "difficulty": level,
+        "estimated_duration": timeline,
+        "focus": focus,
+        "is_custom_ai": True,
+        "chapters": chapters,
+    }
+
+
+def generate_personalized_ai_course(
+    db: Session,
+    user_id: uuid.UUID,
+    custom_requirements: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Generates a full personalized course dynamically from the student's AI assistant Q&A answers."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    state: Dict[str, Any] = {}
+    if pref and pref.journey_state_json:
+        try:
+            loaded = json.loads(pref.journey_state_json)
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    session_reqs = (state.get("ai_course_assistant") or {}).get("requirements") or {}
+    resume_analysis = state.get("onboarding_resume_analysis") or {}
+    assessment = state.get("onboarding_assessment") or {}
+    career_goal = (assessment.get("career_goal") or "").strip()
+    mastered_topics = assessment.get("mastered_topics") or []
+    partial_topics = assessment.get("partial_topics") or []
+    weak_topics = assessment.get("weak_topics") or []
+    focus_topics = weak_topics + partial_topics
+
+    reqs = {**session_reqs, **(custom_requirements or {})}
+    if career_goal:
+        reqs["goal"] = f"{career_goal} ({', '.join(focus_topics)})" if focus_topics else career_goal
+        reqs["career_goal"] = career_goal
+        reqs["focus_topics"] = focus_topics
+        reqs["mastered_topics"] = mastered_topics
+    elif focus_topics:
+        reqs["goal"] = ", ".join(focus_topics)
+        reqs["focus_topics"] = focus_topics
+        reqs["mastered_topics"] = mastered_topics
+    elif not reqs.get("goal") and not reqs.get("interests"):
+        reqs["goal"] = ", ".join((resume_analysis.get("knowledge_gaps") or ["System Design"])[:3])
+
+    course_id = f"custom_ai_{uuid.uuid4().hex[:6]}"
+    course_data = None
+
+    schedule_profile = str(reqs.get("schedule_profile") or assessment.get("schedule_profile") or "College Student / Working Professional").strip()
+    daily_minutes = int(reqs.get("daily_minutes") or assessment.get("daily_minutes") or 30)
+    default_schedule_plan = (
+        f"Flexible {daily_minutes}-min/day plan for {schedule_profile}: bite-sized weekday lessons + weekend hands-on practice."
+    )
+
+    try:
+        from app.ai.llm_service import generate as llm_generate
+        sys_p = (
+            "You are an expert technical curriculum architect using Gemini 3.5 Flash. Return ONLY valid JSON for a personalized, schedule-friendly learning path: "
+            "{\"title\": \"...\", \"subtitle\": \"...\", \"skill_level\": \"Beginner|Intermediate|Advanced\", "
+            "\"flexible_schedule_plan\": \"Practical daily study plan tailored to their college/work hours\", "
+            "\"project_title\": \"...\", \"project_brief\": \"...\", "
+            "\"learning_resources\": [{\"title\": \"...\", \"type\": \"Course|Documentation|Practice\", \"description\": \"...\"}], "
+            "\"chapters\": [ "
+            "{\"chapter_num\": 1, \"title\": \"...\", \"topics\": [\"t1\", \"t2\", \"t3\"], "
+            "\"topic_details\": [{\"title\": \"t1\", \"estimated_minutes\": 20, \"explanation\": \"...\", \"key_takeaways\": [\"k1\", \"k2\"], \"practical_exercise\": \"...\", \"coding_task\": \"...\"}] } ]}. "
+            "CRITICAL: Make lessons practical, crystal-clear, and bite-sized so college students and working professionals can finish each topic within their daily time budget without affecting college or work schedules. "
+            "Focus primarily on weak_topics and knowledge gaps, while reinforcing partial/existing skills and building advanced knowledge. DO NOT repeat already mastered_topics. "
+            "Create 3-4 chapters with 3 practical topics each, including coding tasks, exercises, and 3-4 learning resources."
+        )
+        qa_summary = [
+            {"topic": r.get("topic"), "question": r.get("question"), "answer": r.get("answer")}
+            for r in (assessment.get("results") or [])
+        ]
+        usr_p = (
+            f"Resume Profile:\n{json.dumps(resume_analysis, indent=2)}\n\n"
+            f"Target Career Field / Goal: {career_goal or reqs.get('goal')}\n"
+            f"Learner Routine & Time Budget: {schedule_profile} · {daily_minutes} minutes/day\n"
+            f"Student's Q&A Answers (Interests, Goals & Learning Requirements):\n{json.dumps(qa_summary, indent=2)}\n\n"
+            f"Mastered Topics (DO NOT TEACH THESE): {json.dumps(mastered_topics)}\n"
+            f"Partially Understood Topics (REINFORCE): {json.dumps(partial_topics)}\n"
+            f"Needs Guidance / Weak Topics (PRIMARY FOCUS): {json.dumps(weak_topics)}\n"
+            f"Additional Requirements: {json.dumps(reqs, indent=2)}"
+        )
+        raw = llm_generate(sys_p, usr_p, max_tokens=4096, model="gemini-3.5-flash")
+        parsed = _extract_json_block(raw) if raw else None
+        if not parsed:
+            # Retry once with Gemini Flash Lite if primary response was truncated or empty
+            raw = llm_generate(sys_p, usr_p, max_tokens=4096, model="gemini-flash-lite-latest")
+            parsed = _extract_json_block(raw) if raw else None
+        if isinstance(parsed, dict) and isinstance(parsed.get("chapters"), list) and len(parsed["chapters"]) >= 2:
+            fallback = _build_fallback_custom_course(course_id, reqs)
+            norm_chapters = []
+            for idx, ch in enumerate(parsed["chapters"][:4], start=1):
+                if not isinstance(ch, dict):
+                    continue
+                topics = [str(t) for t in (ch.get("topics") or [])[:3]]
+                if not topics:
+                    continue
+                raw_details = ch.get("topic_details") or []
+                norm_details = []
+                for t_idx, t_title in enumerate(topics):
+                    det = raw_details[t_idx] if t_idx < len(raw_details) and isinstance(raw_details[t_idx], dict) else {}
+                    norm_details.append({
+                        "title": det.get("title") or t_title,
+                        "estimated_minutes": int(det.get("estimated_minutes") or min(daily_minutes, 25)),
+                        "explanation": det.get("explanation") or f"Targeted lesson on {t_title} addressing your assessment gaps.",
+                        "key_takeaways": det.get("key_takeaways") or [f"Master {t_title}", "Apply in production scenarios"],
+                        "practical_exercise": det.get("practical_exercise") or f"Implement and verify a practical module for {t_title}.",
+                        "coding_task": det.get("coding_task") or f"Write a clean, tested function/service demonstrating {t_title}.",
+                        "example": det.get("example") or fallback["chapters"][min(idx - 1, 3)]["topic_details"][0]["example"],
+                        "question": fallback["chapters"][min(idx - 1, 3)]["topic_details"][min(t_idx, 2)]["question"],
+                    })
+                norm_chapters.append({
+                    "chapter_num": idx,
+                    "title": str(ch.get("title") or f"Module {idx}"),
+                    "progression_stage": idx,
+                    "topics": topics,
+                    "topic_details": norm_details,
+                })
+            if norm_chapters:
+                inferred_level = (
+                    "Advanced" if len(mastered_topics) >= 2 and not weak_topics
+                    else ("Intermediate" if (mastered_topics or partial_topics) else "Beginner")
+                )
+                default_resources = [
+                    {"title": f"{career_goal or reqs.get('goal') or 'Core'} Official Documentation", "type": "Documentation", "description": "Reference guide for syntax, architecture, and best practices."},
+                    {"title": f"Hands-On {career_goal or reqs.get('goal') or 'Project'} Lab", "type": "Practice", "description": "Guided exercises targeting your identified knowledge gaps."},
+                    {"title": f"Structured {career_goal or reqs.get('goal') or 'Engineering'} Track", "type": "Course", "description": f"Step-by-step modules tailored for {inferred_level} level."},
+                ]
+                course_data = {
+                    **fallback,
+                    "title": str(parsed.get("title") or f"Gap-Focused Path: {reqs.get('goal')}"),
+                    "course_title": str(parsed.get("title") or f"Gap-Focused Path: {reqs.get('goal')}"),
+                    "name": str(parsed.get("title") or f"Gap-Focused Path: {reqs.get('goal')}"),
+                    "subtitle": str(parsed.get("subtitle") or f"Focused on weak & partial areas · Skipping {len(mastered_topics)} mastered topic(s)"),
+                    "skill_level": str(parsed.get("skill_level") or inferred_level),
+                    "schedule_profile": schedule_profile,
+                    "daily_minutes": daily_minutes,
+                    "flexible_schedule_plan": str(parsed.get("flexible_schedule_plan") or default_schedule_plan),
+                    "ai_model": "Gemini 3.5 Flash",
+                    "project_title": str(parsed.get("project_title") or f"Capstone Project: {reqs.get('goal')}"),
+                    "project_brief": str(parsed.get("project_brief") or "Apply all modules in an end-to-end production project."),
+                    "learning_resources": parsed.get("learning_resources") if isinstance(parsed.get("learning_resources"), list) and parsed.get("learning_resources") else default_resources,
+                    "mastered_skipped": mastered_topics,
+                    "chapters": norm_chapters,
+                    "generated_by": "ai",
+                }
+    except Exception as err:
+        logger.warning(f"Custom AI course generation fallback used: {err}")
+
+    if not course_data:
+        inferred_level = (
+            "Advanced" if len(mastered_topics) >= 2 and not weak_topics
+            else ("Intermediate" if (mastered_topics or partial_topics) else "Beginner")
+        )
+        course_data = _build_fallback_custom_course(course_id, reqs)
+        course_data["title"] = f"Gap-Focused Path: {reqs.get('goal')}"
+        course_data["course_title"] = course_data["title"]
+        course_data["name"] = course_data["title"]
+        course_data["subtitle"] = f"Focused on weak & partial areas · Skipping {len(mastered_topics)} mastered topic(s)"
+        course_data["skill_level"] = inferred_level
+        course_data["schedule_profile"] = schedule_profile
+        course_data["daily_minutes"] = daily_minutes
+        course_data["flexible_schedule_plan"] = default_schedule_plan
+        course_data["ai_model"] = "Gemini 3.5 Flash (Template Fallback)"
+        course_data["project_title"] = f"Capstone Project: {reqs.get('goal') or 'Applied Engineering'}"
+        course_data["project_brief"] = "Build, test, and deploy a practical project addressing your identified knowledge gaps."
+        course_data["learning_resources"] = [
+            {"title": f"{career_goal or reqs.get('goal') or 'Core'} Official Documentation", "type": "Documentation", "description": "Reference guide for syntax, architecture, and best practices."},
+            {"title": f"Hands-On {career_goal or reqs.get('goal') or 'Project'} Lab", "type": "Practice", "description": "Guided exercises targeting your identified knowledge gaps."},
+            {"title": f"Structured {career_goal or reqs.get('goal') or 'Engineering'} Track", "type": "Course", "description": f"Step-by-step modules tailored for {inferred_level} level."},
+        ]
+        course_data["mastered_skipped"] = mastered_topics
+        course_data["generated_by"] = "template"
+
+    custom_courses = state.setdefault("custom_ai_courses", {})
+    custom_courses[course_id] = course_data
+    state["learning_onboarding_completed"] = True
+    state["selected_course"] = course_id
+
+    if not pref:
+        pref = StudentLearningPreference(user_id=user_id, journey_state_json=json.dumps(state))
+        db.add(pref)
+    else:
+        pref.journey_state_json = json.dumps(state)
+    db.commit()
+
+    return course_data
+
+
+def list_personalized_ai_courses(db: Session, user_id: uuid.UUID) -> List[Dict[str, Any]]:
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    if not pref or not pref.journey_state_json:
+        return []
+    try:
+        state = json.loads(pref.journey_state_json)
+        courses_map = state.get("custom_ai_courses") or {}
+        return list(courses_map.values()) if isinstance(courses_map, dict) else []
+    except Exception:
+        return []
+
+
+def get_personalized_ai_course(db: Session, user_id: uuid.UUID, course_id: str) -> Optional[Dict[str, Any]]:
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    if not pref or not pref.journey_state_json:
+        return None
+    try:
+        state = json.loads(pref.journey_state_json)
+        courses_map = state.get("custom_ai_courses") or {}
+        return courses_map.get(course_id) if isinstance(courses_map, dict) else None
+    except Exception:
+        return None
+
+
+def _compute_resume_fingerprint(cand: Optional[CandidateProfile]) -> str:
+    """Computes a stable fingerprint of the candidate's current stored resume and profile."""
+    if not cand:
+        return "no_candidate"
+    import hashlib
+    skills_sorted = sorted([cs.skill.skill_name for cs in (cand.candidate_skills or []) if cs.skill])
+    raw_sig = "|".join([
+        (cand.resume_text or "")[:1500],
+        cand.resume_path or "",
+        cand.education or "",
+        cand.college_name or "",
+        str(cand.experience_years or ""),
+        cand.current_role or "",
+        cand.headline or "",
+        ",".join(skills_sorted),
+    ])
+    return hashlib.sha256(raw_sig.encode("utf-8", errors="ignore")).hexdigest()[:16]
+
+
+def analyze_resume_for_learning_onboarding(
+    db: Session,
+    user_id: uuid.UUID,
+    resume_text_override: str = "",
+    reset_onboarding: bool = False,
+) -> Dict[str, Any]:
+    """Analyzes the candidate's latest uploaded resume for skills, education, experience, strengths & gaps."""
+    db.expire_all()
+    cand = db.query(CandidateProfile).filter(CandidateProfile.user_id == user_id).first()
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    state: Dict[str, Any] = {}
+    if pref and pref.journey_state_json:
+        try:
+            loaded = json.loads(pref.journey_state_json)
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    raw_text = (resume_text_override or (cand.resume_text if cand else "") or "").strip()
+    if not raw_text and cand and cand.resume_path and os.path.exists(cand.resume_path):
+        try:
+            from app.nlp.resume_parser import extract_resume_text
+            with open(cand.resume_path, "rb") as rf:
+                raw_text = (extract_resume_text(rf.read(), os.path.basename(cand.resume_path)) or "").strip()
+        except Exception:
+            pass
+
+    parsed_resume: Dict[str, Any] = {}
+    if raw_text:
+        try:
+            from app.nlp.skill_extractor import parse_resume_fields
+            parsed_resume = parse_resume_fields(raw_text) or {}
+        except Exception:
+            parsed_resume = {}
+
+    db_skills = [cs.skill.skill_name for cs in cand.candidate_skills if cs.skill] if (cand and cand.candidate_skills) else []
+    parsed_skills = parsed_resume.get("skills") or []
+    # Merge freshly parsed skills from resume text first, then any DB skills not already included
+    skills_list: List[str] = []
+    for s in list(parsed_skills) + list(db_skills):
+        if s and s not in skills_list:
+            skills_list.append(s)
+
+    education_str = (
+        parsed_resume.get("education")
+        or (cand.education if (cand and cand.education) else None)
+        or (cand.college_name if (cand and cand.college_name) else "Bachelor's / Self-Taught")
+    )
+    if isinstance(education_str, list):
+        education_str = ", ".join(str(e) for e in education_str if e)
+    exp_years = float(cand.experience_years or 0.0) if cand else 0.0
+    role_str = parsed_resume.get("current_role") or (cand.current_role if cand else None) or (cand.headline if cand else None) or "Candidate"
+    experience_str = f"{exp_years:.1f} years ({role_str})" if (cand and (exp_years > 0 or role_str != "Candidate")) else "Fresher / Early Career"
+    extracted_name = (cand.full_name if cand else None) or parsed_resume.get("name") or (cand.user.name if (cand and cand.user) else "") or ""
+    extracted_email = (cand.resume_email if cand else None) or parsed_resume.get("email") or (cand.user.email if (cand and cand.user) else "") or ""
+    extracted_phone = (cand.phone if cand else None) or parsed_resume.get("phone") or ""
+    extracted_location = (cand.location if cand else None) or parsed_resume.get("location") or ""
+    extracted_certs = parsed_resume.get("certifications") or (cand.certifications if cand else "") or ""
+    current_fp = _compute_resume_fingerprint(cand)
+
+    analysis = None
+    if raw_text or skills_list:
+        try:
+            from app.ai.llm_service import generate as llm_generate
+            sys_p = (
+                "Analyze this student's resume profile and return ONLY valid JSON: "
+                "{\"skills\": [\"...\"], \"programming_languages\": [\"...\"], \"knowledge_areas\": [\"...\"], "
+                "\"projects\": [\"Project 1 — brief summary\"], \"education\": \"...\", \"experience\": \"...\", "
+                "\"strengths\": [\"s1\", \"s2\", \"s3\"], \"knowledge_gaps\": [\"g1\", \"g2\", \"g3\"]}."
+            )
+            usr_p = (
+                f"Skills: {', '.join(skills_list[:20])}\n"
+                f"Education: {education_str}\n"
+                f"Experience: {experience_str}\n"
+                f"Resume Text Excerpt:\n{raw_text[:2500]}"
+            )
+            raw_ai = llm_generate(sys_p, usr_p, max_tokens=800)
+            parsed_ai = _extract_json_block(raw_ai) if raw_ai else None
+            if isinstance(parsed_ai, dict) and parsed_ai.get("strengths"):
+                analysis = {
+                    "has_resume": bool(raw_text or skills_list),
+                    "skills": parsed_ai.get("skills") or skills_list[:12],
+                    "programming_languages": [str(x) for x in (parsed_ai.get("programming_languages") or [])[:8]],
+                    "knowledge_areas": [str(x) for x in (parsed_ai.get("knowledge_areas") or [])[:8]],
+                    "projects": [str(x) for x in (parsed_ai.get("projects") or [])[:5]],
+                    "education": str(parsed_ai.get("education") or education_str),
+                    "experience": str(parsed_ai.get("experience") or experience_str),
+                    "strengths": [str(s) for s in (parsed_ai.get("strengths") or [])[:4]],
+                    "knowledge_gaps": [str(g) for g in (parsed_ai.get("knowledge_gaps") or [])[:4]],
+                }
+        except Exception:
+            pass
+
+    if not analysis:
+        top_skills = skills_list[:8] if skills_list else ["Python", "SQL", "System Design", "APIs"]
+        known_langs = {"python", "java", "javascript", "typescript", "c", "c++", "c#", "go", "rust", "ruby", "php", "kotlin", "swift", "sql"}
+        prog_langs = [s for s in top_skills if s.lower() in known_langs]
+        parsed_projects = parsed_resume.get("projects") or []
+        if isinstance(parsed_projects, str):
+            parsed_projects = [p.strip() for p in parsed_projects.split("\n") if p.strip()]
+        gaps = ["System Design & Scalability", "Production Testing & CI/CD", "Cloud Architecture"]
+        analysis = {
+            "has_resume": bool(raw_text or skills_list),
+            "skills": top_skills,
+            "programming_languages": prog_langs,
+            "knowledge_areas": [s for s in top_skills if s not in prog_langs][:6],
+            "projects": [str(p) for p in parsed_projects[:5]],
+            "education": str(education_str),
+            "experience": experience_str,
+            "strengths": [
+                f"Core experience with {', '.join(top_skills[:3])}",
+                f"Education: {education_str}",
+            ],
+            "knowledge_gaps": gaps,
+        }
+
+    # Question 1 ALWAYS asks which course or technical area the student wants to focus on next
+    first_q = {
+        "id": "q1",
+        "topic": "Career Field & Focus",
+        "question": "Which course or technical area would you like to focus on next? (for example: Python, Data Science, AI & Machine Learning, Full-Stack Web, Cloud & DevOps)",
+        "expected_concepts": [],
+    }
+
+    analysis["candidate_name"] = extracted_name
+    analysis["email"] = extracted_email
+    analysis["phone"] = extracted_phone
+    analysis["location"] = extracted_location
+    analysis["certifications"] = extracted_certs
+    analysis["first_question"] = first_q["question"]
+    analysis["resume_fingerprint"] = current_fp
+    if reset_onboarding:
+        state["learning_onboarding_completed"] = False
+    state["onboarding_resume_analysis"] = analysis
+    state["onboarding_assessment"] = {
+        "questions": [first_q],
+        "results": [],
+        "mastered_topics": [],
+        "partial_topics": [],
+        "weak_topics": [],
+        "completed": False,
+        "max_questions": 6,
+    }
+
+    if not pref:
+        pref = StudentLearningPreference(user_id=user_id, journey_state_json=json.dumps(state))
+        db.add(pref)
+    else:
+        pref.journey_state_json = json.dumps(state)
+    db.commit()
+    return {
+        **analysis,
+        "assessment": {
+            "completed": False,
+            "current_index": 0,
+            "total_questions": 1,
+            "current_question": first_q,
+            "results": [],
+            "mastered_topics": [],
+            "partial_topics": [],
+            "weak_topics": [],
+        },
+    }
+
+
+def submit_onboarding_assessment_answer(
+    db: Session,
+    user_id: uuid.UUID,
+    answer_text: str,
+) -> Dict[str, Any]:
+    """Evaluates a student's answer to the current resume-based technical question and classifies mastery/gaps."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    if not pref or not pref.journey_state_json:
+        analyze_resume_for_learning_onboarding(db, user_id)
+        pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+
+    state = json.loads(pref.journey_state_json)
+    assess = state.get("onboarding_assessment") or {}
+    questions = assess.get("questions") or []
+    results = assess.get("results") or []
+    cur_idx = len(results)
+
+    if cur_idx >= len(questions):
+        return {
+            "completed": True,
+            "current_index": cur_idx,
+            "total_questions": len(questions),
+            "current_question": None,
+            "results": results,
+            "mastered_topics": assess.get("mastered_topics", []),
+            "partial_topics": assess.get("partial_topics", []),
+            "weak_topics": assess.get("weak_topics", []),
+        }
+
+    q = questions[cur_idx]
+    cleaned = (answer_text or "").strip()
+    score = 0
+    status = "needs_guidance"
+    feedback = ""
+
+    if q.get("id") == "q1" or q.get("topic") in ("Career Goal", "What to Learn Next", "Career Field & Focus"):
+        goal_val = cleaned if len(cleaned) >= 2 else "Software Engineering"
+        assess["career_goal"] = goal_val
+        score = 100
+        status = "goal_set"
+        feedback = f"Great! Let's check your level and goals for {goal_val} with a few quick questions."
+    elif len(cleaned) < 5:
+        score = 10
+        status = "needs_guidance"
+        feedback = f"You skipped or gave a very short answer for {q['topic']}. We will include guided fundamentals for this topic."
+    else:
+        graded_by_ai = False
+        try:
+            from app.ai.llm_service import generate as llm_generate
+            sys_e = (
+                "You are evaluating a student's technical understanding. Return ONLY valid JSON: "
+                "{\"score\": 0-100, \"status\": \"mastered\"|\"partial\"|\"needs_guidance\", \"feedback\": \"2 concise sentences\"}. "
+                "Use 'mastered' (>=75) if clear and accurate, 'partial' (45-74) if incomplete, 'needs_guidance' (<45) if wrong or unsure."
+            )
+            usr_e = f"Topic: {q['topic']}\nQuestion: {q['question']}\nStudent Answer: {cleaned}"
+            raw_e = llm_generate(sys_e, usr_e, max_tokens=250)
+            parsed_e = _extract_json_block(raw_e) if raw_e else None
+            if isinstance(parsed_e, dict) and "score" in parsed_e:
+                score = max(0, min(100, int(parsed_e["score"])))
+                status = parsed_e.get("status") or ("mastered" if score >= 75 else ("partial" if score >= 45 else "needs_guidance"))
+                if status not in ("mastered", "partial", "needs_guidance"):
+                    status = "mastered" if score >= 75 else ("partial" if score >= 45 else "needs_guidance")
+                feedback = str(parsed_e.get("feedback") or "").strip()
+                graded_by_ai = True
+        except Exception:
+            pass
+
+        if not graded_by_ai:
+            lower = cleaned.lower()
+            if any(phrase in lower for phrase in ["don't know", "dont know", "not sure", "no idea", "skip"]):
+                score = 15
+            else:
+                kws = q.get("expected_concepts") or []
+                hits = sum(1 for k in kws if k and k in lower)
+                score = min(95, len(cleaned.split()) * 3 + hits * 18)
+            status = "mastered" if score >= 75 else ("partial" if score >= 45 else "needs_guidance")
+            feedback = (
+                f"Clear mastery of {q['topic']} — we will skip basics here."
+                if status == "mastered"
+                else (f"Partial understanding of {q['topic']} — we will reinforce key concepts." if status == "partial" else f"{q['topic']} needs guided coverage in your personalized course.")
+            )
+
+    results.append({
+        "question_id": q["id"],
+        "topic": q["topic"],
+        "question": q["question"],
+        "answer": cleaned,
+        "score": score,
+        "status": status,
+        "feedback": feedback,
+    })
+
+    mastered = [r["topic"] for r in results if r["status"] == "mastered"]
+    partial = [r["topic"] for r in results if r["status"] == "partial"]
+    weak = [r["topic"] for r in results if r["status"] == "needs_guidance"]
+
+    assess["results"] = results
+    assess["mastered_topics"] = mastered
+    assess["partial_topics"] = partial
+    assess["weak_topics"] = weak
+
+    max_qs = int(assess.get("max_questions", 6))
+    min_qs = 4  # Q1 (Career Goal) + at least 3 skill checks
+    analysis = state.get("onboarding_resume_analysis") or {}
+    resume_skills = analysis.get("skills") or []
+    career_goal = assess.get("career_goal") or ""
+    asked_topics = [r["topic"] for r in results]
+    tech_results = [r for r in results if r["status"] != "goal_set"]
+    has_clear_map = len(tech_results) >= 4 or (len(results) >= min_qs and (len(weak) + len(partial) >= 2) and len(mastered) >= 1)
+
+    next_q = None
+    should_complete = len(results) >= max_qs or has_clear_map
+
+    if not should_complete:
+        # Dynamically generate the NEXT question based on their Career Goal, Resume, and Previous Answer
+        try:
+            from app.ai.llm_service import generate as llm_generate
+            sys_next = (
+                "You are a friendly AI learning mentor. Analyze the student's resume, career interest, and latest answer. "
+                "If their latest answer was unclear, partial, or showed a gap, ask 1 clarifying follow-up question in simple everyday English (max 18 words) "
+                "to pinpoint what they know or don't know. Otherwise, ask 1 simple follow-up question about their goals, skill level, or learning requirements in that field. "
+                "Mark done ONLY if at least 3 follow-up questions have been answered. "
+                "Return ONLY valid JSON: {\"done\": false, \"topic\": \"...\", \"question\": \"...\", \"expected_concepts\": [\"kw1\", \"kw2\"]} "
+                "or {\"done\": true}."
+            )
+            usr_next = (
+                f"Course/Topic Student Wants to Learn: {career_goal}\n"
+                f"Resume Skills: {json.dumps(resume_skills)}\n"
+                f"Conversation & Evaluations So Far:\n{json.dumps(results, indent=2)}\n"
+                f"Latest Answer: Topic={q['topic']}, Status={status}, Score={score}%, Answer={cleaned}"
+            )
+            raw_next = llm_generate(sys_next, usr_next, max_tokens=450)
+            parsed_next = _extract_json_block(raw_next) if raw_next else None
+            if isinstance(parsed_next, dict):
+                if parsed_next.get("done") is True and len(results) >= min_qs:
+                    should_complete = True
+                elif parsed_next.get("question"):
+                    next_q = {
+                        "id": f"q{len(results) + 1}",
+                        "topic": str(parsed_next.get("topic") or career_goal or "Course Topic"),
+                        "question": str(parsed_next["question"]).strip(),
+                        "expected_concepts": [str(k).lower() for k in (parsed_next.get("expected_concepts") or [])],
+                    }
+        except Exception:
+            pass
+
+        if not should_complete and not next_q:
+            # Simple, conversational follow-up focused on the course the student wants to learn
+            goal_label = career_goal or "this course"
+            pool = [
+                f"{goal_label} Basics",
+                f"{goal_label} Core Skills",
+                f"{goal_label} Projects",
+            ]
+            next_topic = next((t for t in pool if t not in asked_topics), f"{goal_label} Topic #{len(results)}")
+            if status == "goal_set":
+                next_prompt = f"Have you tried {goal_label} before, or are you starting from scratch?"
+            elif status == "mastered":
+                next_prompt = f"Nice! Which part of {goal_label} do you want to build real projects in?"
+            else:
+                next_prompt = f"Got it! What specific thing in {goal_label} feels hardest for you right now?"
+            next_q = {
+                "id": f"q{len(results) + 1}",
+                "topic": next_topic,
+                "question": next_prompt,
+                "expected_concepts": [goal_label.lower().split()[0], "basic", "project", "use", "build", "learn"],
+            }
+
+    if next_q:
+        questions.append(next_q)
+        assess["questions"] = questions
+
+    assess["completed"] = bool(should_complete or not next_q)
+    state["onboarding_assessment"] = assess
+
+    pref.journey_state_json = json.dumps(state)
+    db.commit()
+
+    return {
+        "last_evaluation": results[-1],
+        "completed": assess["completed"],
+        "current_index": len(results),
+        "total_questions": len(questions),
+        "current_question": next_q if not assess["completed"] else None,
+        "results": results,
+        "mastered_topics": mastered,
+        "partial_topics": partial,
+        "weak_topics": weak,
+    }
+
+
+def get_learning_onboarding_status(db: Session, user_id: uuid.UUID) -> Dict[str, Any]:
+    """Returns whether the student has completed initial personalized Learning onboarding."""
+    db.expire_all()
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    cand = db.query(CandidateProfile).filter(CandidateProfile.user_id == user_id).first()
+    state: Dict[str, Any] = {}
+    if pref and pref.journey_state_json:
+        try:
+            loaded = json.loads(pref.journey_state_json)
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    custom_courses = state.get("custom_ai_courses") or {}
+    completed = bool(state.get("learning_onboarding_completed") or (isinstance(custom_courses, dict) and len(custom_courses) > 0))
+    has_resume = bool(cand and (cand.resume_text or cand.resume_path or cand.candidate_skills))
+    analysis = state.get("onboarding_resume_analysis")
+    assess = state.get("onboarding_assessment")
+
+    current_fp = _compute_resume_fingerprint(cand)
+    saved_fp = analysis.get("resume_fingerprint") if isinstance(analysis, dict) else None
+    resume_changed = bool(has_resume and saved_fp != current_fp)
+
+    needs_simple_refresh = bool(
+        not completed
+        and assess
+        and not assess.get("results")
+        and assess.get("questions")
+        and (assess["questions"][0].get("topic") not in ("Career Goal", "What to Learn Next", "Career Field & Focus"))
+    )
+    if resume_changed or (not completed and (not analysis or not assess or not assess.get("questions") or needs_simple_refresh)):
+        res_data = analyze_resume_for_learning_onboarding(db, user_id, reset_onboarding=resume_changed)
+        analysis = res_data
+        completed = False if resume_changed else completed
+        pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+        state = json.loads(pref.journey_state_json) if (pref and pref.journey_state_json) else {}
+        assess = state.get("onboarding_assessment") or {}
+
+    assess = assess or {}
+    questions = assess.get("questions") or []
+    results = assess.get("results") or []
+    cur_idx = len(results)
+    cur_q = questions[cur_idx] if cur_idx < len(questions) else None
+
+    active_custom_id = next(iter(custom_courses.keys()), None) if isinstance(custom_courses, dict) else None
+    return {
+        "onboarding_completed": completed,
+        "has_resume": has_resume,
+        "resume_analysis": analysis,
+        "assessment": {
+            "completed": bool(assess.get("completed")),
+            "current_index": cur_idx,
+            "total_questions": len(questions),
+            "current_question": cur_q,
+            "results": results,
+            "mastered_topics": assess.get("mastered_topics", []),
+            "partial_topics": assess.get("partial_topics", []),
+            "weak_topics": assess.get("weak_topics", []),
+        },
+        "active_custom_course_id": active_custom_id,
+    }
+
+
+def generate_topic_completion_quiz(
+    db: Session,
+    user_id: uuid.UUID,
+    course_id: str,
+    topic_id: str,
+    topic_title: str,
+    module_title: str = "",
+) -> Dict[str, Any]:
+    """Generates a 3-question end-of-lesson quiz to evaluate understanding after completing a topic."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    state: Dict[str, Any] = {}
+    if pref and pref.journey_state_json:
+        try:
+            loaded = json.loads(pref.journey_state_json)
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    questions: List[Dict[str, Any]] = []
+    try:
+        from app.ai.llm_service import generate as llm_generate
+        sys_q = (
+            "You are a friendly technical instructor. Generate 3 clear multiple-choice quiz questions "
+            "to test understanding of the completed lesson topic. Return ONLY valid JSON array: "
+            "[{\"id\": \"tq1\", \"question\": \"...\", \"options\": [\"A\", \"B\", \"C\", \"D\"], "
+            "\"correct_index\": 0, \"explanation\": \"1-2 simple sentences explaining why\"}]."
+        )
+        usr_q = f"Course: {course_id}\nModule: {module_title}\nTopic Completed: {topic_title}"
+        raw_q = llm_generate(sys_q, usr_q, max_tokens=900)
+        parsed_q = _extract_json_block(raw_q) if raw_q else None
+        if isinstance(parsed_q, list) and len(parsed_q) >= 2:
+            for idx, item in enumerate(parsed_q[:3], start=1):
+                if isinstance(item, dict) and item.get("question") and isinstance(item.get("options"), list) and len(item["options"]) >= 2:
+                    opts = [str(o) for o in item["options"][:4]]
+                    c_idx = int(item.get("correct_index", 0))
+                    if c_idx < 0 or c_idx >= len(opts):
+                        c_idx = 0
+                    questions.append({
+                        "id": str(item.get("id") or f"tq{idx}"),
+                        "question": str(item["question"]).strip(),
+                        "options": opts,
+                        "correct_index": c_idx,
+                        "explanation": str(item.get("explanation") or f"Review the core principles of {topic_title}.").strip(),
+                    })
+    except Exception:
+        pass
+
+    if not questions:
+        questions = [
+            {
+                "id": "tq1",
+                "question": f"What is the primary goal of applying {topic_title} in a real project?",
+                "options": [
+                    f"To build reliable, maintainable solutions using {topic_title}",
+                    "To avoid writing any tests or documentation",
+                    "To replace all databases with plain text files",
+                    "To skip input validation in production",
+                ],
+                "correct_index": 0,
+                "explanation": f"{topic_title} helps you structure reliable, maintainable engineering workflows.",
+            },
+            {
+                "id": "tq2",
+                "question": f"Which practice best prevents common bugs when working with {topic_title}?",
+                "options": [
+                    "Ignoring edge cases and error handling",
+                    "Validating inputs, testing edge cases, and keeping logic modular",
+                    "Hardcoding credentials directly in source code",
+                    "Duplicating the same code across every file",
+                ],
+                "correct_index": 1,
+                "explanation": "Validating inputs, testing edge cases, and modular design prevent most production defects.",
+            },
+            {
+                "id": "tq3",
+                "question": f"When should you review and refactor your implementation of {topic_title}?",
+                "options": [
+                    "Never, once it runs once",
+                    "Only after a major production outage",
+                    "After verifying core behavior with tests and checking for clarity or bottlenecks",
+                    "Before understanding the problem requirements",
+                ],
+                "correct_index": 2,
+                "explanation": "Verifying behavior with tests first and refactoring for clarity keeps code clean and scalable.",
+            },
+        ]
+
+    quizzes = state.setdefault("topic_quizzes", {})
+    quizzes[f"{course_id}::{topic_id}"] = {
+        "topic_title": topic_title,
+        "module_title": module_title,
+        "questions": questions,
+    }
+    if not pref:
+        pref = StudentLearningPreference(user_id=user_id, journey_state_json=json.dumps(state))
+        db.add(pref)
+    else:
+        pref.journey_state_json = json.dumps(state)
+    db.commit()
+
+    return {
+        "course_id": course_id,
+        "topic_id": topic_id,
+        "topic_title": topic_title,
+        "questions": [
+            {"id": q["id"], "question": q["question"], "options": q["options"]}
+            for q in questions
+        ],
+    }
+
+
+def submit_topic_completion_quiz(
+    db: Session,
+    user_id: uuid.UUID,
+    course_id: str,
+    topic_id: str,
+    topic_title: str,
+    answers: List[int],
+    module_idx: int = 0,
+    topic_idx: int = 0,
+) -> Dict[str, Any]:
+    """Grades the topic quiz and adapts the upcoming lessons/learning path based on score."""
+    pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+    state: Dict[str, Any] = {}
+    if pref and pref.journey_state_json:
+        try:
+            loaded = json.loads(pref.journey_state_json)
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    quiz_key = f"{course_id}::{topic_id}"
+    stored = (state.get("topic_quizzes") or {}).get(quiz_key) or {}
+    questions = stored.get("questions") or []
+    if not questions:
+        gen = generate_topic_completion_quiz(db, user_id, course_id, topic_id, topic_title)
+        pref = db.query(StudentLearningPreference).filter(StudentLearningPreference.user_id == user_id).first()
+        state = json.loads(pref.journey_state_json) if (pref and pref.journey_state_json) else {}
+        questions = ((state.get("topic_quizzes") or {}).get(quiz_key) or {}).get("questions") or []
+
+    review: List[Dict[str, Any]] = []
+    correct_count = 0
+    for idx, q in enumerate(questions):
+        sel = int(answers[idx]) if idx < len(answers) and answers[idx] is not None else -1
+        corr = int(q.get("correct_index", 0))
+        is_ok = sel == corr
+        if is_ok:
+            correct_count += 1
+        review.append({
+            "id": q.get("id"),
+            "question": q.get("question"),
+            "selected_index": sel,
+            "correct_index": corr,
+            "is_correct": is_ok,
+            "explanation": q.get("explanation", ""),
+        })
+
+    total = max(1, len(questions))
+    score_pct = int(round((correct_count / total) * 100))
+    passed = score_pct >= 60
+
+    if score_pct < 60:
+        action = "reinforce"
+        badge = "🔄 Path Adjusted: Foundation Review Added"
+        message = (
+            f"You scored {score_pct}% on {topic_title}. We added a quick guided review and practice bridge "
+            "before your next lesson so the core concepts feel solid."
+        )
+        adjusted_lesson = {
+            "title": f"Quick Refresher: {topic_title}",
+            "summary": f"Focus on the missed concepts from {topic_title} with a step-by-step walkthrough before moving ahead.",
+            "practice_task": f"Re-read the key takeaways for {topic_title}, fix the missed quiz concepts, and write a 10-line working example.",
+        }
+    elif score_pct >= 85:
+        action = "accelerate"
+        badge = "🚀 Path Accelerated: Advanced Challenge Unlocked"
+        message = (
+            f"Great job ({score_pct}%)! You demonstrated strong mastery of {topic_title}, "
+            "so your next lesson includes an advanced stretch challenge."
+        )
+        adjusted_lesson = {
+            "title": f"Advanced Challenge: Applying {topic_title}",
+            "summary": "Skip basic repetition and apply these concepts to edge cases, performance, and real-world architecture.",
+            "practice_task": f"Extend your {topic_title} solution with automated unit tests and error handling.",
+        }
+    else:
+        action = "continue"
+        badge = "✅ On Track: Next Lesson Ready"
+        message = (
+            f"Good progress ({score_pct}%)! You are ready for the next lesson — keep the key takeaways from {topic_title} handy."
+        )
+        adjusted_lesson = None
+
+    # Persist adaptation inside custom_ai_courses if this is a personalized AI course
+    custom_courses = state.get("custom_ai_courses") or {}
+    if isinstance(custom_courses, dict) and course_id in custom_courses:
+        course_obj = custom_courses[course_id]
+        chapters = course_obj.get("chapters") or []
+        if isinstance(chapters, list) and module_idx < len(chapters):
+            cur_ch = chapters[module_idx]
+            details = cur_ch.get("topic_details") or []
+            next_t_idx = topic_idx + 1
+            target_ch = cur_ch
+            if next_t_idx >= len(details) and module_idx + 1 < len(chapters):
+                target_ch = chapters[module_idx + 1]
+                next_t_idx = 0
+            target_details = target_ch.get("topic_details") or []
+            if next_t_idx < len(target_details) and isinstance(target_details[next_t_idx], dict) and adjusted_lesson:
+                note_prefix = f"[{badge}] {adjusted_lesson['summary']} "
+                existing_exp = target_details[next_t_idx].get("explanation") or ""
+                if badge not in existing_exp:
+                    target_details[next_t_idx]["explanation"] = note_prefix + existing_exp
+
+    results_map = state.setdefault("topic_quiz_results", {})
+    results_map[quiz_key] = {
+        "topic_title": topic_title,
+        "score_pct": score_pct,
+        "correct_count": correct_count,
+        "total": total,
+        "passed": passed,
+        "action": action,
+    }
+    pref.journey_state_json = json.dumps(state)
+    db.commit()
+
+    return {
+        "course_id": course_id,
+        "topic_id": topic_id,
+        "topic_title": topic_title,
+        "score_pct": score_pct,
+        "correct_count": correct_count,
+        "total": total,
+        "passed": passed,
+        "review": review,
+        "path_adjustment": {
+            "action": action,
+            "badge": badge,
+            "message": message,
+            "adjusted_lesson": adjusted_lesson,
+        },
+    }

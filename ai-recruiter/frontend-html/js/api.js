@@ -572,6 +572,17 @@ const studentAPI = {
     return api.get(`/student/recruiter/monitor${qs ? '?' + qs : ''}`);
   },
   getStudentActivityDetail: (userId) => api.get(`/student/recruiter/candidate/${encodeURIComponent(userId)}`),
+  generateTopicQA: (payload) => api.post("/study-materials/learning-journey/topic-qa/generate", payload),
+  evaluateTopicQA: (payload) => api.post("/study-materials/learning-journey/topic-qa/evaluate", payload),
+  getTopicQAProgress: (courseId) => api.get(`/study-materials/learning-journey/topic-qa/progress/${encodeURIComponent(courseId)}`),
+  generateTopicQuiz: (payload) => api.post("/study-materials/learning-journey/topic-quiz/generate", payload),
+  submitTopicQuiz: (payload) => api.post("/study-materials/learning-journey/topic-quiz/submit", payload),
+  aiCourseChat: (payload) => api.post("/study-materials/learning-journey/ai-course-assistant/chat", payload),
+  generateAiCustomCourse: (payload) => api.post("/study-materials/learning-journey/ai-course-assistant/generate-course", payload || {}),
+  listAiCustomCourses: () => api.get("/study-materials/learning-journey/ai-course-assistant/courses"),
+  getLearningOnboardingStatus: () => api.get("/study-materials/learning-journey/onboarding/status"),
+  analyzeResumeForLearning: (payload) => api.post("/study-materials/learning-journey/onboarding/analyze-resume", payload || {}),
+  submitOnboardingAnswer: (payload) => api.post("/study-materials/learning-journey/onboarding/answer", payload),
 };
 api.student = studentAPI;
 window.studentAPI = studentAPI;
@@ -1037,16 +1048,7 @@ const systemAPI = {
   getStatus: () => api.get("/system/status"),
 };
 
-const courseraAPI = {
-  getStatus: () => api.get("/coursera/status", { auth: false }),
-  getCourses: (params = {}) => api.get(`/coursera/courses${buildQueryString(params)}`, { auth: false }),
-  getTrackCourses: (trackId, limit = 6) =>
-    api.get(`/coursera/tracks/${encodeURIComponent(trackId)}?limit=${encodeURIComponent(limit)}`, { auth: false }),
-  getCourse: (slug) => api.get(`/coursera/course/${encodeURIComponent(slug)}`, { auth: false }),
-};
-
 window.portfolioAPI = portfolioAPI;
-window.courseraAPI = courseraAPI;
 window.candidateSearchAPI = candidateSearchAPI;
 window.screeningAPI = screeningAPI;
 window.proctoringAPI = proctoringAPI;
@@ -1095,7 +1097,6 @@ Object.assign(api, {
   talentRediscovery: talentRediscoveryAPI,
   feedback: feedbackAPI,
   portfolio: portfolioAPI,
-  coursera: courseraAPI,
   weekly: weeklyAPI,
   vector: vectorAPI,
   aptitude: aptitudeAPI,

@@ -489,9 +489,6 @@
             <a class="nav-link text-secondary" href="study-materials.html" id="nav-campus-link">Campus Hub</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#coursera-learning-section" id="nav-courses-link">Learning Courses</a>
-          </li>
-          <li class="nav-item">
             <a class="nav-link text-secondary" href="#placement-compass-section" id="nav-compass-link">Placement Compass</a>
           </li>
           <li class="nav-item">
@@ -1987,18 +1984,6 @@
       </div>
     </div>
 
-    <!-- Coursera Learning Courses Section -->
-    <section class="py-5" id="coursera-learning-section">
-      <div class="text-center mb-4">
-        <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-2 rounded-pill mb-2">Learning Courses</span>
-        <h2 class="fw-bold fs-2" style="letter-spacing: -0.02em;">Coursera Global Course Catalog</h2>
-        <p class="text-muted-custom fs-5 mx-auto" style="max-width: 720px;">
-          Browse live courses from top universities and tech partners on Coursera. Click any course to inspect details and enroll directly on Coursera's official site.
-        </p>
-      </div>
-      <div id="home-coursera-catalog-root"></div>
-    </section>
-
     <!-- How It Works Section -->
     <div class="py-5" id="how-it-works">
       <div class="text-center mb-5">
@@ -2658,14 +2643,6 @@
 
   <script src="js/placement-compass-data.js"></script>
   <script src="js/placement-compass-section.js"></script>
-  <script src="js/coursera-courses.js?v=1.0"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      if (window.CourseraCatalogWidget) {
-        window.CourseraCatalogWidget.mount("home-coursera-catalog-root", { limit: 9 });
-      }
-    });
-  </script>
   <script src="js/mobile-nav.js"></script>
 </body>
 

@@ -247,7 +247,6 @@
     loadMaterials();
     setupFilters();
     loadCompanyIntelligence();
-    initCourseraIntegration();
 
     // Check if navigating to start learning directly
     const urlParams = new URLSearchParams(window.location.search);
@@ -258,7 +257,7 @@
       return;
     }
 
-    // Auto-switch tab if URL hash specified (#company-pane, #coursera-pane, #my-track-pane, etc.)
+    // Auto-switch tab if URL hash specified (#company-pane, #my-track-pane, etc.)
     function activateTabFromHash() {
       const hash = window.location.hash;
       if (!hash) return;
@@ -266,10 +265,6 @@
       if (tabTarget && typeof bootstrap !== "undefined" && bootstrap.Tab) {
         const tab = bootstrap.Tab.getOrCreateInstance(tabTarget);
         if (tab) tab.show();
-        if (hash === "#coursera-pane" && !courseraState.initialized) {
-          courseraState.initialized = true;
-          loadCourseraCourses(false);
-        }
       }
     }
     activateTabFromHash();
@@ -3601,199 +3596,6 @@
       input.value = "";
     }
   };
-
-  // --------------------------------------------------------------------------
-  // COURSERA CATALOG INTEGRATION
-  // --------------------------------------------------------------------------
-
-  const courseraState = {
-    query: "",
-    track: "",
-    language: "en",
-    offset: 0,
-    limit: 12,
-    totalMatched: 0,
-    courses: [],
-    initialized: false,
-  };
-
-  function safeCourseraUrl(url) {
-    if (!url) return "";
-    try {
-      const parsed = new URL(String(url), window.location.origin);
-      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-        return parsed.href;
-      }
-    } catch (_) { }
-    return "";
-  }
-
-  function initCourseraIntegration() {
-    const courseraTabBtn = document.getElementById("coursera-tab");
-    if (courseraTabBtn) {
-      courseraTabBtn.addEventListener("shown.bs.tab", () => {
-        if (!courseraState.initialized) {
-          courseraState.initialized = true;
-          loadCourseraCourses(false);
-        }
-      });
-    }
-    if (window.location.hash === "#coursera-pane") {
-      courseraState.initialized = true;
-      loadCourseraCourses(false);
-    }
-  }
-
-  window.filterCourseraTrack = function (track, btnEl) {
-    courseraState.track = track || "";
-    courseraState.offset = 0;
-    document.querySelectorAll("#coursera-track-filters .coursera-filter-btn").forEach((b) => {
-      b.classList.remove("active");
-    });
-    if (btnEl) btnEl.classList.add("active");
-    loadCourseraCourses(false);
-  };
-
-  window.searchCourseraCourses = function () {
-    const inputEl = document.getElementById("coursera-search-input");
-    const langEl = document.getElementById("coursera-language-select");
-    courseraState.query = inputEl ? inputEl.value.trim() : "";
-    courseraState.language = langEl ? langEl.value : "en";
-    courseraState.offset = 0;
-    loadCourseraCourses(false);
-  };
-
-  window.loadMoreCourseraCourses = function () {
-    courseraState.offset += courseraState.limit;
-    loadCourseraCourses(true);
-  };
-
-  async function loadCourseraCourses(append = false) {
-    const grid = document.getElementById("coursera-courses-grid");
-    const statusBadge = document.getElementById("coursera-status-badge");
-    const metaEl = document.getElementById("coursera-results-meta");
-    const loadMoreWrap = document.getElementById("coursera-load-more-container");
-    const loadMoreBtn = document.getElementById("coursera-load-more-btn");
-
-    if (!grid) return;
-
-    if (!append) {
-      grid.innerHTML = `
-        <div class="col-12 text-center py-5 text-muted">
-          <div class="spinner-border text-primary mb-2" role="status"></div>
-          <div>Fetching Coursera courses...</div>
-        </div>
-      `;
-    } else if (loadMoreBtn) {
-      loadMoreBtn.disabled = true;
-      loadMoreBtn.textContent = "Loading...";
-    }
-
-    try {
-      const res = await api.coursera.getCourses({
-        query: courseraState.query,
-        track: courseraState.track,
-        language: courseraState.language,
-        limit: courseraState.limit,
-        offset: courseraState.offset,
-      });
-
-      const payload = (res && res.data) ? res.data : {};
-      const newCourses = Array.isArray(payload.courses) ? payload.courses : [];
-      courseraState.totalMatched = Number(payload.total_matched || newCourses.length || 0);
-      courseraState.courses = append ? courseraState.courses.concat(newCourses) : newCourses;
-
-      if (statusBadge) {
-        const authMode = payload.auth_mode || "public_catalog";
-        const catalogTotal = Number(payload.catalog_total || 0);
-        if (payload.source === "coursera_live_api") {
-          statusBadge.textContent = payload.key_configured
-            ? `Live API (${authMode}) • ${catalogTotal.toLocaleString()} Catalog Courses`
-            : `Live Public Catalog • ${catalogTotal.toLocaleString()} Coursera Courses`;
-          statusBadge.className = "badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill small fw-semibold";
-        } else {
-          statusBadge.textContent = payload.warning || "Coursera Unavailable";
-          statusBadge.className = "badge bg-warning text-dark px-2.5 py-1 rounded-pill small fw-semibold";
-        }
-      }
-
-      if (metaEl) {
-        metaEl.textContent = `Showing ${courseraState.courses.length} of ${courseraState.totalMatched} matching courses`;
-      }
-
-      if (!courseraState.courses.length) {
-        grid.innerHTML = `
-          <div class="col-12 text-center py-5">
-            <div class="fs-2 mb-2">🌐</div>
-            <h6 class="fw-bold text-dark">No Coursera courses matched your filter</h6>
-            <p class="text-muted small mb-3">${escapeHtml(payload.warning || "Try a broader keyword or switch to All Courses.")}</p>
-            <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="document.getElementById('coursera-search-input').value=''; filterCourseraTrack('', document.querySelector('#coursera-track-filters .coursera-filter-btn'))">Reset Filters</button>
-          </div>
-        `;
-      } else if (window.CourseraCatalogWidget) {
-        grid.innerHTML = courseraState.courses.map((c) => window.CourseraCatalogWidget.renderCourseCardHtml(c)).join("");
-        window.CourseraCatalogWidget.bindCardClicks(grid);
-      } else {
-        grid.innerHTML = courseraState.courses.map((c) => {
-          const safePhoto = safeCourseraUrl(c.photo_url);
-          const certBadge = (Array.isArray(c.certificates) && c.certificates.length)
-            ? `<span class="badge bg-warning-subtle text-dark border border-warning-subtle rounded-pill" style="font-size: 0.7rem;">🎓 Certificate</span>`
-            : "";
-          const langBadge = (Array.isArray(c.languages) && c.languages.length)
-            ? `<span class="badge bg-light text-secondary border rounded-pill" style="font-size: 0.7rem;">${escapeHtml(c.languages[0].toUpperCase())}</span>`
-            : "";
-
-          return `
-            <div class="col-md-6 col-xl-4">
-              <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius: 18px; border: 1px solid #e2e8f0 !important;">
-                <div class="position-relative" style="height: 165px; background: linear-gradient(135deg, #062126 0%, #0d9488 100%);">
-                  ${safePhoto
-              ? `<img src="${escapeHtml(safePhoto)}" alt="${escapeHtml(c.name)}" class="w-100 h-100" style="object-fit: cover;" loading="lazy" onerror="this.style.display='none'" />`
-              : `<div class="w-100 h-100 d-flex align-items-center justify-content-center text-white fs-1">🌐</div>`}
-                  <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 start-0 m-2 px-2.5 py-1 rounded-pill" style="font-size: 0.7rem;">Coursera</span>
-                </div>
-                <div class="card-body d-flex flex-column p-3.5">
-                  <div class="d-flex align-items-center justify-content-between gap-2 mb-2 flex-wrap">
-                    <span class="badge bg-primary-subtle text-primary rounded-pill fw-semibold" style="font-size: 0.72rem; max-width: 72%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(c.partner || "Coursera Partner")}</span>
-                    <div class="d-flex gap-1">${certBadge}${langBadge}</div>
-                  </div>
-                  <h6 class="fw-bold text-dark mb-2" style="line-height: 1.35;">${escapeHtml(c.name)}</h6>
-                  <p class="text-secondary small mb-3 flex-grow-1" style="font-size: 0.82rem; line-height: 1.45;">
-                    ${escapeHtml(c.short_description || c.description || "Structured online course from Coursera.")}
-                  </p>
-                  <div class="d-flex align-items-center justify-content-between pt-2 border-top mt-auto gap-2">
-                    <span class="text-muted small fw-medium" style="font-size: 0.76rem;">⏱️ ${escapeHtml(c.workload || "Self-paced")}</span>
-                    <a href="coursera-course-view.html?slug=${encodeURIComponent(c.slug || "")}" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold">
-                      Open Course &rarr;
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      if (loadMoreWrap && loadMoreBtn) {
-        loadMoreBtn.disabled = false;
-        loadMoreBtn.textContent = "Load More Courses";
-        loadMoreWrap.style.display = courseraState.courses.length < courseraState.totalMatched ? "block" : "none";
-      }
-    } catch (err) {
-      if (statusBadge) {
-        statusBadge.textContent = "Connection Error";
-        statusBadge.className = "badge bg-danger-subtle text-danger px-2.5 py-1 rounded-pill small fw-semibold";
-      }
-      grid.innerHTML = `
-        <div class="col-12">
-          <div class="alert alert-warning rounded-4 mb-0">
-            Could not load Coursera courses: ${escapeHtml(err.message || "Request failed")}
-          </div>
-        </div>
-      `;
-      if (loadMoreWrap) loadMoreWrap.style.display = "none";
-    }
-  }
 
   function escapeHtml(str) {
     if (!str) return "";

@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, Query, File, Form, UploadFile, HTTPExcep
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.deps import require_role
+from app.core.deps import get_optional_user, require_role
 from app.core.exceptions import NotFoundError
 from app.models.student import (
     StudyMaterial,
@@ -203,9 +203,18 @@ def start_learning_course_track(
 @router.get("/learning-journey/curriculum/{course_id}", response_model=APIResponse[Dict[str, Any]])
 def get_course_curriculum_endpoint(
     course_id: str,
+    current_user: Optional[User] = Depends(get_optional_user),
+    db: Session = Depends(get_db),
 ):
-    """Returns complete 10-chapter curriculum, practical coding exercises, projects, and interview preparation for the course."""
-    from app.services.candidate_learning_journey_service import get_course_curriculum_details
+    """Returns complete curriculum (including personalized AI courses) for the given course_id."""
+    from app.services.candidate_learning_journey_service import (
+        get_course_curriculum_details,
+        get_personalized_ai_course,
+    )
+    if course_id.startswith("custom_ai_") and current_user and getattr(current_user, "id", None):
+        custom_data = get_personalized_ai_course(db, current_user.id, course_id)
+        if custom_data:
+            return APIResponse(success=True, message=f"{course_id} personalized course curriculum", data=custom_data)
     data = get_course_curriculum_details(course_id)
     return APIResponse(success=True, message=f"{course_id} course curriculum", data=data)
 
@@ -220,6 +229,226 @@ def complete_learning_topic(
     from app.services.candidate_learning_journey_service import complete_course_topic
     res = complete_course_topic(db, current_user.id, payload.topic_id, payload.phase_num)
     return APIResponse(success=True, message=res.get("message", "Topic status updated"), data=res)
+
+
+class TopicQAGenerateRequest(BaseModel):
+    course_id: str
+    topic_id: str
+    topic_title: str
+    module_title: str = ""
+    regenerate: bool = False
+
+
+class TopicQAEvaluateRequest(BaseModel):
+    course_id: str
+    topic_id: str
+    question_id: str
+    selected_option_index: Optional[int] = None
+    user_answer: str = ""
+
+
+@router.post("/learning-journey/topic-qa/generate", response_model=APIResponse[Dict[str, Any]])
+def generate_topic_qa_endpoint(
+    payload: TopicQAGenerateRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Generates AI-powered Q&A questions tailored to the student's active Course Learning topic."""
+    from app.services.candidate_learning_journey_service import generate_topic_qa_questions
+    data = generate_topic_qa_questions(
+        db=db,
+        user_id=current_user.id,
+        course_id=payload.course_id,
+        topic_id=payload.topic_id,
+        topic_title=payload.topic_title,
+        module_title=payload.module_title,
+        regenerate=payload.regenerate,
+    )
+    return APIResponse(success=True, message="Topic Q&A generated", data=data)
+
+
+@router.post("/learning-journey/topic-qa/evaluate", response_model=APIResponse[Dict[str, Any]])
+def evaluate_topic_qa_endpoint(
+    payload: TopicQAEvaluateRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Evaluates a student's answer, provides feedback & explanation, and tracks topic mastery."""
+    from app.services.candidate_learning_journey_service import evaluate_topic_qa_answer
+    try:
+        data = evaluate_topic_qa_answer(
+            db=db,
+            user_id=current_user.id,
+            course_id=payload.course_id,
+            topic_id=payload.topic_id,
+            question_id=payload.question_id,
+            selected_option_index=payload.selected_option_index,
+            user_answer=payload.user_answer,
+        )
+    except ValueError as err:
+        raise BadRequestError(str(err))
+    return APIResponse(success=True, message="Answer evaluated", data=data)
+
+
+@router.get("/learning-journey/topic-qa/progress/{course_id}", response_model=APIResponse[Dict[str, Any]])
+def get_topic_qa_progress_endpoint(
+    course_id: str,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Returns persisted AI Q&A mastery progress for all topics in a course."""
+    from app.services.candidate_learning_journey_service import get_topic_qa_progress
+    data = get_topic_qa_progress(db=db, user_id=current_user.id, course_id=course_id)
+    return APIResponse(success=True, message="Topic Q&A progress loaded", data=data)
+
+
+class TopicQuizGenerateRequest(BaseModel):
+    course_id: str
+    topic_id: str
+    topic_title: str
+    module_title: str = ""
+
+
+class TopicQuizSubmitRequest(BaseModel):
+    course_id: str
+    topic_id: str
+    topic_title: str
+    answers: List[int]
+    module_idx: int = 0
+    topic_idx: int = 0
+
+
+@router.post("/learning-journey/topic-quiz/generate", response_model=APIResponse[Dict[str, Any]])
+def generate_topic_quiz_endpoint(
+    payload: TopicQuizGenerateRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Generates a 3-question AI quiz after a student completes a topic/lesson."""
+    from app.services.candidate_learning_journey_service import generate_topic_completion_quiz
+    data = generate_topic_completion_quiz(
+        db=db,
+        user_id=current_user.id,
+        course_id=payload.course_id,
+        topic_id=payload.topic_id,
+        topic_title=payload.topic_title,
+        module_title=payload.module_title,
+    )
+    return APIResponse(success=True, message="Topic quiz generated", data=data)
+
+
+@router.post("/learning-journey/topic-quiz/submit", response_model=APIResponse[Dict[str, Any]])
+def submit_topic_quiz_endpoint(
+    payload: TopicQuizSubmitRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Evaluates the topic quiz and adjusts the student's upcoming lessons/learning path."""
+    from app.services.candidate_learning_journey_service import submit_topic_completion_quiz
+    data = submit_topic_completion_quiz(
+        db=db,
+        user_id=current_user.id,
+        course_id=payload.course_id,
+        topic_id=payload.topic_id,
+        topic_title=payload.topic_title,
+        answers=payload.answers,
+        module_idx=payload.module_idx,
+        topic_idx=payload.topic_idx,
+    )
+    return APIResponse(success=True, message="Topic quiz graded and path adjusted", data=data)
+
+
+class AICourseAssistantChatRequest(BaseModel):
+    message: str = ""
+    reset: bool = False
+
+
+class AICourseGenerateRequest(BaseModel):
+    requirements: Optional[Dict[str, Any]] = None
+
+
+@router.post("/learning-journey/ai-course-assistant/chat", response_model=APIResponse[Dict[str, Any]])
+def ai_course_assistant_chat_endpoint(
+    payload: AICourseAssistantChatRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Interactive AI assistant that asks questions and collects student learning requirements."""
+    from app.services.candidate_learning_journey_service import ai_course_assistant_chat
+    data = ai_course_assistant_chat(db=db, user_id=current_user.id, message=payload.message, reset=payload.reset)
+    return APIResponse(success=True, message="AI assistant response ready", data=data)
+
+
+@router.post("/learning-journey/ai-course-assistant/generate-course", response_model=APIResponse[Dict[str, Any]])
+def ai_course_assistant_generate_endpoint(
+    payload: AICourseGenerateRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Dynamically generates and persists a personalized course from the student's Q&A responses."""
+    from app.services.candidate_learning_journey_service import generate_personalized_ai_course
+    data = generate_personalized_ai_course(db=db, user_id=current_user.id, custom_requirements=payload.requirements)
+    return APIResponse(success=True, message="Personalized course created dynamically!", data=data)
+
+
+@router.get("/learning-journey/ai-course-assistant/courses", response_model=APIResponse[List[Dict[str, Any]]])
+def ai_course_assistant_list_endpoint(
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Lists all personalized AI-generated courses for the current student."""
+    from app.services.candidate_learning_journey_service import list_personalized_ai_courses
+    data = list_personalized_ai_courses(db=db, user_id=current_user.id)
+    return APIResponse(success=True, message="Personalized AI courses loaded", data=data)
+
+
+class OnboardingResumeAnalyzeRequest(BaseModel):
+    resume_text: str = ""
+    reset_onboarding: bool = False
+
+
+@router.get("/learning-journey/onboarding/status", response_model=APIResponse[Dict[str, Any]])
+def get_learning_onboarding_status_endpoint(
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Checks whether the candidate has completed initial Learning onboarding and returns resume analysis."""
+    from app.services.candidate_learning_journey_service import get_learning_onboarding_status
+    data = get_learning_onboarding_status(db=db, user_id=current_user.id)
+    return APIResponse(success=True, message="Learning onboarding status loaded", data=data)
+
+
+class OnboardingAnswerRequest(BaseModel):
+    answer: str = ""
+
+
+@router.post("/learning-journey/onboarding/answer", response_model=APIResponse[Dict[str, Any]])
+def submit_onboarding_answer_endpoint(
+    payload: OnboardingAnswerRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Evaluates the student's answer to the current resume-based technical question and classifies mastery/gaps."""
+    from app.services.candidate_learning_journey_service import submit_onboarding_assessment_answer
+    data = submit_onboarding_assessment_answer(db=db, user_id=current_user.id, answer_text=payload.answer)
+    return APIResponse(success=True, message="Answer evaluated", data=data)
+
+
+@router.post("/learning-journey/onboarding/analyze-resume", response_model=APIResponse[Dict[str, Any]])
+def analyze_resume_onboarding_endpoint(
+    payload: OnboardingResumeAnalyzeRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Analyzes the student's uploaded resume for skills, education, experience, strengths, and knowledge gaps."""
+    from app.services.candidate_learning_journey_service import analyze_resume_for_learning_onboarding
+    data = analyze_resume_for_learning_onboarding(
+        db=db,
+        user_id=current_user.id,
+        resume_text_override=payload.resume_text,
+        reset_onboarding=payload.reset_onboarding,
+    )
+    return APIResponse(success=True, message="Resume analyzed for personalized learning", data=data)
 
 
 @router.get("/roadmaps/all", response_model=APIResponse[List[LearningRoadmapOut]])

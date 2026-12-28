@@ -65,9 +65,9 @@
         icon: "📚",
         items: [
           { href: "course-learning.html", icon: "📚", label: "Course Learning Studio" },
+          { href: "course-learning.html#tab-ai-course-assistant-pane", icon: "🤖", label: "AI Course Generator" },
           { href: "python-course-learning.html", icon: "🐍", label: "Python Mastery Track" },
           { href: "study-materials.html", icon: "🎓", label: "Campus Hub & Textbooks" },
-          { href: "coursera-courses.html", icon: "🌐", label: "Coursera Courses" },
         ],
       },
     ];
@@ -76,6 +76,18 @@
     const isDashActive = path === "candidate-dashboard.html";
 
     const sectionHtml = SECTIONS.map((sec, idx) => {
+      if (sec.id === "learning") {
+        const isLearnActive = path === "course-learning.html" || path === "python-course-learning.html" || path === "study-materials.html";
+        return `
+          <li class="nav-item ar-topnav-group">
+            <a class="nav-link ar-topnav-section-btn ${isLearnActive ? "active" : ""}"
+               href="course-learning.html" id="topnav-learning">
+              <span>${sec.icon}</span>
+              <span>${sec.label}</span>
+            </a>
+          </li>
+        `;
+      }
       const hasActive = sec.items.some((item) => item.href.split("#")[0].toLowerCase() === path);
       const badgeHtml = sec.badge
         ? `<span class="badge bg-warning text-dark rounded-pill ms-1" style="font-size: 0.62rem; font-weight: 700;">${sec.badge}</span>`
@@ -167,6 +179,9 @@
         window.location.href = "index.html";
       });
     }
+    window.addEventListener("ar:learning-onboarded", () => {
+      try { localStorage.setItem("ar_learning_onboarded", "1"); } catch (_) {}
+    });
   }
 
   if (document.readyState === "loading") {

@@ -6,7 +6,7 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const c = (params.get("course") || params.get("subject") || "").toLowerCase().trim();
-      if (c === "python" || (!c && !params.toString())) {
+      if (c === "python") {
         window.location.replace("python-course-learning.html" + window.location.search);
       }
     })();
@@ -407,7 +407,12 @@
               <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 p-2" id="courseTrackDropdownList"
                 style="width: 320px; max-height: 440px; overflow-y: auto;">
                 <!-- Dynamically populated -->
-              </ul>
+                <li class="nav-item ms-auto d-flex align-items-center">
+              <button type="button" id="btn-retake-learning-assessment" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                🔄 Re-analyze Resume &amp; Assessment
+              </button>
+            </li>
+          </ul>
             </div>
 
             <!-- Overall Progress Pill -->
@@ -436,6 +441,91 @@
       <!-- MAIN CONTAINER -->
       <main class="container-fluid py-4 px-3 px-lg-5">
 
+        <!-- FIRST-TIME PERSONALIZED LEARNING ONBOARDING GATE (Hidden once course is generated) -->
+        <div id="learning-onboarding-gate" class="d-none mb-4">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
+            <div class="p-4 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #4f46e5 55%, #06b6d4 100%);">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <span class="badge bg-white text-primary fw-bold rounded-pill px-3 py-1">🎯 AI Skill Assessment &amp; Gap-Driven Learning Path</span>
+                <span class="badge bg-white bg-opacity-25 text-white rounded-pill px-3 py-1 small" id="onboarding-step-badge">Adaptive Question 1</span>
+              </div>
+              <h3 class="fw-bold mb-1">Personalized Skill Assessment From Your Resume</h3>
+              <p class="mb-0 opacity-90 small">
+                Existing Resume &nbsp;→&nbsp; AI Resume Analysis &nbsp;→&nbsp; Technical Q&amp;A &nbsp;→&nbsp; Knowledge Gaps &nbsp;→&nbsp; Personalized Course (Mastered Topics Skipped)
+              </p>
+            </div>
+            <div class="p-4">
+              <div class="row g-4">
+                <!-- Left: Existing Resume Profile & Live Knowledge Gap Matrix -->
+                <div class="col-lg-5">
+                  <div class="p-3.5 rounded-4 bg-light border mb-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-1">
+                      <h6 class="fw-bold text-dark mb-0">📄 Existing Resume Profile</h6>
+                      <button type="button" id="btn-onboarding-reanalyze" class="btn btn-xs btn-outline-primary rounded-pill px-2.5 fw-semibold">
+                        🔄 Re-analyze Resume
+                      </button>
+                    </div>
+                    <div id="onboarding-resume-analysis-box" class="small text-secondary">
+                      <div class="py-3 text-center text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary me-1" role="status"></div>
+                        Analyzing your stored resume profile...
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-4 bg-white border">
+                    <h6 class="fw-bold text-dark mb-2">📊 Live Knowledge Assessment</h6>
+                    <div id="onboarding-gap-matrix" class="small text-secondary">
+                      <div class="text-muted fst-italic">Answer the technical questions on the right to classify mastered topics, partial topics, and learning gaps.</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Right: One-by-One Technical Assessment & Evaluation -->
+                <div class="col-lg-7">
+                  <div class="p-4 rounded-4 border bg-white h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                      <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1.5 fw-bold" id="onboarding-topic-badge">Topic: Analyzing...</span>
+                      <span class="small text-muted fw-semibold">Answer in your own words</span>
+                    </div>
+                    <div id="onboarding-chat-box" class="p-3 rounded-3 bg-light border mb-3 flex-grow-1" style="min-height: 230px; max-height: 320px; overflow-y: auto;">
+                      <div class="text-center text-muted small py-4">Generating resume-based technical questions...</div>
+                    </div>
+                    <div class="row g-2 mb-2">
+                      <div class="col-sm-7">
+                        <label class="form-label small fw-semibold text-muted mb-1" for="onboarding-schedule-profile">Your Routine</label>
+                        <select id="onboarding-schedule-profile" class="form-select form-select-sm rounded-3">
+                          <option value="College Student">🎓 College Student (Evening / Weekend study)</option>
+                          <option value="Working Professional">💼 Working Professional (Before/After work hours)</option>
+                          <option value="Flexible Self-Paced">⚡ Flexible / Full-Time Learner</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-5">
+                        <label class="form-label small fw-semibold text-muted mb-1" for="onboarding-daily-minutes">Daily Study Time</label>
+                        <select id="onboarding-daily-minutes" class="form-select form-select-sm rounded-3">
+                          <option value="20">20 mins / day</option>
+                          <option value="30" selected>30 mins / day</option>
+                          <option value="45">45 mins / day</option>
+                          <option value="60">60 mins / day</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="mb-2">
+                      <textarea id="onboarding-chat-input" class="form-control rounded-3" rows="3" placeholder="Explain your answer clearly (or type 'skip' if you are unfamiliar with this topic)..."></textarea>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <button type="button" id="btn-onboarding-generate" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm d-none">
+                        ✨ Generate My Personalized Course
+                      </button>
+                      <button type="button" id="btn-onboarding-send" class="btn btn-primary rounded-pill px-4 py-2 fw-bold ms-auto">
+                        Evaluate &amp; Next Question &rarr;
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- MODE TOGGLE TABS (ALL TOPICS DIRECTORY vs STEP-BY-STEP STUDIO) -->
         <div class="course-mode-tabs-wrapper">
           <ul class="course-mode-tabs-nav" id="courseModeTabs" role="tablist">
@@ -456,11 +546,24 @@
               </button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="tab-coursera-courses-btn" data-bs-toggle="pill"
-                data-bs-target="#tab-coursera-courses-pane" type="button" role="tab" aria-controls="tab-coursera-courses-pane"
+              <button class="nav-link" id="tab-ai-course-assistant-btn" data-bs-toggle="pill"
+                data-bs-target="#tab-ai-course-assistant-pane" type="button" role="tab" aria-controls="tab-ai-course-assistant-pane"
                 aria-selected="false">
-                <span>🌐</span>
-                <span>Coursera Courses</span>
+                <span>🤖</span>
+                <span>AI Course Assistant</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-fun-zone-btn" data-bs-toggle="pill"
+                data-bs-target="#tab-fun-zone-pane" type="button" role="tab" aria-controls="tab-fun-zone-pane"
+                aria-selected="false">
+                <span>🎮</span>
+                <span>Fun &amp; Puzzles</span>
+              </button>
+            </li>
+            <li class="nav-item ms-auto d-flex align-items-center">
+              <button type="button" id="btn-retake-learning-assessment" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">
+                🔄 Re-analyze Resume &amp; Assessment
               </button>
             </li>
           </ul>
@@ -670,10 +773,70 @@
           </div>
 
           <!-- =================================================================== -->
-          <!-- TAB 3: COURSERA LEARNING COURSES                                    -->
+          <!-- TAB 3: AI PERSONALIZED COURSE ASSISTANT (Interactive Q&A Builder)   -->
           <!-- =================================================================== -->
-          <div class="tab-pane fade" id="tab-coursera-courses-pane" role="tabpanel">
-            <div id="studio-coursera-catalog-root"></div>
+          <div class="tab-pane fade" id="tab-ai-course-assistant-pane" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+                  <div class="p-4 text-white d-flex justify-content-between align-items-center flex-wrap gap-2"
+                    style="background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #06b6d4 100%);">
+                    <div>
+                      <span class="badge bg-white text-primary fw-bold rounded-pill px-3 py-1 mb-1">🤖 AI Learning Architect</span>
+                      <h4 class="fw-bold mb-0">Build Your Personalized Course Through Q&amp;A</h4>
+                      <small class="opacity-90">Answer a few quick questions and I will dynamically create a custom course &amp; lessons for you.</small>
+                    </div>
+                    <button type="button" id="btn-ai-assistant-reset" class="btn btn-sm btn-outline-light rounded-pill px-3 fw-semibold">
+                      🔄 Start Over
+                    </button>
+                  </div>
+
+                  <div class="p-4" id="ai-assistant-chat-box" style="height: 360px; overflow-y: auto; background: #f8fafc;">
+                    <div class="text-center text-muted small py-5">Initializing AI Learning Architect...</div>
+                  </div>
+
+                  <div class="p-3 border-top bg-white">
+                    <div class="d-flex flex-wrap gap-1.5 mb-2" id="ai-assistant-quick-replies">
+                      <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-2.5 ai-quick-chip">AI &amp; Machine Learning</button>
+                      <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-2.5 ai-quick-chip">Basic Python &amp; SQL</button>
+                      <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-2.5 ai-quick-chip">Beginner</button>
+                      <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-2.5 ai-quick-chip">Intermediate</button>
+                      <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-2.5 ai-quick-chip">Job-ready in 6 weeks</button>
+                    </div>
+                    <div class="input-group mb-2">
+                      <input type="text" id="ai-assistant-input" class="form-control rounded-start-pill px-3"
+                        placeholder="Type your answer to the AI assistant..." />
+                      <button type="button" id="btn-ai-assistant-send" class="btn btn-primary rounded-end-pill px-4 fw-bold">
+                        Send
+                      </button>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <small class="text-muted" id="ai-assistant-progress-label">Step 0 of 4</small>
+                      <button type="button" id="btn-ai-generate-custom-course" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm" disabled>
+                        ✨ Generate My Personalized Course
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                  <h5 class="fw-bold text-dark mb-1">📚 Your Custom AI Courses</h5>
+                  <p class="small text-muted mb-3">Courses dynamically created from your Q&amp;A sessions.</p>
+                  <div id="ai-saved-courses-list" class="d-flex flex-column gap-2">
+                    <div class="small text-muted fst-italic">No personalized courses created yet.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================================== -->
+          <!-- TAB 4: FUN & PUZZLES (Spin the Role Wheel, Word & Logic Puzzles) -->
+          <!-- =================================================================== -->
+          <div class="tab-pane fade" id="tab-fun-zone-pane" role="tabpanel">
+            <div id="fun-zone-hub-container"></div>
           </div>
 
         </div>
@@ -684,35 +847,10 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/candidate-navbar.js?v=1.0"></script>
+  <script src="js/api.js?v=20261216_v3"></script>
+  <script src="js/candidate-navbar.js?v=20261221_v1"></script>
   <script src="js/auth-guard.js"></script>
-  <script src="js/course-learning.js?v=20261030_v3"></script>
-  <script src="js/coursera-courses.js?v=1.0"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const tabBtn = document.getElementById("tab-coursera-courses-btn");
-      let mounted = false;
-      function mountStudioCoursera() {
-        if (!mounted && window.CourseraCatalogWidget) {
-          mounted = true;
-          const params = new URLSearchParams(window.location.search);
-          const track = (params.get("course") || params.get("subject") || "").toLowerCase().trim();
-          window.CourseraCatalogWidget.mount("studio-coursera-catalog-root", {
-            initialTrack: track === "python" ? "python" : track,
-            limit: 12,
-          });
-        }
-      }
-      if (tabBtn) {
-        tabBtn.addEventListener("shown.bs.tab", mountStudioCoursera);
-      }
-      if (window.location.hash === "#tab-coursera-courses-pane" && tabBtn && window.bootstrap) {
-        bootstrap.Tab.getOrCreateInstance(tabBtn).show();
-        mountStudioCoursera();
-      }
-    });
-  </script>
+  <script src="js/course-learning.js?v=20261223_v1"></script>
 </body>
 
 </html>
