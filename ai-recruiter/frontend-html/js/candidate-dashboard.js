@@ -149,8 +149,11 @@
       const elSelected = document.getElementById("stat-selected-count");
       if (elSelected) elSelected.textContent = data.selected_count ?? (data.applications_by_status?.selected || 0);
 
-      const elInt = document.getElementById("stat-interviews-count") || document.getElementById("stat-interview-status");
-      if (elInt) elInt.textContent = interviewStatusLabel ? interviewStatusLabel(data.interview_status) : data.applications_count;
+      const elIntCount = document.getElementById("stat-interviews-count");
+      if (elIntCount) elIntCount.textContent = data.interviews_count ?? 0;
+
+      const elIntStatus = document.getElementById("stat-interview-status");
+      if (elIntStatus) elIntStatus.textContent = interviewStatusLabel ? interviewStatusLabel(data.interview_status) : (data.interview_status || "—");
 
       renderProfileCompletionChart(data.profile_completion);
       renderApplicationsStatusChart(data.applications_by_status);
@@ -290,7 +293,8 @@
           if (btnCopy) {
             btnCopy.classList.remove("d-none");
             btnCopy.onclick = () => {
-              navigator.clipboard.writeText(`${window.location.origin}/portfolio.html?slug=${encodeURIComponent(port.slug)}`);
+              const pubUrl = new URL(`portfolio.html?slug=${encodeURIComponent(port.slug)}`, window.location.href).href;
+              navigator.clipboard.writeText(pubUrl);
               btnCopy.textContent = "✓ Copied!";
               setTimeout(() => { btnCopy.textContent = "📋 Copy Link"; }, 2000);
             };

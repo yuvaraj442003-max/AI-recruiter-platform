@@ -3,10 +3,13 @@ Resume endpoints: upload (candidate-only), and fetch the parsed profile.
 """
 import io
 import json
+import logging
 import os
 import uuid
 import zipfile
 import hashlib
+
+logger = logging.getLogger("ai_recruiter.resumes")
 from typing import Optional, List
 from fastapi import APIRouter, Depends, UploadFile, File, Query, Form
 from fastapi.responses import FileResponse, HTMLResponse, Response
@@ -149,6 +152,7 @@ async def extract_resume_details_endpoint(
             full_text = extract_resume_text(file_bytes, file.filename)
             cand.resume_text = full_text
 
+            db.flush()
             if extracted.get("skills"):
                 skill_list = [s.strip() for s in extracted["skills"].split(",") if s.strip()]
                 seed_skills(db)

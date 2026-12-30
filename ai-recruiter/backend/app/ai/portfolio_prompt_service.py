@@ -571,16 +571,18 @@ def generate_single_prompt_portfolio_with_gemini(
         "=== HAND-CRAFTED DESIGNER EXCELLENCE & BESPOKE QUALITY ===\n"
         "1. Every portfolio generated MUST feel and look like a professionally hand-crafted website, as if manually designed and developed by an experienced principal web designer (Awwwards / Linear / Stripe caliber).\n"
         "2. STRICTLY AVOID generic, cookie-cutter AI templates. Each portfolio MUST have a unique, modern, creative, and visually appealing layout tailored to the candidate's engineering persona.\n"
-        "3. DO NOT default every portfolio to 'modern' with indigo/cyan! Choose the archetype and palette that best expresses the candidate's authentic persona:\n"
-        "    * 'creative': for creative technologists, frontend engineers, UI/UX designers, or when requested 'handcrafted', 'web designer', 'creative layout', 'unique layout'. Pair with warm sunset terracotta (#f97316) / amethyst (#8b5cf6) or duotone rose (#f43f5e) / violet (#7c3aed), Outfit font, and asymmetric pill masks.\n"
-        "    * 'split_screen': 50/50 dual-panel layout with sticky hero on left and scrolling case studies on right. Ideal for full-stack product engineers. Pair with vivid accents like rose (#f43f5e) / purple (#7c3aed) or indigo / cyan.\n"
-        "    * 'developer': terminal/IDE code window, dark matrix carbon aesthetic, monospace Fira Code, live git commit telemetry. Ideal for backend, systems, and DevOps engineers.\n"
-        "    * 'ai_tech': cyberpunk neural HUD, glowing neon cyan (#00e5ff) and hyper-violet (#a855f7) accents, futuristic data telemetry.\n"
-        "    * 'dark': dark luxury obsidian titanium, deep OLED black with subtle ultraviolet/sky micro-borders.\n"
-        "    * 'minimal': Swiss typographic monograph with high contrast, monochrome and vivid vermilion (#e11d48) accent.\n"
-        "    * 'corporate': executive two-column briefing, enterprise prestige in deep navy (#0f172a) and champagne gold (#f59e0b).\n"
-        "    * 'modern': high-impact SaaS bento grid with kinetic glass cards.\n"
-        "    * 'nova': boutique editorial agency magazine aesthetic with warm sand and teal accents.\n"
+        "3. Choose the website archetype and palette that best expresses the candidate's authentic persona as a modern personal website:\n"
+        "    * 'handcrafted': Bespoke, executive personal website with glass navbar, holographic talent card, flagship project showcase, and engineering timeline. Ideal for software, full-stack, backend, and frontend engineers.\n"
+        "    * 'modern': High-impact SaaS Bento grid website with modular cards, Quick Highlights, and responsive project gallery.\n"
+        "    * 'spotlight_showcase': Aurora Spotlight Bento showcase with availability radar badge, KPI cards, and crisp project cards.\n"
+        "    * 'split_screen': 50/50 dual-panel layout with sticky hero on left and scrolling case studies on right. Ideal for product & full-stack engineers.\n"
+        "    * 'developer': ONLY use terminal/IDE code window if the user explicitly asks for 'terminal', 'IDE', 'VS Code', 'CLI', or 'hacker' style.\n"
+        "    * 'ai_tech': Cyberpunk neural HUD with glowing cyan/violet accents for AI/ML researchers.\n"
+        "    * 'dark': Dark luxury obsidian titanium, deep OLED black with crisp micro-borders.\n"
+        "    * 'minimal': Swiss typographic monograph with high contrast.\n"
+        "    * 'corporate': Executive two-column briefing in deep navy and amber.\n"
+        "    * 'creative': Bold asymmetric studio for UI/UX & visual designers.\n"
+        "    * 'nova': Clean editorial showcase website.\n"
         "- Visual Mood & Colors: extract exact hex colors matching prompt or role mood. Ensure strong visual identity.\n"
         "- Typography: Plus Jakarta Sans | Inter | Outfit | Fira Code | Poppins\n"
         "- Card & Button Styling: card_style: 'glass' | 'flat' | 'elevated' | 'bordered'; button_style: 'rounded' | 'pill' | 'sharp' | 'glow'\n"
@@ -603,7 +605,7 @@ def generate_single_prompt_portfolio_with_gemini(
         '  "headline_options": ["Option 1", "Option 2", "Option 3"],\n'
         '  "about": "string (2-3 paragraphs of compelling, prompt-aligned professional narrative)",\n'
         '  "domain": "string",\n'
-        '  "layout": "modern" | "developer" | "ai_tech" | "minimal" | "corporate" | "creative" | "dark" | "split_screen" | "nova",\n'
+        '  "layout": "handcrafted" | "modern" | "spotlight_showcase" | "split_screen" | "ai_tech" | "minimal" | "corporate" | "creative" | "dark" | "nova" | "developer",\n'
         '  "theme_id": "string",\n'
         '  "primary_color": "#hex",\n'
         '  "secondary_color": "#hex",\n'

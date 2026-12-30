@@ -1061,8 +1061,76 @@ var escapeHtml = window.escapeHtml;
     }
   };
 
-  window.openFullRoadmapScheduleModal = function (e) {
+  window.openFullRoadmapScheduleModal = function (e, section) {
     if (e && e.preventDefault) e.preventDefault();
+    if (section === "recommendations" && activeJourneyData && Array.isArray(activeJourneyData.recommendations)) {
+      const modalEl = document.getElementById("stageGateDetailModal");
+      if (modalEl) {
+        if (modalEl.parentElement !== document.body) document.body.appendChild(modalEl);
+        const titleEl = document.getElementById("stage-modal-title");
+        const badgeEl = document.getElementById("stage-modal-level-badge");
+        const iconEl = document.getElementById("stage-modal-icon");
+        const bodyEl = document.getElementById("stage-modal-body");
+        const actionsEl = document.getElementById("stage-modal-actions");
+        if (iconEl) iconEl.textContent = "✨";
+        if (titleEl) titleEl.textContent = "All Recommendations for You";
+        if (badgeEl) badgeEl.textContent = `${activeJourneyData.recommendations.length} Tailored Picks`;
+        if (bodyEl) {
+          bodyEl.innerHTML = activeJourneyData.recommendations.length
+            ? `<div class="d-flex flex-column gap-2.5">${activeJourneyData.recommendations.map((rec) => `
+                <a href="${escapeHtml(rec.action_url || "course-learning.html")}" class="p-3 rounded-3 border bg-light text-decoration-none d-flex justify-content-between align-items-center gap-3">
+                  <div>
+                    <div class="fw-bold text-dark">${escapeHtml(rec.title || "Recommended Practice")}</div>
+                    <div class="small text-muted">${escapeHtml(rec.subtitle || rec.category || "")}</div>
+                  </div>
+                  <span class="badge bg-primary rounded-pill px-3 py-1.5">Open &rarr;</span>
+                </a>
+              `).join("")}</div>`
+            : `<div class="text-muted small">No additional recommendations right now. Complete a practice test to unlock tailored tracks!</div>`;
+        }
+        if (actionsEl) {
+          actionsEl.innerHTML = `<a href="course-learning.html" class="btn btn-primary rounded-pill px-4 fw-bold">Open Learning Studio &rarr;</a>`;
+        }
+        if (typeof bootstrap !== "undefined") {
+          bootstrap.Modal.getOrCreateInstance(modalEl).show();
+          return;
+        }
+      }
+    }
+    if (section === "plan" && activeJourneyData && Array.isArray(activeJourneyData.todays_plan)) {
+      const modalEl = document.getElementById("stageGateDetailModal");
+      if (modalEl) {
+        if (modalEl.parentElement !== document.body) document.body.appendChild(modalEl);
+        const titleEl = document.getElementById("stage-modal-title");
+        const badgeEl = document.getElementById("stage-modal-level-badge");
+        const iconEl = document.getElementById("stage-modal-icon");
+        const bodyEl = document.getElementById("stage-modal-body");
+        const actionsEl = document.getElementById("stage-modal-actions");
+        if (iconEl) iconEl.textContent = "📅";
+        if (titleEl) titleEl.textContent = "Today's Full Study Plan";
+        if (badgeEl) badgeEl.textContent = `${activeJourneyData.todays_plan.length} Daily Tasks`;
+        if (bodyEl) {
+          bodyEl.innerHTML = activeJourneyData.todays_plan.length
+            ? `<div class="d-flex flex-column gap-2.5">${activeJourneyData.todays_plan.map((t) => `
+                <div class="p-3 rounded-3 border bg-light d-flex justify-content-between align-items-center gap-3">
+                  <div>
+                    <div class="fw-bold text-dark">${escapeHtml(t.title || "Study Task")}</div>
+                    <div class="small text-muted">${escapeHtml(t.duration || "20 mins")} · Auto-tracked</div>
+                  </div>
+                  <span class="badge ${t.is_completed ? "bg-success" : "bg-warning text-dark"} rounded-pill px-3 py-1">${t.is_completed ? "Completed ✓" : "Pending"}</span>
+                </div>
+              `).join("")}</div>`
+            : `<div class="text-muted small">Your study tasks will populate as you progress in your active track.</div>`;
+        }
+        if (actionsEl) {
+          actionsEl.innerHTML = `<button type="button" class="btn btn-primary rounded-pill px-4 fw-bold" onclick="openCourseCurriculumModal()">View 90-Day Roadmap &rarr;</button>`;
+        }
+        if (typeof bootstrap !== "undefined") {
+          bootstrap.Modal.getOrCreateInstance(modalEl).show();
+          return;
+        }
+      }
+    }
     openCourseCurriculumModal("schedule");
   };
 
@@ -1511,6 +1579,9 @@ var escapeHtml = window.escapeHtml;
 
     renderCurriculumModalContent(curData, courseId);
     const modalEl = document.getElementById("courseCurriculumModal");
+    if (modalEl && modalEl.parentElement !== document.body) {
+      document.body.appendChild(modalEl);
+    }
     if (modalEl && typeof bootstrap !== "undefined") {
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }
@@ -2204,6 +2275,9 @@ var escapeHtml = window.escapeHtml;
       }
     }
 
+    if (modalEl && modalEl.parentElement !== document.body) {
+      document.body.appendChild(modalEl);
+    }
     if (modalEl && typeof bootstrap !== "undefined") {
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
     }

@@ -2411,7 +2411,7 @@ const PortfolioThemesEngine = (() => {
     const bgStyle = data.background_style || meta.defaultBg || "mesh";
     const cardStyle = data.card_style || meta.defaultCard || "glass";
     const btnStyle = data.button_style || meta.defaultBtn || "rounded";
-    const isDark = Boolean(data.dark_mode || themeId === "dark" || themeId === "developer" || themeId === "ai_tech");
+    const isDark = Boolean(data.dark_mode || meta.defaultDark || themeId === "dark" || themeId === "developer" || themeId === "ai_tech");
 
     if (isDark && themeId === "minimal" && (primary === "#111827" || primary === "#000000")) {
       primary = "#f8fafc";
@@ -2452,15 +2452,21 @@ const PortfolioThemesEngine = (() => {
     }
 
     if (isDark) {
+      container.style.setProperty("--theme-bg", "#0b1120");
+      container.style.setProperty("--theme-card-bg", "rgba(15, 23, 42, 0.92)");
+      container.style.setProperty("--theme-card-border", "rgba(148, 163, 184, 0.22)");
       container.style.setProperty("--theme-text", "#f8fafc");
       container.style.setProperty("--theme-text-muted", "#cbd5e1");
-      container.style.setProperty("--theme-subcard-bg", "rgba(255, 255, 255, 0.04)");
+      container.style.setProperty("--theme-subcard-bg", "rgba(255, 255, 255, 0.05)");
       container.style.setProperty("--theme-badge-color", primary === "#f8fafc" ? "#f8fafc" : primary);
       container.style.setProperty("--theme-badge-bg", `${primary}25`);
     } else {
+      container.style.setProperty("--theme-bg", "#f8fafc");
+      container.style.setProperty("--theme-card-bg", "#ffffff");
+      container.style.setProperty("--theme-card-border", "rgba(226, 232, 240, 0.95)");
       container.style.setProperty("--theme-text", "#0f172a");
       container.style.setProperty("--theme-text-muted", "#475569");
-      container.style.setProperty("--theme-subcard-bg", "rgba(15, 23, 42, 0.02)");
+      container.style.setProperty("--theme-subcard-bg", "rgba(15, 23, 42, 0.03)");
       container.style.setProperty("--theme-badge-color", primary);
       container.style.setProperty("--theme-badge-bg", `${primary}18`);
     }
@@ -2938,7 +2944,7 @@ const PortfolioThemesEngine = (() => {
     const isDarkMode = data.dark_mode !== undefined ? data.dark_mode : profile.isDark;
     const accentColor = data.primary_color || profile.defaultAccent;
     const accentRgb = profile.defaultAccentRgb;
-    const heroPortraitUrl = (data.profile_image && !data.profile_image.includes("ui-avatars.com")) ? data.profile_image : profile.portrait;
+    const hasRealPhoto = Boolean(data.profile_image && !data.profile_image.includes("ui-avatars.com"));
     const studioPhotoUrl = profile.studioImg;
 
     // 3. Extract Trusted Brands / Companies & Verified Tech strictly from Candidate Profile
@@ -3027,33 +3033,33 @@ const PortfolioThemesEngine = (() => {
         <!-- Top Subtle Announcement / Verification Bar -->
         <div class="nova-top-bar">
           <div class="container d-flex justify-content-between align-items-center">
-            <span>Verified Candidate Portfolio • Recruiter Platform Platform</span>
+            <span>✓ Verified Candidate Portfolio • ${escapeHtml(getAvailabilityLabel(data))}</span>
             <div class="d-none d-sm-block">
-              <a href="#section-contact">Schedule Interview</a>
+              <a href="#section-contact">Contact ${firstName}</a>
               <span class="mx-2">•</span>
               <a href="javascript:window.print()">Download CV</a>
             </div>
           </div>
         </div>
 
-        <!-- Minimalist Clean Navbar (Image 1) -->
+        <!-- Minimalist Clean Website Navbar -->
         <nav class="nova-navbar">
           <div class="container d-flex justify-content-between align-items-center">
             <a href="#section-home" class="nova-brand">${name}</a>
             <div class="d-none d-md-flex align-items-center gap-1">
-              <a href="#section-about" class="nova-nav-link">About us</a>
-              <a href="#section-skills" class="nova-nav-link">Services</a>
-              <a href="#section-projects" class="nova-nav-link">Selected work</a>
-              <a href="#section-experience" class="nova-nav-link">Reviews</a>
+              <a href="#section-about" class="nova-nav-link">About</a>
+              <a href="#section-skills" class="nova-nav-link">Expertise</a>
+              ${projects.length > 0 ? `<a href="#section-projects" class="nova-nav-link">Projects</a>` : ""}
+              ${experience.length > 0 ? `<a href="#section-experience" class="nova-nav-link">Experience</a>` : ""}
             </div>
             <div class="d-flex align-items-center gap-3">
-              <span class="d-none d-lg-inline small fw-bold" style="color: var(--nova-text-muted); opacity: 0.8;">PL / EN</span>
-              <a href="#section-contact" class="nova-nav-cta">Start a project</a>
+              ${loc ? `<span class="d-none d-lg-inline small fw-semibold" style="color: var(--nova-text-muted); opacity: 0.85;">📍 ${loc}</span>` : ""}
+              <a href="#section-contact" class="nova-nav-cta">Get in Touch</a>
             </div>
           </div>
         </nav>
 
-        <!-- Hero Section (Image 1) -->
+        <!-- Hero Section -->
         <section id="section-home" class="nova-hero">
           <div class="container">
             <div class="row align-items-center g-5">
@@ -3066,17 +3072,25 @@ const PortfolioThemesEngine = (() => {
                   ${headline}
                 </div>
                 <p class="nova-hero-summary">
-                  ${about ? (about.length > 280 ? about.substring(0, 280) + '...' : about) : 'We create modern websites and scalable software systems that strengthen your brand, attract clients and turn business goals into real growth.'}
+                  ${about ? (about.length > 280 ? about.substring(0, 280) + '...' : about) : `Focused on architecting reliable software, clean user experiences, and measurable engineering outcomes.`}
                 </p>
                 <div class="nova-btn-group">
-                  <a href="#section-contact" class="nova-btn-primary">Start a project</a>
-                  <a href="#section-about" class="nova-btn-secondary">Meet the team</a>
+                  <a href="#section-contact" class="nova-btn-primary">Get in Touch</a>
+                  <a href="${projects.length > 0 ? '#section-projects' : '#section-about'}" class="nova-btn-secondary">${projects.length > 0 ? 'Explore Projects' : 'About Me'}</a>
                 </div>
               </div>
               <div class="col-lg-6 col-xl-5 text-center">
-                <div class="nova-portrait-frame">
-                  <img src="${heroPortraitUrl}" alt="${name}" class="nova-portrait-img ${data.portrait_mask || profile.maskClass}" />
-                </div>
+                ${hasRealPhoto ? `
+                  <div class="nova-portrait-frame">
+                    <img src="${escapeHtml(data.profile_image)}" alt="${name}" class="nova-portrait-img ${data.portrait_mask || profile.maskClass}" />
+                  </div>
+                ` : `
+                  <div class="d-inline-flex flex-column align-items-center p-4 rounded-4" style="background: var(--theme-card-bg); border: 1px solid var(--nova-card-border); box-shadow: 0 24px 48px -12px rgba(0,0,0,0.18);">
+                    ${renderCandidateAvatar(data, 180)}
+                    <div class="mt-3 fw-bold" style="color: var(--nova-text); font-size: 1.05rem;">${name}</div>
+                    <div class="small" style="color: var(--nova-accent);">${headline}</div>
+                  </div>
+                `}
               </div>
             </div>
           </div>
@@ -3134,26 +3148,19 @@ const PortfolioThemesEngine = (() => {
           </section>
         ` : ""}
 
-        <!-- Spotlight Section ("People who create value" - Image 4) -->
+        <!-- About & Engineering Approach Section -->
         <section id="section-about" class="nova-spotlight-section">
           <div class="container">
             <div class="row align-items-center g-5">
-              <div class="col-lg-6">
-                <img src="${studioPhotoUrl}" alt="Engineering Team Studio" class="nova-spotlight-img" />
+              <div class="col-lg-5">
+                <img src="${studioPhotoUrl}" alt="${name} Workspace" class="nova-spotlight-img" />
               </div>
-              <div class="col-lg-6">
-                <h2 class="nova-spotlight-lead">People who create value</h2>
+              <div class="col-lg-7">
+                <span class="nova-kicker mb-2">ABOUT ME</span>
+                <h2 class="nova-spotlight-lead">Crafting reliable systems &amp; lasting impact</h2>
                 <p class="nova-spotlight-text">
-                  ${about || 'We are a team of specialists who combine a passion for technology with a sharp eye for good design. Every project is shaped around the brand, its goals and its audience.'}
+                  ${about || `${name} focuses on bridging strong technical fundamentals with thoughtful architecture and clean execution across real-world software products.`}
                 </p>
-                <div class="nova-avatar-cluster">
-                  <div class="nova-avatar-stack">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Specialist 1" />
-                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Specialist 2" />
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Specialist 3" />
-                  </div>
-                  <span class="nova-avatar-caption">10+ specialists collaborating across core disciplines</span>
-                </div>
                 <div class="nova-bullet-list">
                   ${profile.pillars.map(pillar => `
                     <div class="nova-bullet-item">
@@ -3162,18 +3169,18 @@ const PortfolioThemesEngine = (() => {
                     </div>
                   `).join('')}
                 </div>
-                <a href="#section-contact" class="nova-btn-primary">Meet the team</a>
+                <a href="#section-contact" class="nova-btn-primary">Connect with ${firstName}</a>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Core Capabilities / Services & Tech Stack (Image 1 'Services') -->
+        <!-- Core Capabilities / Expertise & Tech Stack -->
         <section id="section-skills" class="py-5" style="border-top: 1px solid var(--nova-card-border);">
           <div class="container">
             <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
               <div>
-                <span class="nova-kicker mb-2">SERVICES &amp; EXPERTISE</span>
+                <span class="nova-kicker mb-2">CAPABILITIES &amp; EXPERTISE</span>
                 <h2 class="nova-lead-title mb-0">Core Engineering Disciplines</h2>
               </div>
               <p class="nova-lead-desc mb-0" style="max-width: 480px;">
@@ -3251,44 +3258,34 @@ const PortfolioThemesEngine = (() => {
         ` : ''}
 
         <!-- Education & Credentials -->
-        ${(education.length > 0 || certs.length > 0 || activeSections.includes("education") || activeSections.includes("certifications")) ? `
+        ${((activeSections.includes("education") && education.length > 0) || (activeSections.includes("certifications") && certs.length > 0)) ? `
           <section id="section-credentials" class="py-5" style="border-top: 1px solid var(--nova-card-border);">
             <div class="container">
               <div class="row g-4">
-                ${activeSections.includes("education") ? `
-                  <div class="col-lg-6" id="section-education">
+                ${(activeSections.includes("education") && education.length > 0) ? `
+                  <div class="${(activeSections.includes("certifications") && certs.length > 0) ? "col-lg-6" : "col-12"}" id="section-education">
                     <span class="nova-kicker mb-2">ACADEMIC BACKGROUND</span>
                     <h3 class="nova-lead-title mb-4" style="font-size: 2rem;">Education</h3>
-                    ${education.length > 0 ? education.map(edu => `
+                    ${education.map(edu => `
                       <div class="nova-card mb-3">
                         <h5 class="fw-bold mb-1" style="color: var(--nova-text);">${escapeHtml(edu.degree || '')}</h5>
                         <div class="fw-semibold mb-2" style="color: var(--nova-accent);">${escapeHtml(edu.institution || '')}</div>
-                        <div class="small text-muted">${escapeHtml(edu.end_year || '')} ${edu.grade ? '• ' + escapeHtml(edu.grade) : ''}</div>
+                        <div class="small text-muted">${escapeHtml(edu.end_year || edu.start_year || '')} ${edu.grade ? '• ' + escapeHtml(edu.grade) : ''}</div>
                       </div>
-                    `).join('') : `
-                      <div class="nova-card mb-3">
-                        <h5 class="fw-bold mb-1" style="color: var(--nova-text);">Degree &amp; Higher Education</h5>
-                        <div class="small text-muted">Continuous learning and academic background in technology.</div>
-                      </div>
-                    `}
+                    `).join('')}
                   </div>
                 ` : ''}
-                ${activeSections.includes("certifications") ? `
-                  <div class="col-lg-6" id="section-certifications">
-                    <span class="nova-kicker mb-2">VERIFIED SKILLS</span>
+                ${(activeSections.includes("certifications") && certs.length > 0) ? `
+                  <div class="${(activeSections.includes("education") && education.length > 0) ? "col-lg-6" : "col-12"}" id="section-certifications">
+                    <span class="nova-kicker mb-2">VERIFIED CREDENTIALS</span>
                     <h3 class="nova-lead-title mb-4" style="font-size: 2rem;">Certifications</h3>
-                    ${certs.length > 0 ? certs.map(c => `
+                    ${certs.map(c => `
                       <div class="nova-card mb-3">
-                        <h5 class="fw-bold mb-1" style="color: var(--nova-text);">${escapeHtml(c.name || '')}</h5>
-                        <div class="fw-semibold mb-2" style="color: var(--nova-accent);">${escapeHtml(c.organization || '')}</div>
-                        <div class="small text-muted">${escapeHtml(c.year || '')}</div>
+                        <h5 class="fw-bold mb-1" style="color: var(--nova-text);">${escapeHtml(c.name || c)}</h5>
+                        ${c.organization ? `<div class="fw-semibold mb-2" style="color: var(--nova-accent);">${escapeHtml(c.organization)}</div>` : ''}
+                        ${c.year ? `<div class="small text-muted">${escapeHtml(c.year)}</div>` : ''}
                       </div>
-                    `).join('') : `
-                      <div class="nova-card mb-3">
-                        <h5 class="fw-bold mb-1" style="color: var(--nova-text);">Professional Certifications</h5>
-                        <div class="small text-muted">Verified technical credentials and industry licenses.</div>
-                      </div>
-                    `}
+                    `).join('')}
                   </div>
                 ` : ''}
               </div>
@@ -3353,9 +3350,11 @@ const PortfolioThemesEngine = (() => {
           </div>
         </section>
 
-        <!-- Floating Quick Contact Button (Images 2, 3, 4) -->
+        ${renderUniversalFooter(data)}
+
+        <!-- Floating Quick Contact Button -->
         <a href="#section-contact" class="nova-floating-contact" title="Get in touch with ${firstName}">
-          <span>📞</span>
+          <span>✉️</span>
         </a>
 
       </div>
@@ -3513,7 +3512,7 @@ const PortfolioThemesEngine = (() => {
                 </div>
 
                 <!-- Telemetry Metrics -->
-                <div class="p-2.5 rounded-3 mb-3 text-start" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);">
+                <div class="p-2.5 rounded-3 mb-3 text-start" style="background: var(--theme-subcard-bg); border: 1px solid var(--theme-card-border);">
                   <div class="d-flex justify-content-between align-items-center small py-1.5 border-bottom border-secondary border-opacity-25">
                     <span class="text-muted">Repositories</span>
                     <strong style="color: var(--theme-primary);">${projects.length} Showcased</strong>
@@ -3586,20 +3585,20 @@ const PortfolioThemesEngine = (() => {
                     <span class="dot-red"></span>
                     <span class="dot-yellow"></span>
                     <span class="dot-green"></span>
-                    <span class="project-ordinal-badge ms-1.5">01 // FLAGSHIP ARCHITECTURE</span>
+                    <span class="project-ordinal-badge ms-1.5">01 // FEATURED PROJECT</span>
                   </div>
                   <div class="device-url-capsule">
-                    <span>🔒</span>
-                    <span>${flagshipLiveUrl ? flagshipLiveUrl.replace(/^https?:\/\//i, "") : `apps.production/${flagshipSlug}`}</span>
+                    <span>🌐</span>
+                    <span>${flagshipLiveUrl ? flagshipLiveUrl.replace(/^https?:\/\//i, "") : `portfolio/${flagshipSlug}`}</span>
                   </div>
-                  <span class="project-category-tag">Featured Flagship</span>
+                  <span class="project-category-tag">Spotlight Case Study</span>
                 </div>
                 <div class="p-4 p-md-5">
                   <div class="row align-items-center g-4">
                     <div class="col-lg-7">
                       <div class="d-flex align-items-center gap-2 mb-2">
                         <span class="project-status-chip text-success border border-success border-opacity-25" style="background: rgba(16, 185, 129, 0.08);">
-                          <span class="pulsing-dot" style="width: 5px; height: 5px;"></span> Production Ready • Zero-Downtime
+                          <span class="pulsing-dot" style="width: 5px; height: 5px;"></span> Featured Project
                         </span>
                       </div>
                       <h3 class="fw-bold mb-3" style="color: var(--theme-text);">
@@ -3906,14 +3905,17 @@ const PortfolioThemesEngine = (() => {
 
     return `
       <header class="sticky-top py-3 mb-3" style="z-index: 1000;">
-        <div class="container d-flex justify-content-between align-items-center">
-          <div class="bento-nav-dock d-flex align-items-center gap-2">
-            <span class="fw-bold" style="color: var(--theme-text);">${name}</span>
+        <div class="container">
+          <div class="handcrafted-navbar d-flex justify-content-between align-items-center">
+            <a href="#section-home" class="text-decoration-none d-flex align-items-center gap-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold" style="width: 30px; height: 30px; background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary)); color: #fff; font-size: 0.78rem;">${escapeHtml(name.split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "PF")}</span>
+              <span class="fw-bold" style="color: var(--theme-text);">${name}</span>
+            </a>
+            <nav class="d-none d-md-flex align-items-center gap-1">
+              ${navLinks}
+            </nav>
+            <a href="#section-contact" class="theme-btn-primary py-1 px-3 small text-decoration-none">Hire / Contact</a>
           </div>
-          <nav class="d-none d-md-flex align-items-center gap-1 bento-nav-dock">
-            ${navLinks}
-            <a href="#section-contact" class="theme-btn-primary ms-2 py-1 px-3 small">Hire / Contact</a>
-          </nav>
         </div>
       </header>
       <section id="section-home" class="py-3 mb-2">
@@ -4137,21 +4139,26 @@ const PortfolioThemesEngine = (() => {
     const domainConfig = getDomainConfig(data.theme_id, data);
 
     // Nav
-    let navLinks = activeSections.filter(s => s !== "home").map(s => {
+    let navLinks = activeSections.filter(s => s !== "home" && s !== "contact").map(s => {
       const t = s.charAt(0).toUpperCase() + s.slice(1);
       return `<a href="#section-${s}" class="text-decoration-none px-3 py-1 rounded-pill small fw-semibold" style="color: var(--theme-text); transition: all 0.2s;">${t}</a>`;
     }).join("");
 
     let html = `
       <header class="sticky-top py-3 mb-4" style="z-index: 1000;">
-        <div class="container d-flex justify-content-between align-items-center">
-          <div class="bento-nav-dock d-flex align-items-center gap-2">
-            <span class="fw-bold" style="color: var(--theme-text); font-size: 1.05rem;">${name}</span>
+        <div class="container">
+          <div class="handcrafted-navbar d-flex justify-content-between align-items-center">
+            <a href="#section-home" class="text-decoration-none d-flex align-items-center gap-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold" style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary)); color: #fff; font-size: 0.8rem;">${escapeHtml(name.split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "PF")}</span>
+              <span class="fw-bold" style="color: var(--theme-text); font-size: 1.02rem;">${name}</span>
+            </a>
+            <nav class="d-none d-md-flex align-items-center gap-1">
+              ${navLinks}
+            </nav>
+            <div class="d-flex align-items-center gap-2">
+              <a href="#section-contact" class="theme-btn-primary py-1.5 px-3 small text-decoration-none">Hire / Contact</a>
+            </div>
           </div>
-          <nav class="d-none d-md-flex align-items-center gap-1 bento-nav-dock">
-            ${navLinks}
-            <a href="#section-contact" class="theme-btn-primary ms-2 py-1 px-3 small">Contact</a>
-          </nav>
         </div>
       </header>
 
@@ -4385,19 +4392,21 @@ const PortfolioThemesEngine = (() => {
     }
 
     // Education & Certifications
-    if (activeSections.includes("education") || activeSections.includes("certifications")) {
+    const showEdu = activeSections.includes("education") && education.length > 0;
+    const showCerts = activeSections.includes("certifications") && certs.length > 0;
+    if (showEdu || showCerts) {
       html += `
         <section class="py-3 mb-5" id="section-education-credentials">
           <div class="container">
             <div class="row g-4">
-              ${activeSections.includes("education") ? `
-                <div class="col-md-6" id="section-education">
+              ${showEdu ? `
+                <div class="${showCerts ? "col-md-6" : "col-12"}" id="section-education">
                   <div class="spotlight-card bento-card h-100 p-4">
                     <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-25">
                       <h5 class="fw-bold mb-0 d-flex align-items-center gap-2" style="color: var(--theme-text);"><span>🎓</span> Academic Degrees</h5>
                       <span class="badge border border-primary border-opacity-30 text-primary small font-monospace px-2 py-0.5">Verified</span>
                     </div>
-                    ${education.length > 0 ? education.map(e => `
+                    ${education.map(e => `
                       <div class="portfolio-subcard p-3 rounded-3 mb-2" style="background: var(--theme-subcard-bg); border: 1px solid var(--theme-card-border);">
                         <div class="d-flex justify-content-between align-items-start">
                           <div class="fw-bold" style="color: var(--theme-text); font-size: 1rem;">${escapeHtml(e.degree || "")}</div>
@@ -4407,23 +4416,18 @@ const PortfolioThemesEngine = (() => {
                         ${e.field_of_study ? `<div class="small text-muted mt-1">${escapeHtml(e.field_of_study)}</div>` : ""}
                         ${(e.details || e.score || e.grade) ? `<div class="small mt-1 text-secondary" style="font-size: 0.82rem;">${escapeHtml(e.details || e.score || e.grade)}</div>` : ""}
                       </div>
-                    `).join("") : `
-                      <div class="portfolio-subcard p-3 rounded-3 mb-2">
-                        <div class="fw-bold" style="color: var(--theme-text);">Academic Background &amp; Degree</div>
-                        <div class="small text-muted mt-1">Formal degree in Technology / Computer Science. Continuous academic learning.</div>
-                      </div>
-                    `}
+                    `).join("")}
                   </div>
                 </div>
               ` : ""}
-              ${activeSections.includes("certifications") ? `
-                <div class="col-md-6" id="section-certifications">
+              ${showCerts ? `
+                <div class="${showEdu ? "col-md-6" : "col-12"}" id="section-certifications">
                   <div class="spotlight-card bento-card h-100 p-4">
                     <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom border-secondary border-opacity-25">
                       <h5 class="fw-bold mb-0 d-flex align-items-center gap-2" style="color: var(--theme-text);"><span>🏆</span> Certifications &amp; Licenses</h5>
                       <span class="badge border border-success border-opacity-30 text-success small font-monospace px-2 py-0.5">Accredited</span>
                     </div>
-                    ${certs.length > 0 ? certs.map(c => `
+                    ${certs.map(c => `
                       <div class="portfolio-subcard p-3 rounded-3 mb-2 d-flex align-items-center gap-3" style="background: var(--theme-subcard-bg); border: 1px solid var(--theme-card-border);">
                         <span class="fs-4">📜</span>
                         <div>
@@ -4431,15 +4435,7 @@ const PortfolioThemesEngine = (() => {
                           ${c.organization ? `<div class="small text-muted">${escapeHtml(c.organization)} ${c.year ? '• ' + escapeHtml(c.year) : ''}</div>` : ""}
                         </div>
                       </div>
-                    `).join("") : `
-                      <div class="portfolio-subcard p-3 rounded-3 mb-2 d-flex align-items-center gap-2">
-                        <span>📜</span>
-                        <div>
-                          <div class="fw-bold small" style="color: var(--theme-text);">Professional Certifications &amp; Licenses</div>
-                          <div class="small text-muted">Verified technical credentials, assessments, and industry certifications.</div>
-                        </div>
-                      </div>
-                    `}
+                    `).join("")}
                   </div>
                 </div>
               ` : ""}
@@ -4471,7 +4467,7 @@ const PortfolioThemesEngine = (() => {
     const headline = escapeHtml(data.professional_headline || "Full Stack Developer & Systems Specialist");
     const avatar = data.profile_image || `https://ui-avatars.com/api/?name=${encodeURIComponent(name || "Dev")}&background=161b22&color=58a6ff&size=200`;
     const soc = data.social_links || {};
-    const loc = escapeHtml(soc.location || "Salem, Tamil Nadu, India");
+    const loc = escapeHtml(soc.location || "");
     const about = escapeHtml(data.about || "");
     const skills = data.skills || {};
     const projects = data.projects || [];
@@ -5260,7 +5256,7 @@ const PortfolioThemesEngine = (() => {
           <!-- Cyber Hero -->
           <div class="row align-items-center g-4 mb-5" id="section-home">
             <div class="col-lg-8">
-              <h1 class="display-4 fw-extrabold mb-2 d-block w-100" style="color: #f8fafc; font-family: monospace;">
+              <h1 class="display-4 fw-extrabold mb-2 d-block w-100" style="color: var(--theme-text, #f8fafc); font-family: monospace;">
                 &gt; ${name}_
               </h1>
               <div class="d-flex flex-wrap gap-2 mb-3">
@@ -5592,7 +5588,7 @@ const PortfolioThemesEngine = (() => {
         <!-- Luxury Hero -->
         <div class="row align-items-center g-4 mb-5" id="section-home">
           <div class="col-lg-8">
-            <h1 class="display-4 fw-extrabold mb-2 d-block w-100" style="color: #f8fafc;">
+            <h1 class="display-4 fw-extrabold mb-2 d-block w-100" style="color: var(--theme-text, #f8fafc);">
               ${name}
             </h1>
             <div class="d-flex flex-wrap gap-2 mb-3">
@@ -5643,7 +5639,7 @@ const PortfolioThemesEngine = (() => {
         ${activeSections.includes("projects") && projects.length > 0 ? `
           <div class="mb-5" id="section-projects">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
-              <h4 class="fw-bold mb-0" style="color: #f8fafc;">Bespoke Projects</h4>
+              <h4 class="fw-bold mb-0" style="color: var(--theme-text, #f8fafc);">Bespoke Projects</h4>
               ${renderProjectFilterToolbar(projects)}
             </div>
             <div class="row g-4">
@@ -7525,12 +7521,42 @@ const PortfolioThemesEngine = (() => {
   }
 
   function renderUniversalFooter(data) {
-    const name = escapeHtml(data.candidate_name || "");
+    const name = escapeHtml(data.candidate_name || "Portfolio");
+    const headline = escapeHtml(data.professional_headline || "");
+    const soc = safeParseJSON(data?.social_links, {});
     const year = new Date().getFullYear();
+    const links = [
+      soc.email ? `<a href="mailto:${escapeHtml(soc.email)}" class="pf-footer-link">✉️ Email</a>` : "",
+      soc.linkedin ? `<a href="${escapeHtml(soc.linkedin)}" target="_blank" rel="noopener noreferrer" class="pf-footer-link">in LinkedIn ↗</a>` : "",
+      soc.github ? `<a href="${escapeHtml(soc.github)}" target="_blank" rel="noopener noreferrer" class="pf-footer-link">💻 GitHub ↗</a>` : "",
+      soc.website ? `<a href="${escapeHtml(soc.website)}" target="_blank" rel="noopener noreferrer" class="pf-footer-link">🌐 Website ↗</a>` : "",
+    ].filter(Boolean).join("");
+
     return `
-      <footer class="py-4 border-top text-center" style="border-color: var(--theme-card-border) !important; color: var(--theme-text-muted);">
-        <div class="container small">
-          <div>&copy; ${year} ${name}. All rights reserved.</div>
+      <footer class="pf-website-footer py-5 mt-4 border-top" style="border-color: var(--theme-card-border) !important;">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-md-5 text-center text-md-start">
+              <div class="d-inline-flex align-items-center gap-2 mb-1">
+                <span class="fw-extrabold fs-5" style="color: var(--theme-text);">${name}</span>
+                <span class="badge rounded-pill px-2 py-0.5 small" style="background: rgba(16, 185, 129, 0.14); color: #10b981; font-size: 0.7rem;">● Available</span>
+              </div>
+              ${headline ? `<div class="small" style="color: var(--theme-text-muted);">${headline}</div>` : ""}
+            </div>
+            <div class="col-md-4 d-flex justify-content-center flex-wrap gap-3 small">
+              <a href="#section-home" class="pf-footer-link">Home</a>
+              <a href="#section-about" class="pf-footer-link">About</a>
+              <a href="#section-projects" class="pf-footer-link">Projects</a>
+              <a href="#section-experience" class="pf-footer-link">Experience</a>
+              <a href="#section-contact" class="pf-footer-link">Contact</a>
+            </div>
+            <div class="col-md-3 d-flex justify-content-center justify-content-md-end flex-wrap gap-2 small">
+              ${links || `<a href="#section-contact" class="pf-footer-link">✉️ Contact</a>`}
+            </div>
+          </div>
+          <div class="text-center small mt-4 pt-3 border-top" style="border-color: var(--theme-card-border) !important; color: var(--theme-text-muted); opacity: 0.85;">
+            &copy; ${year} ${name}. All rights reserved.
+          </div>
         </div>
       </footer>
     `;

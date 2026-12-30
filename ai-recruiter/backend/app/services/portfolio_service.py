@@ -471,57 +471,50 @@ def determine_candidate_theme(candidate: CandidateProfile, parsed_fields: dict, 
     # 1. AI & Machine Learning / Data Science
     ai_keywords = ["machine learning", "deep learning", "artificial intelligence", "nlp", "computer vision", "llm", "data scientist", "genai", "generative ai", "pytorch", "tensorflow", "neural", "langchain"]
     if any(k in text for k in ai_keywords):
-        ai_pool = ["ai_tech", "ai_deepmind", "ai_quantum", "ai_agentic_swarm", "ai_neural_synapse", "ai_cyber_sentinel", "ai_singularity", "ai_biomorphic"]
+        ai_pool = ["spotlight_glass", "ai_tech", "ai_deepmind", "linear_noir", "handcrafted"]
         return ai_pool[cand_id_int % len(ai_pool)]
 
     # 2. Cybersecurity / Cloud Infrastructure / SRE / DevOps
     security_keywords = ["cybersecurity", "infosec", "security engineer", "penetration", "soc", "sre", "site reliability", "network engineer", "devops", "cloud architect"]
     if any(k in text for k in security_keywords):
-        sec_pool = ["dark", "dark_obsidian", "dark_carbon_fibre", "dark_cyber_crimson", "tech_devops", "ai_cyber_sentinel"]
+        sec_pool = ["spotlight_glass", "linear_noir", "saas_supabase", "dark_obsidian", "tech_devops"]
         return sec_pool[cand_id_int % len(sec_pool)]
 
     # 3. Creative / UI/UX / Frontend / Mobile / Product Design
     creative_keywords = ["frontend", "ui/ux", "ui designer", "ux designer", "product designer", "graphic", "web design", "mobile developer", "flutter", "ios developer", "android developer", "react native", "css", "animation"]
     if any(k in text for k in creative_keywords):
-        creative_pool = ["creative", "creative_memphis", "creative_pop_art", "creative_avant_garde", "creative_pastel_dream", "creative_cyberpunk", "creative_claymorphism", "creative_editorial_art", "creative_vaporwave", "creative_poster"]
+        creative_pool = ["handcrafted", "modern", "saas_craft", "case_study_pro", "creative_editorial_art"]
         return creative_pool[cand_id_int % len(creative_pool)]
 
     # 4. Management / Product / Executive / Corporate
     corporate_keywords = ["product manager", "project manager", "scrum master", "operations", "business analyst", "finance", "hr manager", "human resources", "sales manager", "director", "vp"]
     if any(k in text for k in corporate_keywords):
-        corp_pool = ["corporate", "exec_mckinsey", "exec_wall_street", "exec_enterprise_cto", "exec_deloitte", "exec_private_equity", "exec_global_vp", "exec_legal_counsel"]
+        corp_pool = ["case_study_pro", "corporate", "exec_enterprise_cto", "nordic_executive", "exec_mckinsey"]
         return corp_pool[cand_id_int % len(corp_pool)]
 
     # 5. Consulting / Strategy / Architecture / Leadership / Academic
     elegant_keywords = ["consultant", "strategy", "architect", "lead consultant", "advisor", "principal architect", "legal", "lawyer", "phd", "researcher", "scholar"]
     if any(k in text for k in elegant_keywords):
-        elegant_pool = ["elegant", "elegant_vogue", "elegant_cambridge", "elegant_broadsheet", "elegant_renaissance", "elegant_curator", "notion_paper"]
+        elegant_pool = ["case_study_pro", "nordic_executive", "elegant_vogue", "elegant_cambridge", "handcrafted"]
         return elegant_pool[cand_id_int % len(elegant_pool)]
 
     # 6. QA / Testing / Writing / Research / Minimalist / Notes
     minimal_keywords = ["qa engineer", "quality assurance", "test automation", "technical writer", "researcher", "content writer", "analyst", "documentation"]
     if any(k in text for k in minimal_keywords):
-        min_pool = ["minimal", "swiss_zurich", "minimal_monocle", "minimal_bauhaus", "minimal_hairline", "minimal_ink", "minimal_studio", "minimal_brutalist_mono", "notion_doc"]
+        min_pool = ["nordic_executive", "minimal", "swiss_zurich", "saas_vercel", "case_study_pro"]
         return min_pool[cand_id_int % len(min_pool)]
 
-    # 7. Software Engineering / Backend / Full Stack / Systems
+    # 7. Software Engineering / Backend / Full Stack / Systems -> Modern flagship personal websites
     developer_keywords = ["software engineer", "backend", "full stack", "fullstack", "systems engineer", "python developer", "java developer", "golang", "rust", "c++", "docker", "kubernetes"]
     if any(k in text for k in developer_keywords):
-        dev_pool = ["developer", "tech_matrix", "dev_dracula", "dev_one_dark", "dev_monokai", "dev_git_craft", "tech_rust_systems", "tech_solidity_web3", "tech_api_architect", "linear_noir"]
+        dev_pool = ["handcrafted", "modern", "spotlight_glass", "linear_noir", "saas_stripe", "saas_vercel", "saas_supabase"]
         return dev_pool[cand_id_int % len(dev_pool)]
 
-    # 8. Full broad distribution across the catalog
+    # 8. Modern flagship personal website pool
     pool = [
-        "modern", "linear_noir", "saas_stripe", "saas_vercel", "saas_supabase", "saas_craft", "saas_aurora", "saas_prism", "saas_sunset", "saas_raycast",
-        "developer", "tech_matrix", "dev_dracula", "dev_one_dark", "dev_monokai", "dev_git_craft", "tech_devops", "tech_rust_systems", "tech_solidity_web3", "tech_api_architect",
-        "creative", "creative_memphis", "creative_pop_art", "creative_avant_garde", "creative_pastel_dream", "creative_cyberpunk", "creative_claymorphism", "creative_editorial_art", "creative_vaporwave", "creative_poster",
-        "corporate", "exec_mckinsey", "exec_wall_street", "exec_enterprise_cto", "exec_deloitte", "exec_private_equity", "exec_global_vp", "exec_legal_counsel",
-        "ai_tech", "ai_deepmind", "ai_quantum", "ai_agentic_swarm", "ai_neural_synapse", "ai_cyber_sentinel", "ai_singularity", "ai_biomorphic",
-        "minimal", "swiss_zurich", "minimal_monocle", "minimal_bauhaus", "minimal_hairline", "minimal_ink", "minimal_studio", "minimal_brutalist_mono",
-        "dark", "dark_obsidian", "dark_emerald_gold", "dark_carbon_fibre", "dark_amethyst", "dark_champagne", "dark_sapphire", "dark_cyber_crimson",
-        "elegant", "elegant_vogue", "elegant_cambridge", "elegant_broadsheet", "elegant_renaissance", "elegant_curator",
-        "notion_doc", "notion_craft", "notion_obsidian", "notion_linear", "notion_paper", "notion_wiki",
-        "timeline_journey", "timeline_space", "timeline_expedition", "timeline_craft", "timeline_metro", "timeline_chronicle"
+        "handcrafted", "modern", "spotlight_glass", "case_study_pro", "linear_noir",
+        "saas_stripe", "saas_vercel", "saas_supabase", "saas_craft", "saas_aurora",
+        "nordic_executive", "ai_tech", "dark_obsidian",
     ]
     return pool[cand_id_int % len(pool)]
 
@@ -830,7 +823,8 @@ def build_portfolio_from_candidate_profile(
         candidate.user.name = cand_name
         db.add(candidate.user)
 
-    cand_role = candidate.current_role or parsed_fields.get("current_role") or ""
+    raw_role = (candidate.current_role or parsed_fields.get("current_role") or "").strip()
+    cand_role = raw_role if (raw_role and len(raw_role) <= 40 and len(raw_role.split()) <= 5) else ""
     slug_seed = f"{cand_name} {cand_role}".strip()
 
     # Determine candidate theme
@@ -848,7 +842,16 @@ def build_portfolio_from_candidate_profile(
         portfolio = existing
         if theme_id and theme_id != "auto":
             portfolio.theme_id = theme_id
-        elif not portfolio.theme_id or portfolio.theme_id == "modern":
+            applied_tokens = get_candidate_theme_tokens(theme_id, cand_seed)
+            portfolio.primary_color = applied_tokens["primary_color"]
+            portfolio.secondary_color = applied_tokens["secondary_color"]
+            portfolio.font = applied_tokens["font"]
+            portfolio.background_style = applied_tokens["background_style"]
+            portfolio.dark_mode = applied_tokens["dark_mode"]
+            portfolio.card_style = applied_tokens["card_style"]
+            portfolio.button_style = applied_tokens["button_style"]
+            portfolio.layout = applied_tokens.get("layout", "standard")
+        elif theme_id == "auto" or not portfolio.theme_id or portfolio.theme_id == "modern":
             portfolio.theme_id = chosen_theme
             portfolio.primary_color = tokens["primary_color"]
             portfolio.secondary_color = tokens["secondary_color"]

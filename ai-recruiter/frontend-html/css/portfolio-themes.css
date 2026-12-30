@@ -4289,12 +4289,22 @@ body[data-bs-theme="dark"] .metrics-strip-enhanced,
   box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
-body[data-bs-theme="light"] .spotlight-card,
-[data-bs-theme="light"] .spotlight-card,
-.portfolio-theme-root:not(.theme-dark-mode) .spotlight-card {
-  background: rgba(255, 255, 255, 0.94);
+.portfolio-theme-root:not(.theme-dark-mode) .spotlight-card,
+.portfolio-theme-root[data-theme-mode="light"] .spotlight-card {
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(226, 232, 240, 0.95);
   box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.portfolio-theme-root.theme-dark-mode .spotlight-card,
+.portfolio-theme-root[data-theme-mode="dark"] .spotlight-card,
+.portfolio-theme-root.theme-dark-mode .bento-card,
+.portfolio-theme-root[data-theme-mode="dark"] .bento-card,
+.portfolio-theme-root.theme-dark-mode .portfolio-card,
+.portfolio-theme-root[data-theme-mode="dark"] .portfolio-card {
+  background: var(--theme-card-bg, rgba(15, 23, 42, 0.92)) !important;
+  border-color: var(--theme-card-border, rgba(148, 163, 184, 0.22)) !important;
+  color: var(--theme-text, #f8fafc);
 }
 
 .spotlight-card::before {
@@ -4326,8 +4336,6 @@ body[data-bs-theme="light"] .spotlight-card,
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-body[data-bs-theme="light"] .spotlight-card:hover,
-[data-bs-theme="light"] .spotlight-card:hover,
 .portfolio-theme-root:not(.theme-dark-mode) .spotlight-card:hover {
   box-shadow: 
     0 30px 60px -15px rgba(15, 23, 42, 0.14),
@@ -4348,8 +4356,6 @@ body[data-bs-theme="light"] .spotlight-card:hover,
   text-shadow: 0 0 50px rgba(var(--theme-primary-rgb, 99, 102, 241), 0.25);
 }
 
-body[data-bs-theme="light"] .kinetic-hero-headline,
-[data-bs-theme="light"] .kinetic-hero-headline,
 .portfolio-theme-root:not(.theme-dark-mode) .kinetic-hero-headline {
   background: linear-gradient(135deg, #0f172a 0%, #334155 50%, var(--theme-primary, #4f46e5) 100%);
   -webkit-background-clip: text;
@@ -4419,8 +4425,6 @@ body[data-bs-theme="light"] .kinetic-hero-headline,
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
-body[data-bs-theme="light"] .bento-talent-card,
-[data-bs-theme="light"] .bento-talent-card,
 .portfolio-theme-root:not(.theme-dark-mode) .bento-talent-card {
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(226, 232, 240, 0.95);
@@ -4456,8 +4460,6 @@ body[data-bs-theme="light"] .bento-talent-card,
   position: relative;
 }
 
-body[data-bs-theme="light"] .bento-device-frame,
-[data-bs-theme="light"] .bento-device-frame,
 .portfolio-theme-root:not(.theme-dark-mode) .bento-device-frame {
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(226, 232, 240, 0.95);
@@ -4483,8 +4485,6 @@ body[data-bs-theme="light"] .bento-device-frame,
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-body[data-bs-theme="light"] .device-mac-bar,
-[data-bs-theme="light"] .device-mac-bar,
 .portfolio-theme-root:not(.theme-dark-mode) .device-mac-bar {
   background: rgba(241, 245, 249, 0.95);
   border-bottom: 1px solid rgba(226, 232, 240, 0.8);
@@ -4507,8 +4507,6 @@ body[data-bs-theme="light"] .device-mac-bar,
   white-space: nowrap;
 }
 
-body[data-bs-theme="light"] .device-url-capsule,
-[data-bs-theme="light"] .device-url-capsule,
 .portfolio-theme-root:not(.theme-dark-mode) .device-url-capsule {
   background: #ffffff;
   border-color: rgba(203, 213, 225, 0.8);
@@ -4524,8 +4522,6 @@ body[data-bs-theme="light"] .device-url-capsule,
   flex-direction: column;
 }
 
-body[data-bs-theme="light"] .device-preview-stage,
-[data-bs-theme="light"] .device-preview-stage,
 .portfolio-theme-root:not(.theme-dark-mode) .device-preview-stage {
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
@@ -4542,8 +4538,6 @@ body[data-bs-theme="light"] .device-preview-stage,
   transition: all 0.2s ease;
 }
 
-body[data-bs-theme="light"] .bento-stat-chip-2026,
-[data-bs-theme="light"] .bento-stat-chip-2026,
 .portfolio-theme-root:not(.theme-dark-mode) .bento-stat-chip-2026 {
   background: rgba(241, 245, 249, 0.8);
   border-color: rgba(226, 232, 240, 0.9);
@@ -4571,8 +4565,6 @@ body[data-bs-theme="light"] .bento-stat-chip-2026,
   backdrop-filter: blur(8px);
 }
 
-body[data-bs-theme="light"] .bento-tech-capsule,
-[data-bs-theme="light"] .bento-tech-capsule,
 .portfolio-theme-root:not(.theme-dark-mode) .bento-tech-capsule {
   background: rgba(241, 245, 249, 0.9);
   border-color: rgba(203, 213, 225, 0.9);
@@ -4609,8 +4601,6 @@ body[data-bs-theme="light"] .bento-tech-capsule,
   border: 3px solid rgba(15, 23, 42, 0.95);
   box-shadow: 0 0 12px rgba(var(--theme-primary-rgb, 99, 102, 241), 0.7);
 }
-body[data-bs-theme="light"] .bento-timeline-beacon,
-[data-bs-theme="light"] .bento-timeline-beacon,
 .portfolio-theme-root:not(.theme-dark-mode) .bento-timeline-beacon {
   border-color: #ffffff;
 }
@@ -6056,8 +6046,6 @@ body[data-bs-theme="light"] .bento-timeline-beacon,
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   transition: all 0.3s ease;
 }
-body[data-bs-theme="light"] .handcrafted-navbar,
-[data-bs-theme="light"] .handcrafted-navbar,
 .portfolio-theme-root:not(.theme-dark-mode) .handcrafted-navbar {
   background: rgba(255, 255, 255, 0.92);
   border-color: rgba(226, 232, 240, 0.95);
@@ -6087,8 +6075,6 @@ body[data-bs-theme="light"] .handcrafted-navbar,
   overflow: hidden;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
-body[data-bs-theme="light"] .handcrafted-talent-card,
-[data-bs-theme="light"] .handcrafted-talent-card,
 .portfolio-theme-root:not(.theme-dark-mode) .handcrafted-talent-card {
   background: rgba(255, 255, 255, 0.94);
   border-color: rgba(226, 232, 240, 0.95);
@@ -6118,8 +6104,6 @@ body[data-bs-theme="light"] .handcrafted-talent-card,
   box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.45);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
-body[data-bs-theme="light"] .handcrafted-flagship-card,
-[data-bs-theme="light"] .handcrafted-flagship-card,
 .portfolio-theme-root:not(.theme-dark-mode) .handcrafted-flagship-card {
   background: rgba(255, 255, 255, 0.95);
   border-color: rgba(226, 232, 240, 0.95);
@@ -6384,5 +6368,237 @@ body[data-bs-theme="light"] .handcrafted-flagship-card,
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+/* ============================================================================
+   UNIVERSAL HIGH-CONTRAST GUARANTEE ACROSS ALL PORTFOLIO TEMPLATES & MODES
+   ============================================================================ */
+.portfolio-theme-root.theme-dark-mode,
+.portfolio-theme-root[data-theme-mode="dark"] {
+  background-color: var(--theme-bg, #0b1120);
+  color: var(--theme-text, #f8fafc);
+}
+
+.portfolio-theme-root.theme-dark-mode .portfolio-card,
+.portfolio-theme-root[data-theme-mode="dark"] .portfolio-card,
+.portfolio-theme-root.theme-dark-mode .bento-card,
+.portfolio-theme-root[data-theme-mode="dark"] .bento-card,
+.portfolio-theme-root.theme-dark-mode .spotlight-card,
+.portfolio-theme-root[data-theme-mode="dark"] .spotlight-card,
+.portfolio-theme-root.theme-dark-mode .creative-card,
+.portfolio-theme-root[data-theme-mode="dark"] .creative-card,
+.portfolio-theme-root.theme-dark-mode .corporate-card,
+.portfolio-theme-root[data-theme-mode="dark"] .corporate-card,
+.portfolio-theme-root.theme-dark-mode .notion-card,
+.portfolio-theme-root[data-theme-mode="dark"] .notion-card,
+.portfolio-theme-root.theme-dark-mode .hud-module,
+.portfolio-theme-root[data-theme-mode="dark"] .hud-module,
+.portfolio-theme-root.theme-dark-mode .handcrafted-flagship-card,
+.portfolio-theme-root[data-theme-mode="dark"] .handcrafted-flagship-card,
+.portfolio-theme-root.theme-dark-mode .service-pillar-card,
+.portfolio-theme-root[data-theme-mode="dark"] .service-pillar-card,
+.portfolio-theme-root.theme-dark-mode .testimonial-quote-card,
+.portfolio-theme-root[data-theme-mode="dark"] .testimonial-quote-card,
+.portfolio-theme-root.theme-dark-mode .pf-case-study-card,
+.portfolio-theme-root[data-theme-mode="dark"] .pf-case-study-card,
+.portfolio-theme-root.theme-dark-mode .pf-testimonial-card,
+.portfolio-theme-root[data-theme-mode="dark"] .pf-testimonial-card,
+.portfolio-theme-root.theme-dark-mode .dark-titanium-card,
+.portfolio-theme-root[data-theme-mode="dark"] .dark-titanium-card,
+.portfolio-theme-root.theme-dark-mode .ai-hologram-card,
+.portfolio-theme-root[data-theme-mode="dark"] .ai-hologram-card {
+  background: var(--theme-card-bg, rgba(15, 23, 42, 0.94)) !important;
+  border-color: var(--theme-card-border, rgba(148, 163, 184, 0.25)) !important;
+  color: #e2e8f0;
+}
+
+.portfolio-theme-root.theme-dark-mode .portfolio-subcard,
+.portfolio-theme-root[data-theme-mode="dark"] .portfolio-subcard,
+.portfolio-theme-root.theme-dark-mode .bg-white,
+.portfolio-theme-root[data-theme-mode="dark"] .bg-white,
+.portfolio-theme-root.theme-dark-mode .bg-light,
+.portfolio-theme-root[data-theme-mode="dark"] .bg-light {
+  background-color: rgba(30, 41, 59, 0.88) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+.portfolio-theme-root.theme-dark-mode h1,
+.portfolio-theme-root.theme-dark-mode h2,
+.portfolio-theme-root.theme-dark-mode h3,
+.portfolio-theme-root.theme-dark-mode h4,
+.portfolio-theme-root.theme-dark-mode h5,
+.portfolio-theme-root.theme-dark-mode h6,
+.portfolio-theme-root.theme-dark-mode .text-dark,
+.portfolio-theme-root[data-theme-mode="dark"] .text-dark {
+  color: #f8fafc !important;
+}
+
+.portfolio-theme-root.theme-dark-mode p,
+.portfolio-theme-root.theme-dark-mode li,
+.portfolio-theme-root.theme-dark-mode .text-secondary,
+.portfolio-theme-root[data-theme-mode="dark"] p,
+.portfolio-theme-root[data-theme-mode="dark"] li {
+  color: #e2e8f0;
+}
+
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .creative-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .corporate-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .notion-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .handcrafted-flagship-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .service-pillar-card,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .testimonial-quote-card {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a;
+}
+
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card h1,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card h2,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card h3,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card h4,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card h5,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card h6,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card h1,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card h2,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card h3,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card h4,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card h5,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card h6,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card h1,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card h2,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card h3,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card h4,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card h5,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card h6 {
+  color: #0f172a !important;
+}
+
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card li,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card li,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card li,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .bento-card p,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .spotlight-card p,
+.portfolio-theme-root:not(.theme-dark-mode)[data-theme-mode="light"] .portfolio-card p {
+  color: #334155 !important;
+}
+
+.portfolio-theme-root .bento-hero-headline,
+.portfolio-theme-root .kinetic-hero-headline {
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  color: var(--theme-text, #0f172a) !important;
+}
+
+.portfolio-theme-root.theme-dark-mode .bento-stat-chip-2026,
+.portfolio-theme-root[data-theme-mode="dark"] .bento-stat-chip-2026 {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  color: #f8fafc !important;
+}
+
+.portfolio-theme-root.theme-dark-mode .bento-tech-capsule,
+.portfolio-theme-root[data-theme-mode="dark"] .bento-tech-capsule,
+.portfolio-theme-root.theme-dark-mode .dev-tech-pill,
+.portfolio-theme-root[data-theme-mode="dark"] .dev-tech-pill {
+  background: rgba(30, 41, 59, 0.9) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f1f5f9 !important;
+}
+
+.portfolio-theme-root.theme-dark-mode .bento-talent-card,
+.portfolio-theme-root[data-theme-mode="dark"] .bento-talent-card,
+.portfolio-theme-root.theme-dark-mode .bento-device-frame,
+.portfolio-theme-root[data-theme-mode="dark"] .bento-device-frame,
+.portfolio-theme-root.theme-dark-mode .device-preview-stage,
+.portfolio-theme-root[data-theme-mode="dark"] .device-preview-stage,
+.portfolio-theme-root.theme-dark-mode .handcrafted-talent-card,
+.portfolio-theme-root[data-theme-mode="dark"] .handcrafted-talent-card {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Flagship Website Navbar & Footer */
+.handcrafted-navbar nav a:hover {
+  background: rgba(var(--theme-primary-rgb, 99, 102, 241), 0.14);
+  color: var(--theme-primary) !important;
+}
+
+.pf-website-footer {
+  background: var(--theme-subcard-bg, rgba(15, 23, 42, 0.03));
+  backdrop-filter: blur(12px);
+}
+
+.portfolio-theme-root.theme-dark-mode .pf-website-footer,
+.portfolio-theme-root[data-theme-mode="dark"] .pf-website-footer {
+  background: rgba(10, 15, 28, 0.72);
+}
+
+.pf-footer-link {
+  color: var(--theme-text-muted, #64748b);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pf-footer-link:hover {
+  color: var(--theme-primary, #6366f1);
+  transform: translateY(-1px);
+}
+
+/* Light Mode Explicit Contrast for Bento Chips, Capsules & Cards */
+.portfolio-theme-root:not(.theme-dark-mode) .bento-stat-chip-2026 {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.portfolio-theme-root:not(.theme-dark-mode) .bento-tech-capsule,
+.portfolio-theme-root:not(.theme-dark-mode) .dev-tech-pill {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+.portfolio-theme-root:not(.theme-dark-mode) .handcrafted-talent-card,
+.portfolio-theme-root:not(.theme-dark-mode) .bento-talent-card,
+.portfolio-theme-root:not(.theme-dark-mode) .pf-case-study-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  color: #0f172a !important;
+}
+
+/* Keep floating dock contained inside Builder Preview Simulator */
+#portfolio-preview-stage .floating-glass-dock {
+  position: sticky;
+  bottom: 14px;
+  left: auto;
+  transform: none;
+  width: fit-content;
+  margin: 1.5rem auto 0.5rem;
+}
+
+/* Container-aware responsive grids inside Builder Simulator Viewport */
+@container pf-preview (max-width: 880px) {
+  #portfolio-preview-stage .bento-col-8,
+  #portfolio-preview-stage .bento-col-4,
+  #portfolio-preview-stage .bento-col-6 {
+    grid-column: span 12 !important;
+  }
+  #portfolio-preview-stage .metrics-grid,
+  #portfolio-preview-stage .nova-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@container pf-preview (max-width: 560px) {
+  #portfolio-preview-stage .metrics-grid,
+  #portfolio-preview-stage .nova-kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 

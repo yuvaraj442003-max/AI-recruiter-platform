@@ -1102,6 +1102,14 @@ Object.assign(api, {
   aptitude: aptitudeAPI,
 });
 
+// Prevent Bootstrap modals nested inside overflow-hidden/transform cards from blinking or clipping
+document.addEventListener("show.bs.modal", (ev) => {
+  const modalEl = ev?.target;
+  if (modalEl && modalEl.classList?.contains("modal") && modalEl.parentElement !== document.body) {
+    document.body.appendChild(modalEl);
+  }
+});
+
 
 
 

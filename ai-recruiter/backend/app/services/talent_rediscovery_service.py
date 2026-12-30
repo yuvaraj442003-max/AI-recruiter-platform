@@ -250,7 +250,7 @@ def detect_silver_medalist(db: Session, candidate_id: uuid.UUID, current_job_id:
         db.query(Application)
         .options(joinedload(Application.job))
         .filter(Application.candidate_id == candidate_id, Application.job_id != current_job_id)
-        .order_by(Application.created_at.desc())
+        .order_by(Application.applied_at.desc())
         .all()
     )
 

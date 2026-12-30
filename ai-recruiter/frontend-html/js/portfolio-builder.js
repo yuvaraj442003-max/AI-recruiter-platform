@@ -205,6 +205,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     }, 6000);
   }
 
+  function getPublicPortfolioUrl(slug) {
+    const cleanSlug = encodeURIComponent((slug || "candidate").trim());
+    return new URL(`portfolio.html?slug=${cleanSlug}`, window.location.href).href;
+  }
+
   function safeParse(val, fallback) {
     if (val === null || val === undefined) return fallback;
     if (typeof val === "object") return val;
@@ -262,6 +267,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       const res = await portfolioAPI.getMyPortfolio();
       if (res && res.data) {
         currentPortfolio = res.data;
+        const legacyIdeThemes = ["developer", "tech_matrix", "dev_one_dark", "dev_dracula", "dev_monokai", "dev_git_craft"];
+        if (!currentPortfolio.generation_prompt && (currentPortfolio.layout === "developer" || legacyIdeThemes.includes((currentPortfolio.theme_id || "").toLowerCase()))) {
+          try {
+            const upgRes = await portfolioAPI.generate({ theme_id: "auto" });
+            if (upgRes && upgRes.data) currentPortfolio = upgRes.data;
+          } catch (upgErr) {
+            console.warn("Could not auto-upgrade legacy theme:", upgErr);
+          }
+        }
         syncDataToUI();
         renderLivePreview();
         if (portfolioReadyBanner) portfolioReadyBanner.classList.remove("d-none");
@@ -474,10 +488,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }
     if (telemetryPublicLink) {
-      telemetryPublicLink.href = `/portfolio/${slugStr}`;
+      telemetryPublicLink.href = `portfolio.html?slug=${encodeURIComponent(slugStr)}`;
     }
     if (telemetrySlugUrl) {
-      telemetrySlugUrl.textContent = `/portfolio/${slugStr}`;
+      telemetrySlugUrl.textContent = `portfolio.html?slug=${slugStr}`;
     }
 
     // Prompt Center Sync: Pre-fill existing prompt or smart candidate draft so it's always editable
@@ -666,7 +680,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       btnTogglePublish.className = "btn btn-sm btn-outline-danger fw-bold px-3 py-2 shadow-sm d-flex align-items-center gap-1";
       btnTogglePublish.innerHTML = "<span>🛑</span> Unpublish";
       publicLinkGroup.classList.remove("d-none");
-      btnOpenLink.href = `/portfolio/${currentPortfolio.slug}`;
+      btnOpenLink.href = `portfolio.html?slug=${encodeURIComponent(currentPortfolio.slug)}`;
     } else {
       statusPill.className = "badge bg-secondary-subtle text-secondary px-3 py-2 rounded-pill fw-semibold";
       statusPill.textContent = "Status: Draft (Private)";
@@ -1363,11 +1377,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // 7. Generate button click — First triggers candidate verification step
     btnGenerateGemini.addEventListener("click", async () => {
-      const promptText = (inputAiPrompt.value || "").trim();
+      let promptText = (inputAiPrompt.value || "").trim();
       if (!promptText) {
-        showAlert("Please enter a prompt describing your desired portfolio or click one of the ideas above!", "warning");
-        inputAiPrompt.focus();
-        return;
+        promptText = "Create an executive, visually stunning modern personal portfolio website with a clean glassmorphic hero, quantified highlights, interactive project cards, categorized skills, experience timeline, and recruiter contact footer.";
+        inputAiPrompt.value = promptText;
+        updatePromptCharCount();
       }
 
       // First verify candidate details before portfolio generation
@@ -1460,7 +1474,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         btnToggleExpand.innerHTML = "🗗 Collapse";
       } else {
         controlsColumn.classList.remove("d-none");
-        previewColumn.className = "col-xl-7 col-lg-6";
+        previewColumn.className = "col-xl-8 col-lg-7";
         btnToggleExpand.innerHTML = "⛶ Expand";
       }
     });
@@ -1940,8 +1954,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       btnRecruiterPitchModal.addEventListener("click", () => {
         if (!currentPortfolio) return;
         const slug = currentPortfolio.slug || "candidate";
-        const origin = window.location.origin;
-        const publicUrl = `${origin}/portfolio/${slug}`;
+        const publicUrl = getPublicPortfolioUrl(slug);
         const name = currentPortfolio.full_name || "Candidate";
         const headline = currentPortfolio.professional_headline || "Software Engineer";
         const skillsObj = safeParse(currentPortfolio.skills, {});
@@ -2062,20 +2075,28 @@ document.addEventListener("DOMContentLoaded", async () => {
         btnTelemSync.disabled = true;
         btnTelemSync.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Syncing...`;
         try {
-          const res = await portfolioAPI.verifyCandidateDetails();
-          if (res && res.data) {
-            const d = res.data;
-            if (d.name && d.name.toLowerCase() !== "candidate") currentPortfolio.candidate_name = d.name;
-            if (d.headline) currentPortfolio.professional_headline = d.headline;
-            if (d.summary) currentPortfolio.about = d.summary;
-            if (d.skills && Array.isArray(d.skills) && d.skills.length > 0) currentPortfolio.skills = d.skills;
-            if (d.location) {
-              if (!currentPortfolio.social_links) currentPortfolio.social_links = {};
-              currentPortfolio.social_links.location = d.location;
-            }
+          const genRes = await portfolioAPI.generate({ theme_id: "auto" }).catch(() => null);
+          if (genRes && genRes.data) {
+            currentPortfolio = genRes.data;
             syncDataToUI();
-            renderPreview();
-            showAlert("⚡ Profile details synced successfully from candidate record!", "success");
+            renderLivePreview();
+            showAlert("⚡ Resume details synced & portfolio upgraded to modern website layout!", "success");
+          } else {
+            const res = await portfolioAPI.verifyCandidateDetails();
+            if (res && res.data) {
+              const d = res.data;
+              if (d.name && d.name.toLowerCase() !== "candidate") currentPortfolio.candidate_name = d.name;
+              if (d.headline) currentPortfolio.professional_headline = d.headline;
+              if (d.summary) currentPortfolio.about = d.summary;
+              if (d.skills && Array.isArray(d.skills) && d.skills.length > 0) currentPortfolio.skills = d.skills;
+              if (d.location) {
+                if (!currentPortfolio.social_links) currentPortfolio.social_links = {};
+                currentPortfolio.social_links.location = d.location;
+              }
+              syncDataToUI();
+              renderLivePreview();
+              showAlert("⚡ Profile details synced successfully from candidate record!", "success");
+            }
           }
         } catch (err) {
           showAlert("Failed to sync profile: " + (err.message || "Unknown error"), "warning");
@@ -2095,7 +2116,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (btnTelemCopy) {
       btnTelemCopy.addEventListener("click", () => {
         const slug = currentPortfolio?.slug || "candidate";
-        const pubUrl = `${window.location.origin}/portfolio/${slug}`;
+        const pubUrl = getPublicPortfolioUrl(slug);
         navigator.clipboard.writeText(pubUrl).then(() => {
           const orig = btnTelemCopy.innerHTML;
           btnTelemCopy.innerHTML = `<span class="text-success">✓ Copied!</span>`;
@@ -3376,7 +3397,7 @@ ${currentStageHtml}
     });
 
     btnCopyLink.addEventListener("click", () => {
-      const fullUrl = `${window.location.origin}/portfolio/${currentPortfolio.slug}`;
+      const fullUrl = getPublicPortfolioUrl(currentPortfolio.slug);
       navigator.clipboard.writeText(fullUrl).then(() => {
         btnCopyLink.innerHTML = "<span>✓</span> Copied!";
         setTimeout(() => {

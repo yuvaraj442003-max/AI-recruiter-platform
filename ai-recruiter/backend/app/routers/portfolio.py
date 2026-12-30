@@ -449,6 +449,38 @@ def generate_portfolio_from_prompt_endpoint(
     )
 
 
+@router.post("/generate-code", response_model=APIResponse[GeneratePortfolioCodeResponse])
+def generate_portfolio_code_endpoint(
+    payload: GeneratePortfolioCodeRequest,
+    current_user: User = Depends(require_role(UserRole.candidate)),
+    db: Session = Depends(get_db),
+):
+    """Generates bespoke modern HTML/CSS portfolio website code using Gemini AI."""
+    cand = _get_or_create_candidate_profile(db, current_user)
+    cand_name = (cand.full_name if cand else None) or current_user.name or "Candidate"
+    candidate_context = None
+    if cand:
+        candidate_context = {
+            "name": cand_name,
+            "headline": cand.headline or cand.current_role or "",
+            "skills": [cs.skill.skill_name for cs in cand.candidate_skills if cs.skill] if cand.candidate_skills else [],
+            "summary": cand.summary or cand.ai_summary or "",
+        }
+
+    result = generate_portfolio_html_code_with_gemini(
+        prompt=payload.prompt,
+        candidate_name=cand_name,
+        candidate_context=candidate_context,
+        include_placeholders=payload.include_placeholders,
+        existing_code=payload.existing_code,
+    )
+    return APIResponse(
+        success=True,
+        message="Custom website code generated successfully",
+        data=GeneratePortfolioCodeResponse(**result),
+    )
+
+
 @router.post("/refine-section", response_model=APIResponse[PortfolioResponse])
 def refine_section_endpoint(
     payload: RefineSectionRequest,
